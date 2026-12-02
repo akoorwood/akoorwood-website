@@ -21,15 +21,16 @@ export default function CatalogLayout({seo,category='',page=1}) {
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px]">
-   <div aria-hidden="true" className="absolute inset-y-0 right-0 w-full bg-contain bg-right bg-no-repeat md:w-[65%]" style={{backgroundImage:"url('/akoor-hero-interior.png')",maskImage:"linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 12%, rgba(0,0,0,.65) 38%, black 70%)",WebkitMaskImage:"linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 12%, rgba(0,0,0,.65) 38%, black 70%)"}}/>
-   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#f4eadc] via-[#f4eadc]/80 to-[#f4eadc]/35 md:via-[#f4eadc]/30 md:to-transparent"/>
-   <div className="relative mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:px-10 md:py-8">
+   <div aria-hidden="true" className="absolute inset-0 hidden bg-right bg-no-repeat md:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"100% 100%"}}/>
+   <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#f4eadc]/30 via-transparent to-transparent md:block"/>
+   <div className="relative mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:px-10 md:py-8 md:min-h-[240px] lg:min-h-[280px]">
     <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[#735748]"><a href="/">Beranda</a> / {category?<><a href="/katalog">Katalog</a> / {category}</>:'Katalog'}</nav>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#873c29] md:text-xs">Katalog Produk</p>
     <h1 className="max-w-3xl font-serif text-[28px] font-bold leading-tight text-[#542d1d] md:text-[42px]">{seo.heading}</h1>
     <p className="mt-2 max-w-2xl text-sm font-medium text-[#633d2d] md:text-lg">{seo.subtitle}</p>
     <p className="mt-3 max-w-[580px] border-l-2 border-[#96382e] pl-3 text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
    </div>
+   <img src="/catalog-hero.webp" alt="" className="block w-full h-auto md:hidden"/>
   </section>
   <div className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 md:px-10 md:py-6">
    <Catalog key={path+':'+page} initialCategory={category} initialPage={page}/>
