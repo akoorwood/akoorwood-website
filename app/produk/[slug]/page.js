@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
 import { products, formatPrice } from '../../../lib/products'
 import Gallery from './gallery'
+import { ProductOrder } from '../../../components/cart'
 
 export function generateStaticParams() {
   return products.map(p => ({ slug: p.slug }))
@@ -15,7 +16,6 @@ export function generateMetadata({ params }) {
 export default function ProductPage({ params }) {
   const p = products.find(p => p.slug === params.slug)
   if (!p) notFound()
-  const wa = 'https://wa.me/6281226162778?text=' + encodeURIComponent('Halo Admin Akoor Wood, saya ingin bertanya tentang ' + p.name + ' (' + p.sku + ').')
   return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
     <SiteHeader />
     <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
@@ -29,7 +29,7 @@ export default function ProductPage({ params }) {
           <p className="mt-6 text-3xl font-semibold text-[#6f392b]">{formatPrice(p.price)}</p>
           <p className="mt-1 text-sm text-[#806e61]">Harga per unit</p>
           <p className="mt-6 leading-relaxed">{p.description}</p>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-6 block rounded-xl bg-[#bd101b] px-5 py-4 text-center font-semibold text-white">Tanya via WhatsApp</a>
+          <ProductOrder product={p} />
           <p className="mt-3 text-sm text-[#806e61]">Konfirmasi ketersediaan, kebutuhan custom, dan pengiriman dengan admin.</p>
           <div className="mt-8 rounded-xl border border-[#eadfd3] bg-white p-5">
             <h2 className="text-xl font-semibold">Spesifikasi Produk</h2>
