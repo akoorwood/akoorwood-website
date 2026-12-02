@@ -4,13 +4,16 @@ import { products, formatPrice } from '../../lib/products'
 
 import { categories, categoryUrl } from '../../lib/catalog-seo'
 const pageSize = 10
+function CategoryIcon({category}) {
+ const paths = {'Kursi Bar':'M7 4h10v5H7z M8 9l-2 13 M16 9l2 13 M7 16h10','Kursi Makan':'M7 3h10v10H7z M5 13h14v3H5z M7 16v6 M17 16v6','Kursi Santai':'M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4 M5 11a2 2 0 0 0-3 2v5h20v-5a2 2 0 0 0-3-2v4H5z M5 18v3 M19 18v3','Meja':'M3 7h18v4H3z M6 11l-2 10 M18 11l2 10'}
+ return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0">{paths[category]?<path d={paths[category]}/>:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>}</svg>
+}
 
 export default function Catalog({initialCategory='',initialPage=1}) {
   const category = initialCategory
   const [query,setQuery] = useState('')
   const [sort,setSort] = useState('default')
   const [page,setPage] = useState(initialPage)
-  const [showFilters,setShowFilters] = useState(false)
   const filtered = products.filter(p => (!category || p.category === category) && [p.name,p.sku,p.seoTitle,p.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   if(sort==='low') filtered.sort((a,b)=>a.price-b.price)
   if(sort==='high') filtered.sort((a,b)=>b.price-a.price)
@@ -22,22 +25,26 @@ export default function Catalog({initialCategory='',initialPage=1}) {
   const localFilter = Boolean(query.trim()||sort!=='default')
   const go = n => {if(!localFilter){window.location.assign(pageUrl(n));return}setPage(n);document.getElementById('catalog-results')?.scrollIntoView({block:'start'})}
   const pageNumbers = Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=1)
-  return <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8">
-    <button type="button" aria-expanded={showFilters} aria-controls="catalog-categories" onClick={()=>setShowFilters(!showFilters)} className="rounded-lg border border-[#dfcdbb] bg-white px-4 py-3 text-left font-medium lg:hidden">Kategori: {category||'Semua Produk'} <span className="float-right">{showFilters?'−':'+'}</span></button>
-    <aside id="catalog-categories" className={(showFilters?'block':'hidden')+' rounded-xl border border-[#eadfd3] bg-white p-4 lg:block'}>
-      <h2 className="mb-4 font-semibold">Kategori</h2>
-      <div className="space-y-1">{['',...categories].map(c=><a key={c} href={categoryUrl(c)} aria-current={category===c?'page':undefined} className={'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-3 text-left text-sm '+(category===c?'bg-[#96382e] text-white':'hover:bg-[#f5ede3]')}><span>{c||'Semua Produk'}</span><span>{c?products.filter(p=>p.category===c).length:products.length}</span></a>)}</div>
+  return <div className="grid items-start gap-4 lg:grid-cols-[205px_minmax(0,1fr)] lg:gap-6">
+    <aside className="min-w-0">
+      <div className="lg:rounded-xl lg:border lg:border-[#e4d5c5] lg:bg-[#f4ece1] lg:p-3">
+       <h2 className="mb-3 hidden items-center gap-2 font-semibold text-[#542d1d] lg:flex"><CategoryIcon/>Kategori Produk</h2>
+       <nav aria-label="Kategori produk" className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">{['',...categories].map(c=><a key={c} href={categoryUrl(c)} aria-current={category===c?'page':undefined} className={'flex min-w-[70px] flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-center text-[11px] font-medium lg:flex-row lg:justify-start lg:gap-2 lg:px-3 lg:text-left lg:text-sm '+(category===c?'bg-[#96382e] text-white':'bg-[#f1e7da] text-[#633d2d] hover:bg-[#e9d8c6] lg:bg-transparent')}><CategoryIcon category={c}/><span className="lg:flex-1">{c||'Semua Produk'}</span><span className="hidden rounded-full bg-black/5 px-1.5 text-xs lg:inline">{c?products.filter(p=>p.category===c).length:products.length}</span></a>)}</nav>
+      </div>
+      <div className="relative mt-4 hidden overflow-hidden rounded-xl bg-[#593321] p-4 text-white lg:block" style={{backgroundImage:"linear-gradient(90deg,rgba(65,32,17,.94),rgba(65,32,17,.65)),url('/akoor-hero-interior.png')",backgroundSize:'cover',backgroundPosition:'right'}}>
+       <h2 className="font-serif text-xl font-bold">Butuh Furniture Custom?</h2><p className="mt-2 text-sm leading-relaxed text-[#f4e5d5]">Wujudkan desain sesuai konsep ruang Anda.</p><a href="https://wa.me/6281226162778" className="mt-4 block rounded-lg bg-[#f4e5d5] px-2 py-2.5 text-center text-xs font-semibold text-[#593321]">Konsultasi Sekarang →</a>
+      </div>
     </aside>
     <section id="catalog-results" className="min-w-0 scroll-mt-28">
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input aria-label="Cari produk" type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari nama produk atau kode..." className="min-w-0 flex-1 rounded-lg border border-[#dfcdbb] bg-white px-4 py-3 text-sm"/>
-        <select aria-label="Urutkan produk" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}} className="rounded-lg border border-[#dfcdbb] bg-white px-3 py-3 text-sm"><option value="default">Urutan katalog</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select>
+      <div className="flex items-center gap-2 sm:gap-4">
+        <div className="relative min-w-0 flex-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#873c29]"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Cari produk" type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari nama produk atau kode..." className="w-full rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] py-2.5 pl-10 pr-2 text-xs sm:text-sm"/></div>
+        <select aria-label="Urutkan produk" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}} className="max-w-[42%] rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] px-2 py-2.5 text-xs sm:text-sm"><option value="default">Urutan katalog</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select>
       </div>
-      <p aria-live="polite" className="my-5 text-sm text-[#806e61]">{filtered.length?'Menampilkan '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,filtered.length)+' dari '+filtered.length+' produk':'Tidak ada produk yang cocok.'}</p>
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
-        {visible.map(p=><article key={p.sku} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
+      <p aria-live="polite" className="my-3 text-xs sm:text-sm text-[#806e61]">{filtered.length?'Menampilkan '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,filtered.length)+' dari '+filtered.length+' produk':'Tidak ada produk yang cocok.'}</p>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 xl:gap-4">
+        {visible.map(p=><article key={p.sku} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-[#fcf9f5] shadow-sm transition-shadow hover:shadow-md">
           <a href={'/produk/'+p.slug}><img src={p.images[0]} alt={p.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full bg-[#f8f5f0] object-contain"/></a>
-          <div className="flex flex-1 flex-col p-3 sm:p-5"><p className="text-xs text-[#806e61]">{p.category}<span className="block">{p.sku}</span></p><h3 className="mt-2 text-base font-semibold sm:text-lg"><a href={'/produk/'+p.slug}>{p.name}</a></h3><p className="mt-2 text-sm font-semibold text-[#6f392b] sm:text-lg">{formatPrice(p.price)}</p><div className="mt-auto pt-4"><a href={'/produk/'+p.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div></div>
+          <div className="flex flex-1 flex-col p-2.5 sm:p-3"><p className="text-[10px] text-[#806e61]">{p.category}<span className="ml-1">· {p.sku}</span></p><h3 className="mt-1 text-sm font-semibold sm:text-base"><a href={'/produk/'+p.slug}>{p.name}</a></h3><p className="mt-1 text-sm font-bold text-[#96382e] sm:text-lg">{formatPrice(p.price)}</p><div className="mt-auto pt-3"><a href={'/produk/'+p.slug} className="block rounded-lg border border-[#96382e] px-2 py-2 text-center text-xs font-semibold text-[#873c29] hover:bg-[#96382e] hover:text-white">Lihat Detail →</a></div></div>
         </article>)}
       </div>
       {!filtered.length&&<button className="mt-3 underline" onClick={()=>{setQuery('');choose('')}}>Tampilkan semua produk</button>}
