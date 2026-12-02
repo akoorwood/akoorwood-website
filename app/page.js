@@ -104,7 +104,7 @@ export default function HomePage() {
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[#66564b]">Furniture dengan desain modern, karakter kayu alami, dan pengerjaan penuh perhatian.</p>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 md:gap-8">
-          {products.map(product => (
+          {products.slice(0,6).map(product => (
             <article key={product.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
               <a href={'/produk/'+product.slug}><img src={product.images[0]} alt={product.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" /></a>
               <div className="flex flex-1 flex-col p-3 sm:p-5">
@@ -116,6 +116,7 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+        <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#96382e] px-6 py-3 font-semibold text-[#96382e] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
       </section>
 
       <section id="workshop" className="relative scroll-mt-24 overflow-hidden bg-[#faf7f2] px-6 py-14 text-[#4b3025] sm:py-16 md:py-20">
