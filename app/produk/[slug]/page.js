@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
 import { products, formatPrice } from '../../../lib/products'
 import Gallery from './gallery'
+import ProductCustomization from '../../../components/product-customization'
 import { ProductOrder } from '../../../components/cart'
 
 export function generateStaticParams() {
@@ -31,6 +32,7 @@ export default function ProductPage({ params }) {
           <p className="mt-6 leading-relaxed">{p.description}</p>
           <ProductOrder product={p} />
           <p className="mt-3 text-sm text-[#806e61]">Konfirmasi ketersediaan, kebutuhan custom, dan pengiriman dengan admin.</p>
+          <ProductCustomization product={p} />
           <div className="mt-8 rounded-xl border border-[#eadfd3] bg-white p-5">
             <h2 className="text-xl font-semibold">Spesifikasi Produk</h2>
             <dl className="mt-4 divide-y divide-[#eadfd3] text-sm">{[['Material',p.material],['Panjang',p.dimensions.length+' cm'],['Lebar',p.dimensions.width+' cm'],['Tinggi',p.dimensions.height+' cm'],['Finishing',p.finishing],['Bahan jok',p.upholstery]].filter(([,v])=>v).map(([k,v])=><div key={k} className="flex justify-between gap-4 py-3"><dt className="text-[#806e61]">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
