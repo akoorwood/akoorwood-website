@@ -161,6 +161,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <div className="mt-8 text-center"><a href="/workshop" className="inline-block rounded-full border border-[#96382e] px-6 py-3 text-sm font-semibold text-[#96382e]">Lihat Workshop Kami →</a></div>
       </section>
 
       <footer id="contact" className="scroll-mt-24 bg-[#30231d] bg-cover bg-center px-6 py-16 text-white md:px-10 md:py-20 md:mx-auto md:max-w-[1440px]" style={{ backgroundImage: "linear-gradient(rgba(24, 14, 9, 0.52), rgba(24, 14, 9, 0.62)), url('/contact-wood-home.png')" }}>
