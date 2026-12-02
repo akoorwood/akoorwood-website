@@ -1,3 +1,4 @@
+import { getPublishedArticles } from '../lib/articles'
 import ArticleSection from '../components/article-section'
 import { products, formatPrice } from '../lib/products'
 import SiteHeader from '../components/site-header'
@@ -120,7 +121,7 @@ export default function HomePage() {
         <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#96382e] px-6 py-3 font-semibold text-[#96382e] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
       </section>
 
-      <ArticleSection />
+      <ArticleSection articles={getPublishedArticles()} />
 
       <footer id="contact" className="scroll-mt-24 bg-[#30231d] bg-cover bg-center px-6 py-16 text-white md:px-10 md:py-20 md:mx-auto md:max-w-[1440px]" style={{ backgroundImage: "linear-gradient(rgba(24, 14, 9, 0.52), rgba(24, 14, 9, 0.62)), url('/contact-wood-home.png')" }}>
         <div className="mx-auto max-w-6xl">
