@@ -8,7 +8,7 @@ const links = [
   ['Katalog', '/katalog'],
   ['Custom Studio', '/custom'],
   ['Tentang Kami', '/#about'],
-  ['Workshop', '/#workshop'],
+  ['Workshop', '/workshop'],
   ['Kontak', '/#contact'],
 ]
 
