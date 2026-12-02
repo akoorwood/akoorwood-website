@@ -2,13 +2,13 @@ import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
 import { getPublishedArticle } from '../../../lib/articles'
 
-export function generateMetadata({ params }) {
-  const a = getPublishedArticle(params.slug)
+export async function generateMetadata({ params }) {
+  const a = await getPublishedArticle(params.slug)
   if (!a) return { title: 'Artikel tidak ditemukan', robots: { index: false } }
   return { title: a.title + ' | Akoor Wood', description: a.excerpt, alternates: { canonical: '/artikel/' + encodeURIComponent(a.slug) } }
 }
-export default function ArticlePage({ params }) {
-  const a = getPublishedArticle(params.slug)
+export default async function ArticlePage({ params }) {
+  const a = await getPublishedArticle(params.slug)
   if (!a) notFound()
   return <main className="min-h-screen bg-[#faf7f2] text-[#4b3025]">
     <SiteHeader />
