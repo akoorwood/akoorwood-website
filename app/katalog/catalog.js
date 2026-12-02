@@ -56,9 +56,9 @@ export default function Catalog({initialCategory='',initialPage=1}) {
       </div>
     </aside>
     <section id="catalog-results" className="min-w-0 scroll-mt-28">
-      <div className="flex items-center gap-2 sm:gap-4">
+      <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] items-center gap-2 sm:grid-cols-[minmax(0,3.3fr)_minmax(0,1fr)] sm:gap-6 xl:gap-8">
         <div className="relative min-w-0 flex-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#873c29]"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Cari produk" type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari nama produk atau kode..." className="w-full rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] py-2.5 pl-10 pr-2 text-xs sm:text-sm"/></div>
-        <select aria-label="Urutkan produk" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}} className="max-w-[42%] rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] px-2 py-2.5 text-xs sm:text-sm"><option value="default">Urutan katalog</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select>
+        <select aria-label="Urutkan produk" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}} className="w-full min-w-0 rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] px-2 py-2.5 text-xs sm:px-4 sm:text-sm"><option value="default">Urutan katalog</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select>
       </div>
       <div className="my-3 flex flex-wrap items-center justify-between gap-2">
        <p aria-live="polite" className="text-xs text-[#806e61] sm:text-sm">{filtered.length?'Menampilkan '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,filtered.length)+' dari '+filtered.length+' produk':'Tidak ada produk yang cocok.'}</p>
