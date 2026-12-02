@@ -45,14 +45,14 @@ export default function Catalog({initialCategory='',initialPage=1}) {
   const localFilter = Boolean(query.trim()||sort!=='default'||onlyFavorites)
   const go = n => {if(!localFilter){window.location.assign(pageUrl(n));return}setPage(n);document.getElementById('catalog-results')?.scrollIntoView({block:'start'})}
   const pageNumbers = Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=1)
-  return <div className="grid items-start gap-4 lg:grid-cols-[205px_minmax(0,1fr)] lg:gap-6">
+  return <div className="grid items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[260px_minmax(0,1fr)] xl:gap-7">
     <aside className="min-w-0">
-      <div className="lg:rounded-xl lg:border lg:border-[#e4d5c5] lg:bg-[#f4ece1] lg:p-3">
-       <h2 className="mb-3 hidden items-center gap-2 font-semibold text-[#542d1d] lg:flex"><CategoryIcon/>Kategori Produk</h2>
-       <nav aria-label="Kategori produk" className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">{['',...categories].map(c=><a key={c} href={categoryUrl(c)} aria-current={category===c?'page':undefined} className={'flex min-w-[70px] flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-center text-[11px] font-medium lg:flex-row lg:justify-start lg:gap-2 lg:px-3 lg:text-left lg:text-sm '+(category===c?'bg-[#96382e] text-white':'bg-[#f1e7da] text-[#633d2d] hover:bg-[#e9d8c6] lg:bg-transparent')}><CategoryIcon category={c}/><span className="lg:flex-1">{c||'Semua Produk'}</span><span className="hidden rounded-full bg-black/5 px-1.5 text-xs lg:inline">{c?products.filter(p=>p.category===c).length:products.length}</span></a>)}</nav>
+      <div className="lg:rounded-xl lg:border lg:border-[#e4d5c5] lg:bg-[#f4ece1] lg:p-4">
+       <h2 className="mb-4 hidden items-center gap-3 border-b border-[#e4d5c5] pb-4 font-semibold text-[#542d1d] lg:flex"><CategoryIcon/>Kategori Produk</h2>
+       <nav aria-label="Kategori produk" className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-2 lg:overflow-visible lg:pb-0">{['',...categories].map(c=><a key={c} href={categoryUrl(c)} aria-current={category===c?'page':undefined} className={'flex min-w-[70px] flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-center text-[11px] font-medium lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3.5 lg:text-left lg:text-sm '+(category===c?'bg-[#96382e] text-white':'bg-[#f1e7da] text-[#633d2d] hover:bg-[#e9d8c6] lg:bg-transparent')}><CategoryIcon category={c}/><span className="lg:flex-1">{c||'Semua Produk'}</span><span className="hidden rounded-full bg-black/5 px-2 py-0.5 text-xs lg:inline">{c?products.filter(p=>p.category===c).length:products.length}</span></a>)}</nav>
       </div>
-      <div className="relative mt-4 hidden overflow-hidden rounded-xl bg-[#593321] p-4 text-white lg:block" style={{backgroundImage:"linear-gradient(90deg,rgba(65,32,17,.94),rgba(65,32,17,.65)),url('/akoor-hero-interior.png')",backgroundSize:'cover',backgroundPosition:'right'}}>
-       <h2 className="font-serif text-xl font-bold">Butuh Furniture Custom?</h2><p className="mt-2 text-sm leading-relaxed text-[#f4e5d5]">Wujudkan desain sesuai konsep ruang Anda.</p><a href="https://wa.me/6281226162778" className="mt-4 block rounded-lg bg-[#f4e5d5] px-2 py-2.5 text-center text-xs font-semibold text-[#593321]">Konsultasi Sekarang →</a>
+      <div className="relative mt-5 hidden overflow-hidden rounded-xl bg-[#593321] p-5 text-white lg:block" style={{backgroundImage:"linear-gradient(90deg,rgba(65,32,17,.94),rgba(65,32,17,.65)),url('/akoor-hero-interior.png')",backgroundSize:'cover',backgroundPosition:'right'}}>
+       <h2 className="font-serif text-xl font-bold">Butuh Furniture Custom?</h2><p className="mt-2 text-sm leading-relaxed text-[#f4e5d5]">Wujudkan desain sesuai konsep ruang Anda.</p><a href="https://wa.me/6281226162778" className="mt-5 block rounded-lg bg-[#f4e5d5] px-3 py-3 text-center text-xs font-semibold text-[#593321]">Konsultasi Sekarang →</a>
       </div>
     </aside>
     <section id="catalog-results" className="min-w-0 scroll-mt-28">
