@@ -21,7 +21,7 @@ export default function ProductPage({ params }) {
   return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
     <SiteHeader />
     <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
-      <nav className="mb-6 text-sm text-[#806e61]"><a href="/">Beranda</a> / <a href="/#catalog">Katalog</a> / {p.name}</nav>
+      <nav className="mb-6 text-sm text-[#806e61]"><a href="/">Beranda</a> / <a href="/katalog">Katalog</a> / {p.name}</nav>
       <div className="grid gap-8 md:grid-cols-2 md:gap-12">
         <Gallery images={p.images} title={p.seoTitle} />
         <div className="py-2">
@@ -45,7 +45,7 @@ export default function ProductPage({ params }) {
       <section aria-labelledby="related-title" className="mt-16 border-t border-[#eadfd3] pt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="related-title" className="text-2xl font-semibold text-[#6f392b] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
-          <a href="/#catalog" className="text-sm font-semibold text-[#bd101b] hover:underline">Lihat Semua Produk →</a>
+          <a href="/katalog" className="text-sm font-semibold text-[#bd101b] hover:underline">Lihat Semua Produk →</a>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
           {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,4).map(item => (
@@ -61,7 +61,7 @@ export default function ProductPage({ params }) {
           ))}
         </div>
       </section>
-      <a href="/#catalog" className="mt-10 inline-block text-sm font-semibold text-[#6f392b]">← Kembali ke katalog</a>
+      <a href="/katalog" className="mt-10 inline-block text-sm font-semibold text-[#6f392b]">← Kembali ke katalog</a>
     </div>
   </main>
 }
