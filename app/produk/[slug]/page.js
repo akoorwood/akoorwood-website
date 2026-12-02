@@ -37,6 +37,25 @@ export default function ProductPage({ params }) {
           </div>
         </div>
       </div>
+      <section aria-labelledby="related-title" className="mt-16 border-t border-[#eadfd3] pt-10">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="related-title" className="text-2xl font-semibold text-[#6f392b] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
+          <a href="/#catalog" className="text-sm font-semibold text-[#bd101b] hover:underline">Lihat Semua Produk →</a>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+          {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,4).map(item => (
+            <article key={item.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
+              <a href={'/produk/'+item.slug}><img src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" /></a>
+              <div className="flex flex-1 flex-col p-3 sm:p-4">
+                <p className="text-xs text-[#806e61]">{item.category}</p>
+                <h3 className="mt-2 font-semibold"><a href={'/produk/'+item.slug}>{item.name}</a></h3>
+                <p className="mt-2 text-sm font-semibold text-[#6f392b]">{formatPrice(item.price)}</p>
+                <div className="mt-auto pt-4"><a href={'/produk/'+item.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
       <a href="/#catalog" className="mt-10 inline-block text-sm font-semibold text-[#6f392b]">← Kembali ke katalog</a>
     </div>
   </main>
