@@ -3,12 +3,12 @@
 import { useState } from 'react'
 
 const links = [
-  ['Beranda', '#home'],
-  ['Produk', '#produk'],
-  ['Katalog', '#catalog'],
-  ['Tentang Kami', '#about'],
-  ['Workshop', '#workshop'],
-  ['Kontak', '#contact'],
+  ['Beranda', '/#home'],
+  ['Produk', '/#produk'],
+  ['Katalog', '/#catalog'],
+  ['Tentang Kami', '/#about'],
+  ['Workshop', '/#workshop'],
+  ['Kontak', '/#contact'],
 ]
 
 export default function SiteHeader() {
