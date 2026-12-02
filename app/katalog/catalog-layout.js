@@ -20,10 +20,10 @@ export default function CatalogLayout({seo,category='',page=1}) {
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px]">
-   <div aria-hidden="true" className="absolute inset-0 hidden bg-right bg-no-repeat md:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"100% 100%"}}/>
+  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px] md:aspect-[3/1]">
+   <div aria-hidden="true" className="absolute inset-0 hidden bg-right bg-no-repeat md:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"cover"}}/>
    <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#f4eadc]/30 via-transparent to-transparent md:block"/>
-   <div className="relative mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:px-10 md:py-8 md:min-h-[240px] lg:min-h-[280px]">
+   <div className="relative mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:px-10 md:py-8 md:min-h-0">
     <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[#735748]"><a href="/">Beranda</a> / {category?<><a href="/katalog">Katalog</a> / {category}</>:'Katalog'}</nav>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#873c29] md:text-xs">Katalog Produk</p>
     <h1 className="max-w-3xl font-serif text-[28px] font-bold leading-tight text-[#542d1d] md:text-[42px]">{seo.heading}</h1>
