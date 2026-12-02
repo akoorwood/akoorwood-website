@@ -20,17 +20,17 @@ export default function CatalogLayout({seo,category='',page=1}) {
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px] sm:flex sm:min-h-[250px] sm:items-center md:min-h-[280px] lg:min-h-[340px]">
-   <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-full bg-right bg-no-repeat sm:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"auto 100%",maskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)",WebkitMaskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)"}}/>
-   <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#f4eadc]/30 via-transparent to-transparent sm:block"/>
-   <div className="relative mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6 lg:px-10 lg:py-8">
+  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px] lg:flex lg:items-center lg:min-h-[340px]">
+   <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-full bg-right bg-no-repeat lg:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"auto 100%",maskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)",WebkitMaskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)"}}/>
+   <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#f4eadc]/30 via-transparent to-transparent lg:block"/>
+   <div aria-hidden="true" className="absolute inset-0 lg:hidden" style={{backgroundImage:"linear-gradient(to bottom,#f4eadc 0%,rgba(244,234,220,.97) 32%,rgba(244,234,220,.65) 48%,transparent 68%),url('/catalog-hero-mobile.webp')",backgroundSize:"100% 100%,cover",backgroundPosition:"center,bottom center"}}/>
+   <div className="relative mx-auto w-full max-w-[1440px] px-4 pt-5 pb-[clamp(155px,35vw,260px)] sm:px-6 sm:pt-6 lg:px-10 lg:py-8">
     <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[#735748]"><a href="/">Beranda</a> / {category?<><a href="/katalog">Katalog</a> / {category}</>:'Katalog'}</nav>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#873c29] md:text-xs">Katalog Produk</p>
-    <h1 className="max-w-3xl sm:max-w-[58%] font-serif text-[28px] font-bold leading-tight text-[#542d1d] sm:text-[30px] lg:text-[42px]">{seo.heading}</h1>
-    <p className="mt-2 max-w-2xl sm:max-w-[58%] text-sm font-medium text-[#633d2d] lg:text-lg">{seo.subtitle}</p>
-    <p className="mt-3 max-w-[580px] sm:w-[54%] lg:w-[52%] border-l-2 border-[#96382e] pl-3 text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
+    <h1 className="max-w-3xl lg:max-w-[58%] font-serif text-[28px] font-bold leading-tight text-[#542d1d] sm:text-[30px] lg:text-[42px]">{seo.heading}</h1>
+    <p className="mt-2 max-w-2xl lg:max-w-[58%] text-sm font-medium text-[#633d2d] lg:text-lg">{seo.subtitle}</p>
+    <p className="mt-3 max-w-[580px] lg:w-[52%] border-l-2 border-[#96382e] pl-3 text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
    </div>
-   <img src="/catalog-hero.webp" alt="" className="block h-auto w-full sm:hidden" style={{aspectRatio:"2/1",objectFit:"cover",objectPosition:"right center"}}/>
   </section>
   <div className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 md:px-10 md:py-6">
    <Catalog key={path+':'+page} initialCategory={category} initialPage={page}/>
