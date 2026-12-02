@@ -29,7 +29,7 @@ export default function HomePage() {
                 <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#bd101b] px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#a30c16] md:px-8 md:py-4 md:text-base">
                   Hubungi WhatsApp
                 </a>
-                <a href="#catalog" className="rounded-full border border-white/90 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#35251c] md:px-8 md:py-4 md:text-base">
+                <a href="/katalog" className="rounded-full border border-white/90 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#35251c] md:px-8 md:py-4 md:text-base">
                   Lihat Katalog
                 </a>
               </div>
