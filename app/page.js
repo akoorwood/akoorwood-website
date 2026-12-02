@@ -5,7 +5,7 @@ import SiteHeader from '../components/site-header'
 
 const whatsapp = 'https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih.'
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
       <SiteHeader />
@@ -121,7 +121,7 @@ export default function HomePage() {
         <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#96382e] px-6 py-3 font-semibold text-[#96382e] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
       </section>
 
-      <ArticleSection articles={getPublishedArticles()} />
+      <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
       <footer id="contact" className="scroll-mt-24 bg-[#30231d] bg-cover bg-center px-6 py-16 text-white md:px-10 md:py-20 md:mx-auto md:max-w-[1440px]" style={{ backgroundImage: "linear-gradient(rgba(24, 14, 9, 0.52), rgba(24, 14, 9, 0.62)), url('/contact-wood-home.png')" }}>
         <div className="mx-auto max-w-6xl">
