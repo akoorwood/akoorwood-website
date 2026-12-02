@@ -1,12 +1,13 @@
-import { MetadataRoute } from 'next'
+import { products } from '../lib/products'
 
 export default function sitemap() {
+  const base = 'https://www.akoorwood.com'
   return [
-    {
-      url: 'https://www.akoorwood.com/',
-      lastModified: new Date(),
+    { url: base + '/', changeFrequency: 'weekly', priority: 1 },
+    ...products.map(product => ({
+      url: base + '/produk/' + product.slug,
       changeFrequency: 'weekly',
-      priority: 1,
-    },
+      priority: 0.8,
+    })),
   ]
 }
