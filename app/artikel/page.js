@@ -3,8 +3,8 @@ import { getPublishedArticles } from '../../lib/articles'
 
 export const metadata = { title: 'Artikel & Panduan Furniture | Akoor Wood', description: 'Inspirasi interior, material kayu, panduan memilih dan merawat furniture.', alternates: { canonical: '/artikel' } }
 
-export default function ArticlesPage() {
-  const articles = getPublishedArticles()
+export default async function ArticlesPage() {
+  const articles = await getPublishedArticles()
   return <main className="min-h-screen bg-[#faf7f2] text-[#4b3025]">
     <SiteHeader />
     <section className="mx-auto max-w-6xl px-6 py-16">
