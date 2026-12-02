@@ -20,7 +20,7 @@ export default function ProductCustomization({ product }) {
   const hasJok = Boolean(product.upholstery?.trim())
   const hasFinishing = product.customFinishing !== false
   if (!hasJok && !hasFinishing) return null
-  return <section aria-labelledby="customization-title" className="mt-8 rounded-xl border border-[#dfcdbb] bg-gradient-to-br from-[#f7eee3] to-[#f0e3d5] p-4 sm:p-5">
+  return <section aria-labelledby="customization-title" className="mt-8 rounded-xl border border-[#dfcdbb] bg-[#f7eee3] p-4 sm:p-5" style={{backgroundImage:"url('/customization-bg.webp')",backgroundSize:"cover",backgroundPosition:"right top",backgroundRepeat:"no-repeat"}}>
     <h2 id="customization-title" className="font-serif text-2xl font-bold text-[#6f392b]">Sesuai Selera Anda</h2>
     <p className="mt-2 text-sm leading-relaxed text-[#66564b]">Punya warna favorit atau ingin menyesuaikan furniture dengan ruangan Anda? Tentu bisa!</p>
     <div className="mt-2 divide-y divide-[#dfcdbb]">
