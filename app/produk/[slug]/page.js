@@ -12,7 +12,8 @@ export function generateMetadata({ params }) {
   const p = products.find(p => p.slug === params.slug)
   if (!p) return {}
   const url = '/produk/' + p.slug
-  return { title: p.seoTitle, description: p.description, alternates: { canonical: url }, openGraph: { title: p.seoTitle + ' | Akoor Wood', description: p.description, url, images: [p.images[0]] }, twitter: { card: 'summary_large_image', title: p.seoTitle, description: p.description, images: [p.images[0]] } }
+  const description = p.seoTitle + ' dari Akoor Wood. Kayu jati, finishing ' + p.finishing + '. Konsultasikan pilihan furniture Anda.'
+  return { title: p.seoTitle, description, alternates: { canonical: url }, openGraph: { title: p.seoTitle + ' | Akoor Wood', description, url, images: [p.images[0]] }, twitter: { card: 'summary_large_image', title: p.seoTitle, description, images: [p.images[0]] } }
 }
 export default function ProductPage({ params }) {
   const p = products.find(p => p.slug === params.slug)
@@ -29,7 +30,7 @@ export default function ProductPage({ params }) {
           <p className="mt-2 text-sm text-[#806e61]">SKU: {p.sku}</p>
           <p className="mt-6 text-3xl font-semibold text-[#6f392b]">{formatPrice(p.price)}</p>
           <p className="mt-1 text-sm text-[#806e61]">Harga per unit</p>
-          <p className="mt-6 leading-relaxed">{p.description}</p>
+          <div className="mt-6 space-y-3 leading-relaxed">{p.description.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
           <ProductOrder product={p} />
           <p className="mt-3 text-sm text-[#806e61]">Konfirmasi ketersediaan, kebutuhan custom, dan pengiriman dengan admin.</p>
         </div>
