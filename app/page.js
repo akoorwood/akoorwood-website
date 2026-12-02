@@ -1,3 +1,4 @@
+import { products, formatPrice } from '../lib/products'
 import SiteHeader from '../components/site-header'
 
 const whatsapp = 'https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih.'
@@ -102,13 +103,15 @@ export default function HomePage() {
           <h2 className="mt-3 text-4xl font-semibold text-[#6f392b]">Produk Unggulan</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[#66564b]">Furniture dengan desain modern, karakter kayu alami, dan pengerjaan penuh perhatian.</p>
         </div>
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-          {[1, 2, 3].map((item) => (
-            <article key={item} className="overflow-hidden rounded-3xl bg-white shadow-md">
-              <div className="h-72 bg-gradient-to-br from-[#d8c4ad] to-[#8f6749]" aria-label="Area foto produk" />
-              <div className="p-6">
-                <h3 className="text-2xl font-semibold text-[#39291f]">Furniture Premium</h3>
-                <p className="mt-3 leading-relaxed text-[#76675c]">Desain modern elegan khas Akoor Wood.</p>
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 md:gap-8">
+          {products.map(product => (
+            <article key={product.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
+              <img src={product.images[0]} alt={product.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" />
+              <div className="flex flex-1 flex-col p-3 sm:p-5">
+                <p className="text-xs text-[#806e61]">{product.category} · {product.sku}</p>
+                <h3 className="mt-2 text-base font-semibold text-[#39291f] sm:text-xl">{product.name}</h3>
+                <p className="mt-2 text-sm font-semibold text-[#6f392b] sm:text-lg">{formatPrice(product.price)}</p>
+                <a href={'https://wa.me/6281226162778?text='+encodeURIComponent('Halo Admin Akoor Wood, saya ingin bertanya tentang '+product.name+' ('+product.sku+').')} target="_blank" rel="noopener noreferrer" className="mt-4 rounded-lg bg-[#bd101b] px-3 py-3 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Tanya via WhatsApp</a>
               </div>
             </article>
           ))}
