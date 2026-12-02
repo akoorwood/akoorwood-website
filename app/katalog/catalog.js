@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { products, formatPrice } from '../../lib/products'
 
 import { categories, categoryUrl } from '../../lib/catalog-seo'
@@ -9,12 +9,32 @@ function CategoryIcon({category}) {
  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0">{paths[category]?<path d={paths[category]}/>:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>}</svg>
 }
 
+function Heart({filled}) {
+ return <svg aria-hidden="true" viewBox="0 0 24 24" fill={filled?'currentColor':'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="h-5 w-5"><path d="M20.8 8.5c0 4.2-8.8 10.1-8.8 10.1S3.2 12.7 3.2 8.5A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.3Z"/></svg>
+}
 export default function Catalog({initialCategory='',initialPage=1}) {
   const category = initialCategory
   const [query,setQuery] = useState('')
   const [sort,setSort] = useState('default')
   const [page,setPage] = useState(initialPage)
-  const filtered = products.filter(p => (!category || p.category === category) && [p.name,p.sku,p.seoTitle,p.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  const [favorites,setFavorites] = useState([])
+  const [onlyFavorites,setOnlyFavorites] = useState(false)
+  const [view,setView] = useState('grid')
+  useEffect(()=>{
+    try {
+      const saved=JSON.parse(localStorage.getItem('akoor-favorites-v1')||'[]')
+      if(Array.isArray(saved)) setFavorites(saved.filter(x=>typeof x==='string'))
+      if(localStorage.getItem('akoor-catalog-view-v1')==='list') setView('list')
+    } catch {}
+  },[])
+  const toggleFavorite = sku => {
+    const next=favorites.includes(sku)?favorites.filter(x=>x!==sku):[...favorites,sku]
+    setFavorites(next)
+    if(onlyFavorites) setPage(1)
+    try {localStorage.setItem('akoor-favorites-v1',JSON.stringify(next))} catch {}
+  }
+  const changeView = mode => {setView(mode);try {localStorage.setItem('akoor-catalog-view-v1',mode)} catch {}}
+  const filtered = products.filter(p => (!category || p.category === category) && (!onlyFavorites || favorites.includes(p.sku)) && [p.name,p.sku,p.seoTitle,p.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   if(sort==='low') filtered.sort((a,b)=>a.price-b.price)
   if(sort==='high') filtered.sort((a,b)=>b.price-a.price)
   if(sort==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name,'id'))
@@ -22,7 +42,7 @@ export default function Catalog({initialCategory='',initialPage=1}) {
   const visible = filtered.slice((page-1)*pageSize,page*pageSize)
   const choose = c => {window.location.assign(categoryUrl(c))}
   const pageUrl = n => categoryUrl(category)+(n>1?'?page='+n:'')
-  const localFilter = Boolean(query.trim()||sort!=='default')
+  const localFilter = Boolean(query.trim()||sort!=='default'||onlyFavorites)
   const go = n => {if(!localFilter){window.location.assign(pageUrl(n));return}setPage(n);document.getElementById('catalog-results')?.scrollIntoView({block:'start'})}
   const pageNumbers = Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=1)
   return <div className="grid items-start gap-4 lg:grid-cols-[205px_minmax(0,1fr)] lg:gap-6">
@@ -40,14 +60,24 @@ export default function Catalog({initialCategory='',initialPage=1}) {
         <div className="relative min-w-0 flex-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#873c29]"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Cari produk" type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari nama produk atau kode..." className="w-full rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] py-2.5 pl-10 pr-2 text-xs sm:text-sm"/></div>
         <select aria-label="Urutkan produk" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}} className="max-w-[42%] rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] px-2 py-2.5 text-xs sm:text-sm"><option value="default">Urutan katalog</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select>
       </div>
-      <p aria-live="polite" className="my-3 text-xs sm:text-sm text-[#806e61]">{filtered.length?'Menampilkan '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,filtered.length)+' dari '+filtered.length+' produk':'Tidak ada produk yang cocok.'}</p>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 xl:gap-4">
-        {visible.map(p=><article key={p.sku} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-[#fcf9f5] shadow-sm transition-shadow hover:shadow-md">
-          <a href={'/produk/'+p.slug}><img src={p.images[0]} alt={p.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full bg-[#f8f5f0] object-contain"/></a>
-          <div className="flex flex-1 flex-col p-2.5 sm:p-3"><p className="text-[10px] text-[#806e61]">{p.category}<span className="ml-1">· {p.sku}</span></p><h3 className="mt-1 text-sm font-semibold sm:text-base"><a href={'/produk/'+p.slug}>{p.name}</a></h3><p className="mt-1 text-sm font-bold text-[#96382e] sm:text-lg">{formatPrice(p.price)}</p><div className="mt-auto pt-3"><a href={'/produk/'+p.slug} className="block rounded-lg border border-[#96382e] px-2 py-2 text-center text-xs font-semibold text-[#873c29] hover:bg-[#96382e] hover:text-white">Lihat Detail →</a></div></div>
+      <div className="my-3 flex flex-wrap items-center justify-between gap-2">
+       <p aria-live="polite" className="text-xs text-[#806e61] sm:text-sm">{filtered.length?'Menampilkan '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,filtered.length)+' dari '+filtered.length+' produk':'Tidak ada produk yang cocok.'}</p>
+       <div className="flex items-center gap-2">
+        <button type="button" aria-pressed={onlyFavorites} onClick={()=>{setOnlyFavorites(!onlyFavorites);setPage(1)}} className={'flex items-center gap-1 rounded-lg border border-[#dfcdbb] px-2 py-2 text-xs '+(onlyFavorites?'bg-[#96382e] text-white':'bg-[#fcf9f5] text-[#873c29]')}><Heart filled={onlyFavorites}/>Favorit ({favorites.length})</button>
+        <div className="flex rounded-lg border border-[#dfcdbb] bg-[#f1e7da] p-0.5" role="group" aria-label="Tampilan katalog">
+         {['grid','list'].map(mode=><button key={mode} type="button" aria-label={mode==='grid'?'Tampilan grid':'Tampilan daftar'} title={mode==='grid'?'Grid':'List'} aria-pressed={view===mode} onClick={()=>changeView(mode)} className={'rounded-md p-2 '+(view===mode?'bg-[#96382e] text-white':'text-[#633d2d]')}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4">{mode==='grid'?<path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>:<path d="M3 5h2 M8 5h13 M3 12h2 M8 12h13 M3 19h2 M8 19h13"/>}</svg></button>)}
+        </div>
+       </div>
+      </div>
+      <div className={view==='grid'?'grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 xl:gap-4':'grid grid-cols-1 gap-3'}>
+        {visible.map(p=><article key={p.sku} className={'flex min-w-0 overflow-hidden rounded-xl border border-[#eadfd3] bg-[#fcf9f5] shadow-sm transition-shadow hover:shadow-md '+(view==='grid'?'flex-col':'flex-row items-stretch')}>
+          <div className={'relative shrink-0 '+(view==='grid'?'w-full':'w-[36%] max-w-[180px]')}><a href={'/produk/'+p.slug} className="block"><img src={p.images[0]} alt={p.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full bg-[#f8f5f0] object-contain"/></a>
+           <button type="button" aria-pressed={favorites.includes(p.sku)} aria-label={(favorites.includes(p.sku)?'Hapus favorit ':'Tambahkan favorit ')+p.name} onClick={()=>toggleFavorite(p.sku)} className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#fcf9f5] text-[#96382e] shadow-sm"><Heart filled={favorites.includes(p.sku)}/></button>
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col p-2.5 sm:p-3"><p className="text-[10px] text-[#806e61]">{p.category}<span className="ml-1">· {p.sku}</span></p><h3 className="mt-1 text-sm font-semibold sm:text-base"><a href={'/produk/'+p.slug}>{p.name}</a></h3><p className="mt-1 text-sm font-bold text-[#96382e] sm:text-lg">{formatPrice(p.price)}</p>{view==='list'&&<p className="mt-2 hidden text-sm text-[#66564b] sm:block">{p.seoTitle}</p>}<div className="mt-auto pt-3"><a href={'/produk/'+p.slug} className="block rounded-lg border border-[#96382e] px-2 py-2 text-center text-xs font-semibold text-[#873c29] hover:bg-[#96382e] hover:text-white">Lihat Detail →</a></div></div>
         </article>)}
       </div>
-      {!filtered.length&&<button className="mt-3 underline" onClick={()=>{setQuery('');choose('')}}>Tampilkan semua produk</button>}
+      {!filtered.length&&<button className="mt-3 underline" onClick={()=>{setQuery('');setOnlyFavorites(false);setPage(1);if(category)choose('')}}>Tampilkan semua produk</button>}
       {pages>1&&<nav aria-label="Halaman katalog" className="mt-8 flex flex-wrap items-center justify-center gap-2"><button aria-label="Halaman sebelumnya" disabled={page===1} onClick={()=>go(page-1)} className="rounded border px-3 py-2 disabled:opacity-40">‹</button>{pageNumbers.map((n,i)=><span key={n} className="flex items-center gap-2">{i>0&&n-pageNumbers[i-1]>1&&<span>…</span>}<a href={pageUrl(n)} aria-current={page===n?'page':undefined} onClick={e=>{if(localFilter){e.preventDefault();go(n)}}} className={'rounded border px-3 py-2 '+(page===n?'bg-[#96382e] text-white':'bg-white')}>{n}</a></span>)}<button aria-label="Halaman berikutnya" disabled={page===pages} onClick={()=>go(page+1)} className="rounded border px-3 py-2 disabled:opacity-40">›</button></nav>}
     </section>
   </div>
