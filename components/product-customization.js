@@ -20,5 +20,5 @@ export default function ProductCustomization({ product }) {
       {hasFinishing && <div className="flex items-center gap-3 py-4"><div className="w-24 shrink-0 sm:w-28"><MaterialIllustration /></div><div><h3 className="font-semibold">Custom Warna Kayu</h3><p className="mt-1 text-sm leading-relaxed text-[#66564b]">Suka warna kayu natural, lebih terang, atau lebih gelap? Warna finishing bisa kami sesuaikan dengan keinginan Anda.</p></div></div>}
     </div>
     <p className="border-t border-[#dfcdbb] pt-3 text-xs leading-relaxed text-[#66564b]">Gambar hanya sebagai contoh. Punya pilihan lain? Yuk, diskusikan bersama kami.</p>
-  </section>
+  <a href="/custom" className="mt-4 inline-flex rounded-full border border-[#a63d32] px-4 py-2 text-sm font-semibold text-[#a63d32] hover:bg-[#ead8ca]">Jelajahi Pilihan Custom →</a></section>
 }
