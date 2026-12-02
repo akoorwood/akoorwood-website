@@ -20,15 +20,15 @@ export default function CatalogLayout({seo,category='',page=1}) {
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px] md:aspect-[3/1]">
-   <div aria-hidden="true" className="absolute inset-0 hidden bg-right bg-no-repeat md:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"cover"}}/>
+  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px] md:flex md:min-h-[320px] md:items-center lg:min-h-[340px]">
+   <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-full bg-right bg-no-repeat md:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"auto 100%",maskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)",WebkitMaskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)"}}/>
    <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#f4eadc]/30 via-transparent to-transparent md:block"/>
-   <div className="relative mx-auto max-w-[1440px] px-4 py-5 sm:px-6 md:px-10 md:py-8 md:min-h-0">
+   <div className="relative mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 md:px-10 md:py-8">
     <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[#735748]"><a href="/">Beranda</a> / {category?<><a href="/katalog">Katalog</a> / {category}</>:'Katalog'}</nav>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#873c29] md:text-xs">Katalog Produk</p>
-    <h1 className="max-w-3xl font-serif text-[28px] font-bold leading-tight text-[#542d1d] md:text-[42px]">{seo.heading}</h1>
-    <p className="mt-2 max-w-2xl text-sm font-medium text-[#633d2d] md:text-lg">{seo.subtitle}</p>
-    <p className="mt-3 max-w-[580px] border-l-2 border-[#96382e] pl-3 text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
+    <h1 className="max-w-3xl md:max-w-[58%] font-serif text-[28px] font-bold leading-tight text-[#542d1d] md:text-[42px]">{seo.heading}</h1>
+    <p className="mt-2 max-w-2xl md:max-w-[58%] text-sm font-medium text-[#633d2d] md:text-lg">{seo.subtitle}</p>
+    <p className="mt-3 max-w-[580px] md:w-[52%] border-l-2 border-[#96382e] pl-3 text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
    </div>
    <img src="/catalog-hero.webp" alt="" className="block w-full h-auto md:hidden"/>
   </section>
