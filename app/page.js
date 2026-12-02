@@ -106,12 +106,12 @@ export default function HomePage() {
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 md:gap-8">
           {products.map(product => (
             <article key={product.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
-              <img src={product.images[0]} alt={product.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" />
+              <a href={'/produk/'+product.slug}><img src={product.images[0]} alt={product.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" /></a>
               <div className="flex flex-1 flex-col p-3 sm:p-5">
-                <p className="text-xs text-[#806e61]">{product.category} · {product.sku}</p>
-                <h3 className="mt-2 text-base font-semibold text-[#39291f] sm:text-xl">{product.name}</h3>
+                <p className="text-xs text-[#806e61]">{product.category}<span className="block whitespace-nowrap">{product.sku}</span></p>
+                <h3 className="mt-2 text-base font-semibold text-[#39291f] sm:text-xl"><a href={'/produk/'+product.slug}>{product.name}</a></h3>
                 <p className="mt-2 text-sm font-semibold text-[#6f392b] sm:text-lg">{formatPrice(product.price)}</p>
-                <a href={'https://wa.me/6281226162778?text='+encodeURIComponent('Halo Admin Akoor Wood, saya ingin bertanya tentang '+product.name+' ('+product.sku+').')} target="_blank" rel="noopener noreferrer" className="mt-4 rounded-lg bg-[#bd101b] px-3 py-3 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Tanya via WhatsApp</a>
+                <div className="mt-auto pt-4"><a href={'/produk/'+product.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div>
               </div>
             </article>
           ))}
