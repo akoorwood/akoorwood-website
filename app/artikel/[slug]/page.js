@@ -159,7 +159,7 @@ export default async function ArticlePage({ params }) {
       <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight md:text-4xl">{a.title}</h1>
       <time dateTime={a.publishedAt} className="mt-3 block text-sm text-[#66564b]">{date}</time>
       <p className="mt-5 text-lg leading-relaxed text-[#66564b]">{a.excerpt}</p>
-      {a.image && <img src={a.image} alt={a.imageAlt || a.title} className="mt-7 aspect-[16/10] w-full rounded-lg object-cover"/>}
+      {a.image && <img src={a.image} alt={a.imageAlt || a.title} className="mt-7 h-auto w-full rounded-lg object-contain"/>}
       <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===Math.floor(body.length/3)?files[0]:i===Math.floor(body.length*2/3)?files[1]:null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5"><ArticleBlock p={p}/>{file && <figure className="mx-auto max-w-xl py-3"><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#66564b]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
       <p className="mt-8 text-xs leading-relaxed text-[#66564b]">Catatan visual: gambar merupakan ilustrasi editorial, bukan dokumentasi produk asli Akoor Wood.</p>
       <div className="mt-8 flex flex-wrap gap-3"><a href="/katalog" className="rounded-full border border-[#96382e] px-6 py-3 text-sm font-semibold text-[#96382e]">Jelajahi Katalog</a><a href="/custom" className="rounded-full px-6 py-3 text-sm font-semibold text-[#96382e]">Custom Studio →</a></div>
