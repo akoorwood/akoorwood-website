@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
-import { getPublishedArticle } from '../../../lib/articles'
+import { getPublishedArticle, getPublishedArticles } from '../../../lib/articles'
 
 const illustrations = {
   "keunggulan-kayu-jati-untuk-furnitur": [
@@ -55,24 +55,99 @@ const illustrations = {
 }
 const imageBase = 'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/'
 
+const relatedSlugs = {
+  "keunggulan-kayu-jati-untuk-furnitur": [
+    "perbedaan-kayu-jati-dan-mahoni",
+    "keunikan-serat-kayu-alami",
+    "cara-merawat-furnitur-kayu-jati"
+  ],
+  "perbedaan-kayu-jati-dan-mahoni": [
+    "keunggulan-kayu-jati-untuk-furnitur",
+    "keunikan-serat-kayu-alami",
+    "furnitur-custom-vs-siap-pakai"
+  ],
+  "keunikan-serat-kayu-alami": [
+    "keunggulan-kayu-jati-untuk-furnitur",
+    "perbedaan-kayu-jati-dan-mahoni",
+    "cara-merawat-furnitur-kayu-jati"
+  ],
+  "panduan-ukuran-meja-makan": [
+    "cara-memilih-kursi-makan",
+    "furnitur-custom-vs-siap-pakai",
+    "menata-ruang-tamu-kecil"
+  ],
+  "furnitur-custom-vs-siap-pakai": [
+    "panduan-ukuran-meja-makan",
+    "cara-memilih-kursi-makan",
+    "furnitur-kayu-rumah-minimalis-modern"
+  ],
+  "cara-memilih-kursi-makan": [
+    "panduan-ukuran-meja-makan",
+    "furnitur-custom-vs-siap-pakai",
+    "cara-merawat-furnitur-kayu-jati"
+  ],
+  "furnitur-kayu-rumah-minimalis-modern": [
+    "mengenal-konsep-interior-japandi",
+    "menata-ruang-tamu-kecil",
+    "keunikan-serat-kayu-alami"
+  ],
+  "mengenal-konsep-interior-japandi": [
+    "furnitur-kayu-rumah-minimalis-modern",
+    "menata-ruang-tamu-kecil",
+    "furnitur-custom-vs-siap-pakai"
+  ],
+  "menata-ruang-tamu-kecil": [
+    "furnitur-kayu-rumah-minimalis-modern",
+    "mengenal-konsep-interior-japandi",
+    "panduan-ukuran-meja-makan"
+  ],
+  "cara-merawat-furnitur-kayu-jati": [
+    "kesalahan-membersihkan-furnitur-kayu",
+    "melindungi-furnitur-kayu-dari-kelembapan",
+    "keunggulan-kayu-jati-untuk-furnitur"
+  ],
+  "kesalahan-membersihkan-furnitur-kayu": [
+    "cara-merawat-furnitur-kayu-jati",
+    "melindungi-furnitur-kayu-dari-kelembapan",
+    "keunikan-serat-kayu-alami"
+  ],
+  "melindungi-furnitur-kayu-dari-kelembapan": [
+    "cara-merawat-furnitur-kayu-jati",
+    "kesalahan-membersihkan-furnitur-kayu",
+    "keunggulan-kayu-jati-untuk-furnitur"
+  ]
+}
+
 export async function generateMetadata({ params }) {
   const a = await getPublishedArticle(params.slug)
   if (!a) return { title: 'Artikel tidak ditemukan', robots: { index: false } }
-  return { title: a.title + ' | Akoor Wood', description: a.excerpt, alternates: { canonical: '/artikel/' + encodeURIComponent(a.slug) } }
+  const url = '/artikel/' + encodeURIComponent(a.slug)
+  return { title: a.title + ' | Akoor Wood', description: a.excerpt, alternates: { canonical: url }, openGraph: { type: 'article', title: a.title, description: a.excerpt, url, publishedTime: a.publishedAt, ...(a.image ? {images:[{url:a.image,alt:a.imageAlt || a.title}]} : {}) } }
 }
 export default async function ArticlePage({ params }) {
   const a = await getPublishedArticle(params.slug)
   if (!a) notFound()
+  const all = (await getPublishedArticles()).filter(b=>b.slug!==a.slug)
+  const preferred = (relatedSlugs[a.slug] || []).map(slug=>all.find(b=>b.slug===slug)).filter(Boolean)
+  const related = [...preferred,...all.filter(b=>b.category===a.category&&!preferred.includes(b)),...all.filter(b=>b.category!==a.category&&!preferred.includes(b))].slice(0,3)
+  const date = new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeZone:'Asia/Jakarta'}).format(new Date(a.publishedAt))
+  const schema = {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.excerpt,datePublished:a.publishedAt,image:a.image,author:{'@type':'Organization',name:'Akoor Wood'},publisher:{'@type':'Organization',name:'Akoor Wood'},mainEntityOfPage:'https://www.akoorwood.com/artikel/'+encodeURIComponent(a.slug)}
+  const body = a.paragraphs.filter(p=>!p.startsWith('Catatan visual:'))
   return <main className="min-h-screen bg-[#faf7f2] text-[#4b3025]">
     <SiteHeader />
-    <article className="mx-auto max-w-3xl px-6 py-16">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
+    <article className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-14">
       <a href="/artikel" className="text-sm text-[#96382e]">← Semua Artikel</a>
-      <p className="mt-8 text-xs font-semibold uppercase tracking-wider">{a.category}</p>
-      <h1 className="mt-3 text-4xl font-semibold">{a.title}</h1>
-      <p className="mt-4 text-lg text-[#66564b]">{a.excerpt}</p>
-      {a.image && <img src={a.image} alt={a.imageAlt || ''} width={800} height={600} className="mt-8 w-full rounded-xl"/>}
-      <div className="mt-8 space-y-5 leading-relaxed">{a.paragraphs.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===1?files[0]:i===3?files[1]:i===5?files[2]:null; return <div key={i} className="space-y-5"><p>{p}</p>{file && <figure><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-xl"/><figcaption className="mt-2 text-sm text-[#66564b]">Ilustrasi editorial</figcaption></figure>}</div>})}</div>
-      <a href="/katalog" className="mt-10 inline-block rounded-full border border-[#96382e] px-6 py-3 text-[#96382e]">Jelajahi Katalog</a>
+      <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-[#96382e]">{a.category}</p>
+      <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight md:text-4xl">{a.title}</h1>
+      <time dateTime={a.publishedAt} className="mt-3 block text-sm text-[#66564b]">{date}</time>
+      <p className="mt-5 text-lg leading-relaxed text-[#66564b]">{a.excerpt}</p>
+      {a.image && <img src={a.image} alt={a.imageAlt || a.title} className="mt-7 aspect-[16/10] w-full rounded-lg object-cover"/>}
+      <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===Math.floor(body.length/3)?files[0]:i===Math.floor(body.length*2/3)?files[1]:null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5">{heading?<h2 className="mt-7 font-serif text-2xl font-semibold">{p.slice(3)}</h2>:<p>{p}</p>}{file && <figure className="mx-auto max-w-xl py-3"><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#66564b]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
+      <p className="mt-8 text-xs leading-relaxed text-[#66564b]">Catatan visual: gambar merupakan ilustrasi editorial, bukan dokumentasi produk asli Akoor Wood.</p>
+      <div className="mt-8 flex flex-wrap gap-3"><a href="/katalog" className="rounded-full border border-[#96382e] px-6 py-3 text-sm font-semibold text-[#96382e]">Jelajahi Katalog</a><a href="/custom" className="rounded-full px-6 py-3 text-sm font-semibold text-[#96382e]">Custom Studio →</a></div>
     </article>
+    {related.length>0 && <section aria-labelledby="related-title" className="mx-auto max-w-5xl border-t border-[#e3d8cc] px-5 py-10 sm:px-6 md:py-14"><h2 id="related-title" className="font-serif text-2xl font-semibold">Baca Juga</h2><div className="mt-6 grid gap-6 sm:grid-cols-3">{related.map(b=><a key={b.slug} href={'/artikel/'+encodeURIComponent(b.slug)} className="block group">{b.image&&<img src={b.image} alt={b.imageAlt||b.title} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover"/>}<p className="mt-3 text-xs text-[#96382e]">{b.category}</p><h3 className="mt-2 font-semibold leading-snug group-hover:underline">{b.title}</h3></a>)}</div></section>}
+    <footer className="border-t border-[#e3d8cc] px-6 py-8 text-center text-sm text-[#66564b]"><p className="font-semibold tracking-wider text-[#4b3025]">AKOOR WOOD</p><p className="mt-2">Dari Kayu Menjadi Cerita</p><a href="/#contact" className="mt-4 inline-block text-[#96382e]">Hubungi Kami →</a><p className="mt-5 text-xs">© 2026 Akoor Wood</p></footer>
   </main>
 }
