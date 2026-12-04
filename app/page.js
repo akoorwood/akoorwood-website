@@ -11,7 +11,7 @@ export default async function HomePage() {
       <SiteHeader />
 
       <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#405866] text-white mx-auto max-w-[1440px]">
-        <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-x-0 top-0 h-[clamp(185px,43vw,265px)] w-full object-cover object-[right_65%] max-sm:scale-[1.13] max-sm:origin-right sm:inset-0 sm:h-full sm:object-[center_72%]" />
+        <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-x-0 top-0 h-[clamp(185px,43vw,265px)] w-full object-cover object-[right_65%]  sm:inset-0 sm:h-full sm:object-[center_72%]" />
         <div className="absolute inset-x-0 top-0 h-[clamp(185px,43vw,265px)] bg-gradient-to-t from-[#405866] via-[#405866]/5 via-30% to-transparent sm:inset-0 sm:h-full sm:bg-gradient-to-r sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-[380px] max-w-7xl flex-col justify-end px-5 pb-5 pt-[clamp(170px,40vw,245px)] sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(400px,36vw,520px)] lg:px-20">
           <div className="max-w-md sm:max-w-[44%] lg:max-w-[48%]">
