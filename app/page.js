@@ -72,11 +72,11 @@ export default async function HomePage() {
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
       <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
-        <div className="relative isolate overflow-hidden sm:min-h-[360px] lg:min-h-[460px]">
-          <div className="relative overflow-hidden sm:absolute sm:inset-y-0 sm:right-0 sm:w-[60%] lg:w-[65%]">
-            <div className="relative w-full sm:h-full">
-            <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-auto w-full sm:h-full sm:object-cover sm:object-right sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
-            <div className="absolute left-[19%] top-[8%] w-[39%] sm:left-[0%] sm:top-[5%] sm:w-[32%] lg:left-[8%] lg:w-[34%]">
+        <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
+          <div className="absolute inset-y-0 right-0 w-[65%] overflow-hidden sm:w-[60%] lg:w-[65%]">
+            <div className="relative w-full h-full">
+            <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
+            <div className="absolute left-[2%] top-[4%] w-[45%] sm:left-[0%] sm:top-[5%] sm:w-[32%] lg:left-[8%] lg:w-[34%]">
               <svg viewBox="0 0 300 190" className="h-auto w-full" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
                 <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
                 <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
@@ -89,16 +89,16 @@ export default async function HomePage() {
             </div>
             </div>
           </div>
-          <div className="relative mx-auto max-w-6xl px-4 py-5 sm:px-8 sm:py-8 lg:px-6 lg:py-12">
-            <div className="max-w-lg sm:max-w-[43%]">
+          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[340px] max-sm:flex max-sm:items-center sm:px-8 sm:py-8 lg:px-6 lg:py-12">
+            <div className="max-w-[53%] sm:max-w-[43%]">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
-              <h2 className="mt-2 sm:mt-4 text-[clamp(1.4rem,6vw,1.875rem)] font-semibold leading-tight tracking-tight sm:text-2xl lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
-              <p className="mt-3 sm:mt-5 text-sm sm:text-base leading-relaxed text-[#66564b]">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
+              <h2 className="mt-2 sm:mt-4 text-[clamp(1.05rem,4vw,1.5rem)] font-semibold leading-tight tracking-tight sm:text-2xl lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
+              <p className="mt-3 sm:mt-5 text-xs sm:text-base leading-relaxed text-[#66564b]">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
               <div className="mt-3 sm:mt-8 border-l-2 border-[#bd101b] pl-4">
-                <h3 className="text-lg sm:text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
-                <p className="mt-2 text-sm text-[#66564b]">Dari Kayu Menjadi Cerita</p>
+                <h3 className="text-sm sm:text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
+                <p className="mt-2 text-xs sm:text-sm text-[#66564b]">Dari Kayu Menjadi Cerita</p>
               </div>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 sm:mt-8 inline-flex w-full max-w-full items-center justify-center sm:w-auto rounded-full bg-[#bd101b] px-5 py-3.5 text-center text-sm sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 sm:mt-8 inline-flex w-auto max-w-full items-center justify-center sm:w-auto rounded-full bg-[#bd101b] px-3 py-3 text-center text-xs sm:text-sm sm:py-3.5 sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#a30c16]"><span className="sm:hidden">Hubungi WhatsApp</span><span className="hidden sm:inline">Hubungi Kami via WhatsApp</span> <span className="ml-2" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
