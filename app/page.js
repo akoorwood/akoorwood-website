@@ -12,7 +12,7 @@ export default async function HomePage() {
 
       <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#4a3024] text-white md:mx-auto md:max-w-[1440px]">
         <img
-          src="/akoor-hero-interior.png"
+          src="/akoorwood-hero-v2-1.webp"
           alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping"
           className="block h-auto w-full object-contain lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-[center_72%]"
         />
