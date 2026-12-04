@@ -87,7 +87,7 @@ export default async function HomePage() {
         <div className="relative isolate overflow-hidden md:min-h-[500px] lg:min-h-[540px]">
           <div className="relative md:absolute md:bottom-0 md:right-0 md:h-full md:aspect-[1586/992]">
             <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:h-full md:w-full md:object-contain md:[mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"/>
-            <div className="absolute left-[36%] top-[15%] hidden w-[29%] md:block">
+            <div className="absolute left-[36%] top-[12%] hidden w-[29%] md:block">
               <svg viewBox="0 0 300 190" className="h-auto w-full" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
                 <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
                 <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
