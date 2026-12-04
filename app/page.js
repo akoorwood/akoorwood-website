@@ -83,11 +83,11 @@ export default async function HomePage() {
 
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
-      <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#30190e] text-white">
+      <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
         <div className="relative isolate overflow-hidden lg:min-h-[540px]">
-          <div className="relative lg:absolute lg:bottom-0 lg:right-0 lg:h-full lg:aspect-[1586/992]">
-            <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full lg:h-full lg:w-full lg:object-contain lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_16%,black_66%)]"/>
-            <div className="absolute left-[36%] top-[12%] w-[29%]">
+          <div className="relative lg:absolute lg:bottom-0 lg:right-0 lg:h-full lg:aspect-[2/1]">
+            <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-auto w-full lg:h-full lg:w-full lg:object-contain lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_8%,black_42%)]"/>
+            <div className="absolute left-[27%] top-[7%] w-[32%]">
               <svg viewBox="0 0 300 190" className="h-auto w-full" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
                 <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
                 <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
@@ -101,18 +101,18 @@ export default async function HomePage() {
           </div>
           <div className="relative mx-auto max-w-6xl px-6 py-8 sm:px-10 sm:py-10 lg:py-20">
             <div className="max-w-lg lg:max-w-[40%]">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e5bca5]">Hubungi Kami</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
-              <p className="mt-5 text-base leading-relaxed text-white/85">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
+              <p className="mt-5 text-base leading-relaxed text-[#66564b]">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
               <div className="mt-8 border-l-2 border-[#bd101b] pl-5">
                 <h3 className="text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
-                <p className="mt-2 text-sm text-white/75">Dari Kayu Menjadi Cerita</p>
+                <p className="mt-2 text-sm text-[#66564b]">Dari Kayu Menjadi Cerita</p>
               </div>
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex max-w-full items-center justify-center rounded-full bg-[#bd101b] px-5 py-3.5 text-center text-sm sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
-        <div className="bg-[#30190e] px-6 py-5 text-center text-xs text-white/75">
+        <div className="bg-[#f8efe2] px-6 py-5 text-center text-xs text-[#66564b]">
           <div className="mx-auto max-w-6xl">© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</div>
         </div>
       </footer>
