@@ -1,9 +1,11 @@
+import { getPublishedArticles } from '../lib/articles'
+import ArticleSection from '../components/article-section'
 import { products, formatPrice } from '../lib/products'
 import SiteHeader from '../components/site-header'
 
 const whatsapp = 'https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih.'
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
       <SiteHeader />
@@ -119,50 +121,7 @@ export default function HomePage() {
         <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#96382e] px-6 py-3 font-semibold text-[#96382e] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
       </section>
 
-      <section id="workshop" className="relative scroll-mt-24 overflow-hidden bg-[#faf7f2] px-6 py-14 text-[#4b3025] sm:py-16 md:py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#9a725d]">Dari Awal Hingga Selesai</p>
-            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Proses Kami</h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#806e61] md:text-base">
-              Dari pemilihan kayu, pengerjaan, hingga finishing, setiap tahap dilakukan dengan perhatian pada detail dan kualitas.
-            </p>
-          </div>
-          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:gap-5">
-            <div className="flex flex-col items-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#bd101b] text-white shadow-lg ring-4 ring-white/10">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-7h6v7M8 9h.01M16 9h.01"/></svg>
-              </span>
-              <h3 className="mt-3 text-sm font-semibold">Pilih Kayu</h3>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#bd101b] text-white shadow-lg ring-4 ring-white/10">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m14.5 4.5 5 5M4 20l4.8-1.2L20 7.6a2.12 2.12 0 0 0-3-3L5.2 16.4 4 20Z"/><path d="m13 6 5 5M3 21h7"/></svg>
-              </span>
-              <h3 className="mt-3 text-sm font-semibold">Pengerjaan</h3>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#bd101b] text-white shadow-lg ring-4 ring-white/10">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h16M7 16l8-8 3 3-8 8H7v-3Z"/><path d="m14 9 2-2M17 4v-2M20 7h2M5 5l1 1M3 10h2"/></svg>
-              </span>
-              <h3 className="mt-3 text-sm font-semibold">Finishing</h3>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#bd101b] text-white shadow-lg ring-4 ring-white/10">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <h3 className="mt-3 text-sm font-semibold">Quality Check</h3>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#bd101b] text-white shadow-lg ring-4 ring-white/10">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>
-              </span>
-              <h3 className="mt-3 text-sm font-semibold">Pengiriman</h3>
-            </div>
-          </div>
-        </div>
-        <div className="mt-8 text-center"><a href="/workshop" className="inline-block rounded-full border border-[#96382e] px-6 py-3 text-sm font-semibold text-[#96382e]">Lihat Workshop Kami →</a></div>
-      </section>
+      <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
       <footer id="contact" className="scroll-mt-24 bg-[#30231d] bg-cover bg-center px-6 py-16 text-white md:px-10 md:py-20 md:mx-auto md:max-w-[1440px]" style={{ backgroundImage: "linear-gradient(rgba(24, 14, 9, 0.52), rgba(24, 14, 9, 0.62)), url('/contact-wood-home.png')" }}>
         <div className="mx-auto max-w-6xl">
