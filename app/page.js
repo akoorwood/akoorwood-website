@@ -69,33 +69,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="mx-auto grid max-w-6xl scroll-mt-24 items-start gap-8 px-6 py-14 sm:gap-10 sm:py-16 md:grid-cols-[1.15fr_.85fr] md:gap-14 md:py-24">
+      <section id="about" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-8 px-6 py-14 sm:py-16 md:grid-cols-2 md:gap-14 md:py-24">
+        <figure>
+          <img src="/workshop-pengerjaan.webp" alt="Ilustrasi proses pengerjaan furnitur kayu oleh pengrajin" loading="lazy" className="h-auto w-full rounded-xl"/>
+          <figcaption className="mt-2 text-xs text-[#806e61]">Ilustrasi proses pengerjaan furnitur kayu.</figcaption>
+        </figure>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a66e50]">Cerita Kami</p>
-          <h2 className="mt-3 text-4xl font-semibold text-[#6f392b]">Tentang Akoor Wood</h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#66564b] md:text-lg">
-            <p>
-              Akoor Wood merupakan brand furniture Jepara yang menghadirkan perpaduan keindahan kayu alami, desain modern, dan pengerjaan berkualitas dari pengrajin berpengalaman.
-            </p>
-            <p>
-              Kami memproduksi berbagai kebutuhan furniture, mulai dari kursi cafe, kursi makan, meja, sofa, hingga furniture custom sesuai kebutuhan ruang dan karakter pelanggan.
-            </p>
-            <p>
-              Setiap produk dibuat dengan memperhatikan pemilihan material, detail konstruksi, kenyamanan, serta nilai estetika. Kami percaya furniture bukan sekadar pelengkap ruangan, tetapi bagian dari cerita dan karakter sebuah tempat.
-            </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#96382e]">Tentang Akoor Wood</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#6f392b] md:text-4xl">Dari Kayu Menjadi Cerita</h2>
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-[#66564b]">
+            <p>Berawal dari Jepara, Akoor Wood menghadirkan furnitur yang mempertemukan karakter alami kayu dengan keterampilan pengrajin dan kebutuhan ruang masa kini.</p>
+            <p>Dari kursi makan dan meja hingga sofa serta furnitur custom, kami memperhatikan pemilihan material, konstruksi, kenyamanan dan detail finishing dalam setiap pengerjaan.</p>
+            <p>Bagi kami, furnitur bukan sekadar pengisi ruangan. Kami ingin setiap karya memiliki fungsi, karakter dan nilai yang dapat dinikmati dalam kehidupan sehari-hari.</p>
           </div>
-        </div>
-        <div className="space-y-5">
-          <div className="rounded-3xl bg-[#6f392b] p-8 text-white shadow-xl md:p-10">
-            <h3 className="text-2xl font-semibold">Filosofi Kami</h3>
-            <p className="mt-4 leading-relaxed text-white/85">Kayu yang baik akan hidup puluhan tahun.</p>
-            <p className="mt-3 leading-relaxed text-white/85">Kami ingin menghadirkan furniture yang tidak hanya indah saat pertama dilihat, tetapi tetap nyaman, fungsional, dan bernilai dalam jangka panjang.</p>
-          </div>
-          <div className="rounded-3xl border border-[#d8c7b8] bg-white/70 p-8 md:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#a66e50]">Arah Kami</p>
-            <h3 className="mt-3 text-xl font-semibold text-[#6f392b]">Visi Akoor Wood</h3>
-            <p className="mt-3 leading-relaxed text-[#66564b]">Menjadi pilihan terpercaya untuk furniture kayu berkualitas dari Jepara.</p>
-          </div>
+          <a href="/workshop" className="mt-6 inline-flex items-center gap-2 border-b border-[#96382e] pb-1 text-sm font-semibold text-[#96382e] hover:text-[#6f392b]">Kenali proses pengerjaan kami <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
