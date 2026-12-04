@@ -11,16 +11,16 @@ export default async function HomePage() {
       <SiteHeader />
 
       <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#405866] text-white mx-auto max-w-[1440px]">
-        <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-x-0 top-0 h-[clamp(185px,43vw,265px)] w-full object-cover object-[right_65%]  sm:inset-0 sm:h-full sm:object-[center_72%]" />
-        <div className="absolute inset-x-0 top-0 h-[clamp(185px,43vw,265px)] bg-gradient-to-t from-[#405866] via-[#405866]/5 via-30% to-transparent sm:inset-0 sm:h-full sm:bg-gradient-to-r sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent" />
-        <div className="relative z-10 mx-auto flex min-h-[380px] max-w-7xl flex-col justify-end px-5 pb-5 pt-[clamp(170px,40vw,245px)] sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(400px,36vw,520px)] lg:px-20">
-          <div className="max-w-md sm:max-w-[44%] lg:max-w-[48%]">
+        <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-[center_72%]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#172832]/95 via-[#172832]/70 via-40% to-transparent sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent" />
+        <div className="relative z-10 mx-auto flex min-h-[clamp(320px,65vw,370px)] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(400px,36vw,520px)] lg:px-20">
+          <div className="max-w-[58%] sm:max-w-[44%] lg:max-w-[48%]">
             <span className="mb-3 block h-1 w-12 rounded-full bg-[#c91420]" />
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90 sm:text-xs">Handcrafted Furniture</p>
-            <h1 className="text-[clamp(1.65rem,6vw,2.2rem)] font-semibold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.5rem,4.3vw,4.5rem)]">AKOOR WOOD</h1>
-            <p className="mt-1 text-lg font-light sm:mt-3 lg:text-2xl">Dari Kayu Menjadi Cerita</p>
-            <p className="mt-3 text-sm leading-relaxed text-white/90 lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
-            <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">
+            <h1 className="text-[clamp(1.25rem,4.5vw,2.2rem)] font-semibold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.5rem,4.3vw,4.5rem)]">AKOOR WOOD</h1>
+            <p className="mt-1 text-sm font-light sm:mt-3 sm:text-lg lg:text-2xl">Dari Kayu Menjadi Cerita</p>
+            <p className="mt-3 text-xs leading-relaxed sm:text-sm text-white/90 lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
+            <div className="mt-4 flex flex-wrap gap-2 max-[400px]:flex-col max-[400px]:items-start lg:mt-6">
               <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#bd101b] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#a30c16] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
               <a href="/katalog" className="rounded-full border border-white/90 bg-white/10 px-4 py-3 text-center text-xs font-semibold text-white hover:bg-white hover:text-[#35251c] lg:px-6 lg:text-sm">Lihat Katalog</a>
             </div>
