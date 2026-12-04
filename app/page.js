@@ -10,31 +10,19 @@ export default async function HomePage() {
     <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
       <SiteHeader />
 
-      <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#405866] text-white sm:mx-auto sm:max-w-[1440px]">
-        <img
-          src="/akoorwood-hero-v2-1.webp"
-          alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping"
-          className="block w-full h-[clamp(180px,43vw,260px)] object-cover object-[right_75%] max-sm:scale-[1.12] max-sm:origin-right sm:absolute sm:inset-0 sm:h-full sm:object-[center_72%]"
-        />
-        <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#1c130e]/75 via-[#271a12]/40 to-[#271a12]/10 sm:from-[#1c130e]/60 sm:via-[#271a12]/25 sm:to-transparent" />
-        <div className="relative z-10 flex items-center bg-[#405866] px-4 py-5 sm:bg-transparent sm:px-8 sm:py-8 sm:px-6 sm:min-h-[350px] lg:min-h-[clamp(400px,36vw,520px)] lg:px-20 lg:py-10">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-xl sm:max-w-[50%]">
-              <span className="mb-3 sm:mb-4 block h-1 w-12 rounded-full bg-[#c91420] sm:mb-5 sm:h-1.5 sm:w-16 sm:mb-7 sm:w-20" />
-              <p className="mb-2 sm:mb-3 block text-[10px] font-semibold uppercase tracking-[0.24em] text-white/85 sm:text-xs sm:mb-4 sm:text-xs sm:tracking-[0.34em]">Handcrafted Furniture</p>
-              <h1 className="text-[clamp(1.5rem,6.5vw,2rem)] font-semibold leading-[1.02] tracking-tight sm:text-3xl sm:text-3xl lg:text-[clamp(2.5rem,4.3vw,4.5rem)]">AKOOR WOOD</h1>
-              <p className="mt-2 sm:mt-3 text-base sm:text-lg font-light tracking-wide sm:text-xl sm:mt-6 lg:text-[clamp(1.25rem,2vw,1.8rem)]">Dari Kayu Menjadi Cerita</p>
-              <p className="mt-2 sm:mt-3 max-w-sm text-sm leading-relaxed text-white/90 sm:text-base sm:mt-5 lg:text-[clamp(1rem,1.25vw,1.125rem)]">
-                Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.
-              </p>
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:mt-6 sm:gap-3 sm:mt-7 lg:mt-7 sm:gap-4">
-                <a href={whatsapp} target="_blank" rel="noreferrer" className="text-center rounded-full bg-[#bd101b] px-2 py-3 text-xs sm:px-5 sm:text-sm font-semibold text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#a30c16] sm:px-4 sm:py-3 sm:text-sm">
-                  Hubungi WhatsApp
-                </a>
-                <a href="/katalog" className="text-center rounded-full border border-white/90 bg-white/10 px-2 py-3 text-xs sm:px-5 sm:text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#35251c] sm:px-4 sm:py-3 sm:text-sm">
-                  Lihat Katalog
-                </a>
-              </div>
+      <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#405866] text-white mx-auto max-w-[1440px]">
+        <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-x-0 top-0 h-[clamp(235px,62vw,365px)] w-full object-cover object-[right_65%] sm:inset-0 sm:h-full sm:object-[center_72%]" />
+        <div className="absolute inset-x-0 top-0 h-[clamp(235px,62vw,365px)] bg-gradient-to-t from-[#405866] via-[#405866]/10 via-35% to-transparent sm:inset-0 sm:h-full sm:bg-gradient-to-r sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent" />
+        <div className="relative z-10 mx-auto flex min-h-[440px] max-w-7xl flex-col justify-end px-5 pb-6 pt-[clamp(235px,62vw,365px)] sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(400px,36vw,520px)] lg:px-20">
+          <div className="max-w-md sm:max-w-[44%] lg:max-w-[48%]">
+            <span className="mb-3 block h-1 w-12 rounded-full bg-[#c91420]" />
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90 sm:text-xs">Handcrafted Furniture</p>
+            <h1 className="text-[clamp(1.65rem,6vw,2.2rem)] font-semibold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.5rem,4.3vw,4.5rem)]">AKOOR WOOD</h1>
+            <p className="mt-1 text-lg font-light sm:mt-3 lg:text-2xl">Dari Kayu Menjadi Cerita</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/90 lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
+            <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#bd101b] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#a30c16] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
+              <a href="/katalog" className="rounded-full border border-white/90 bg-white/10 px-4 py-3 text-center text-xs font-semibold text-white hover:bg-white hover:text-[#35251c] lg:px-6 lg:text-sm">Lihat Katalog</a>
             </div>
           </div>
         </div>
@@ -88,7 +76,7 @@ export default async function HomePage() {
           <div className="relative overflow-hidden sm:absolute sm:inset-y-0 sm:right-0 sm:w-[60%] lg:w-[65%]">
             <div className="relative w-full sm:h-full">
             <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-auto w-full sm:h-full sm:object-cover sm:object-right sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
-            <div className="absolute left-[19%] top-[8%] w-[39%] sm:left-[8%] sm:top-[12%] sm:w-[42%]">
+            <div className="absolute left-[19%] top-[8%] w-[39%] sm:left-[0%] sm:top-[5%] sm:w-[32%] lg:left-[8%] lg:w-[34%]">
               <svg viewBox="0 0 300 190" className="h-auto w-full" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
                 <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
                 <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
