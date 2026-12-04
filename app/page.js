@@ -44,7 +44,7 @@ export default async function HomePage() {
 
       <section id="about" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-8 px-6 py-14 sm:py-16 md:grid-cols-2 md:gap-14 md:py-24">
         <figure>
-          <img src="/workshop-pengerjaan.webp" alt="Ilustrasi proses pengerjaan furnitur kayu oleh pengrajin" loading="lazy" className="h-auto w-full rounded-xl"/>
+          <img src="/akoorwood-about-v2.webp" alt="Ilustrasi proses pengerjaan furnitur kayu oleh pengrajin" loading="lazy" className="h-auto w-full rounded-xl"/>
           <figcaption className="mt-2 text-xs text-[#806e61]">Ilustrasi proses pengerjaan furnitur kayu.</figcaption>
         </figure>
         <div>
