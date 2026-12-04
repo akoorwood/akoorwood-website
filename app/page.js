@@ -112,7 +112,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <div className="border-t border-white/15 bg-[#30190e] px-6 py-5 text-center text-xs text-white/75">
+        <div className="bg-[#30190e] px-6 py-5 text-center text-xs text-white/75">
           <div className="mx-auto max-w-6xl">© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</div>
         </div>
       </footer>
