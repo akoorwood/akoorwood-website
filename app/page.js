@@ -14,15 +14,15 @@ export default async function HomePage() {
         <img
           src="/akoorwood-hero-v2-1.webp"
           alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping"
-          className="block h-auto w-full lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-[center_72%]"
+          className="block w-full h-[clamp(190px,48vw,320px)] object-cover object-[right_72%] md:absolute md:inset-0 md:h-full md:object-[center_72%]"
         />
-        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#1c130e]/75 via-[#271a12]/40 to-[#271a12]/10 md:from-[#1c130e]/60 md:via-[#271a12]/25 md:to-transparent" />
-        <div className="relative z-10 flex items-center px-5 py-5 sm:px-8 md:py-8 md:px-10  lg:min-h-[clamp(440px,40vw,580px)] lg:px-20 lg:py-10">
+        <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#1c130e]/75 via-[#271a12]/40 to-[#271a12]/10 md:from-[#1c130e]/60 md:via-[#271a12]/25 md:to-transparent" />
+        <div className="relative z-10 flex items-center px-5 py-5 sm:px-8 md:py-8 md:px-10 md:min-h-[380px] lg:min-h-[clamp(400px,36vw,520px)] lg:px-20 lg:py-10">
           <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-xl lg:max-w-[48%]">
+            <div className="max-w-xl md:max-w-[48%]">
               <span className="mb-3 md:mb-4 block h-1 w-12 rounded-full bg-[#c91420] sm:mb-5 sm:h-1.5 sm:w-16 md:mb-7 md:w-20" />
               <p className="mb-2 md:mb-3 block text-[10px] font-semibold uppercase tracking-[0.24em] text-white/85 sm:text-xs md:mb-4 md:text-xs md:tracking-[0.34em]">Handcrafted Furniture</p>
-              <h1 className="text-[clamp(1.65rem,7.5vw,2.25rem)] font-semibold leading-[1.02] tracking-tight sm:text-5xl md:text-4xl lg:text-[clamp(2.5rem,4.3vw,4.5rem)]">AKOOR WOOD</h1>
+              <h1 className="text-[clamp(1.65rem,7.5vw,2.25rem)] font-semibold leading-[1.02] tracking-tight sm:text-3xl md:text-4xl lg:text-[clamp(2.5rem,4.3vw,4.5rem)]">AKOOR WOOD</h1>
               <p className="mt-2 md:mt-3 text-base md:text-lg font-light tracking-wide sm:text-xl md:mt-6 lg:text-[clamp(1.25rem,2vw,1.8rem)]">Dari Kayu Menjadi Cerita</p>
               <p className="mt-2 md:mt-3 max-w-sm text-sm leading-relaxed text-white/90 sm:text-base md:mt-5 lg:text-[clamp(1rem,1.25vw,1.125rem)]">
                 Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.
@@ -84,11 +84,11 @@ export default async function HomePage() {
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
       <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
-        <div className="relative isolate overflow-hidden lg:min-h-[500px]">
-          <div className="relative overflow-hidden lg:absolute lg:bottom-0 lg:right-0 lg:h-full lg:w-auto lg:aspect-[2/1]">
-            <div className="relative w-full lg:h-full">
-            <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-auto w-full lg:h-full lg:w-full lg:object-contain lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_8%,black_42%)]"/>
-            <div className="absolute left-[23%] top-[7%] w-[34%] lg:left-[27%] lg:w-[32%]">
+        <div className="relative isolate overflow-hidden md:min-h-[380px] lg:min-h-[460px]">
+          <div className="relative overflow-hidden md:absolute md:inset-y-0 md:right-0 md:w-[60%] lg:w-[65%]">
+            <div className="relative w-full md:h-full">
+            <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-auto w-full md:h-full md:object-cover md:object-right md:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
+            <div className="absolute left-[23%] top-[9%] w-[34%] md:left-[8%] md:top-[12%] md:w-[42%]">
               <svg viewBox="0 0 300 190" className="h-auto w-full" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
                 <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
                 <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
@@ -101,8 +101,8 @@ export default async function HomePage() {
             </div>
             </div>
           </div>
-          <div className="relative mx-auto max-w-6xl px-5 py-7 sm:px-10 sm:py-10 lg:px-6 lg:py-14">
-            <div className="max-w-lg lg:max-w-[40%]">
+          <div className="relative mx-auto max-w-6xl px-5 py-6 sm:px-8 sm:py-8 lg:px-6 lg:py-12">
+            <div className="max-w-lg md:max-w-[40%]">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
               <h2 className="mt-2 md:mt-4 text-[clamp(1.4rem,6vw,1.875rem)] font-semibold leading-tight tracking-tight md:text-3xl lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
               <p className="mt-3 md:mt-5 text-sm md:text-base leading-relaxed text-[#66564b]">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
