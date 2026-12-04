@@ -84,8 +84,8 @@ export default async function HomePage() {
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
       <footer id="contact" className="relative isolate mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#30190e] text-white">
-        <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:absolute md:bottom-0 md:right-0 md:h-full md:w-auto md:max-w-none md:object-contain md:object-right-bottom"/>
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#30190e] via-[#30190e]/10 to-transparent md:block"/>
+        <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:absolute md:bottom-0 md:right-0 md:h-full md:w-auto md:max-w-none md:object-contain md:object-right-bottom md:[mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"/>
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#30190e]/30 via-transparent to-transparent md:block"/>
         <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-8 md:min-h-[500px] md:px-10 md:pt-12 lg:min-h-[560px] lg:pt-14">
           <div className="max-w-lg md:max-w-[43%]">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e5bca5]">Hubungi Kami</p>
@@ -96,9 +96,14 @@ export default async function HomePage() {
               <p className="mt-2 text-sm text-white/75">Dari Kayu Menjadi Cerita</p>
             </div>
           </div>
-          <div className="absolute right-[27%] top-[13%] hidden max-w-[23%] rounded-[45%] bg-[#fff0d5] px-6 py-5 text-center text-lg font-semibold leading-snug text-[#4b3025] shadow-sm md:block lg:text-2xl">
-            Hai! 👋<br/>Ada yang bisa kami bantu?
-            <span aria-hidden="true" className="absolute -bottom-3 right-5 h-6 w-7 rotate-45 rounded-br-xl bg-[#fff0d5]"/>
+          <div className="absolute right-[26%] top-[10%] hidden w-[25%] max-w-[290px] md:block">
+            <svg viewBox="0 0 300 200" className="h-auto w-full" aria-hidden="true">
+              <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C243 157 251 173 270 183 C245 181 225 168 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
+              <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
+            </svg>
+            <div className="absolute left-[18%] top-[24%] -rotate-2 text-left text-[clamp(14px,1.65vw,24px)] font-medium leading-[1.22] text-[#4b3025]">
+              Hai! 👋<br/>Ada yang bisa<br/>kami bantu?
+            </div>
           </div>
           <div className="mt-8 md:mt-8 md:text-left">
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-[#bd101b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
