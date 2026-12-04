@@ -119,7 +119,7 @@ const relatedSlugs = {
 }
 
 const contextualImages = {
-'keunggulan-kayu-jati-untuk-furnitur': [['3. Menampilkan keindahan serat alami','serat-jati'],['Memahami perbedaan kayu teras dan kayu gubal','teras-gubal'],['Memilih furnitur jati dengan lebih bijak','sambungan-jati']],
+'keunggulan-kayu-jati-untuk-furnitur': [['3. Menampilkan keindahan serat alami','serat-jati'],['Memilih furnitur jati dengan lebih bijak','sambungan-jati']],
 'perbedaan-kayu-jati-dan-mahoni': [['1. Perbedaan warna dan karakter serat','002-ilustrasi-sampel-kayu'],['5. Pilihan finishing','002-ilustrasi-serat']],
 'keunikan-serat-kayu-alami': [['Mengenal beberapa karakter visual kayu','003-variasi-serat'],['Mengapa warna furnitur dapat berbeda dari foto katalog?','003-variasi-warna-kayu']],
 'panduan-ukuran-meja-makan': [['5. Pilih bentuk meja sesuai karakter ruangan','004-meja-makan-bulat'],['7. Periksa posisi kaki dan konstruksi meja','004-meja-makan-kaki-silang']],
