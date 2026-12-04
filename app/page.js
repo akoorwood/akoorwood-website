@@ -74,19 +74,8 @@ export default async function HomePage() {
       <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
         <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
           <div className="absolute inset-y-0 right-0 w-[65%] overflow-hidden sm:w-[60%] lg:w-[65%]">
-            <div className="relative w-full h-full [container-type:size]">
+            <div className="relative w-full h-full">
             <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
-            <div className="absolute right-0 top-1/2 aspect-[2/1] w-[max(100%,200cqh)] -translate-y-1/2 pointer-events-none">
-              <svg viewBox="0 0 300 190" className="absolute right-[51%] top-[25%] h-auto w-[16%] translate-x-1/2" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
-                <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
-                <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
-                <g fill="#4b3025" fontSize="25" fontWeight="500" textAnchor="middle" transform="rotate(-2 150 90)">
-                  <text x="150" y="66">Hai! 👋</text>
-                  <text x="150" y="96">Ada yang bisa</text>
-                  <text x="150" y="126">kami bantu?</text>
-                </g>
-              </svg>
-            </div>
             </div>
           </div>
           <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[340px] max-sm:flex max-sm:items-end sm:px-8 sm:py-8 lg:px-6 lg:py-12">
