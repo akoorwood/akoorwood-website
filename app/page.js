@@ -83,34 +83,37 @@ export default async function HomePage() {
 
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
-      <footer id="contact" className="relative isolate mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#30190e] text-white">
-        <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:absolute md:bottom-[52px] md:right-0 md:h-[90%] md:w-auto md:max-w-none md:object-contain md:object-right-bottom md:[mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"/>
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#30190e]/30 via-transparent to-transparent md:block"/>
-        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-8 md:min-h-[540px] md:px-6 md:pt-14 lg:min-h-[600px] lg:pt-16 md:flex md:flex-col">
-          <div className="max-w-lg md:max-w-[40%]">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e5bca5]">Hubungi Kami</p>
-            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
-            <p className="mt-5 text-base leading-relaxed text-white/85">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
-            <div className="mt-8 border-l-2 border-[#bd101b] pl-5">
-              <h3 className="text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
-              <p className="mt-2 text-sm text-white/75">Dari Kayu Menjadi Cerita</p>
+      <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#30190e] text-white">
+        <div className="relative isolate overflow-hidden md:min-h-[500px] lg:min-h-[540px]">
+          <div className="relative md:absolute md:bottom-0 md:right-0 md:h-full md:aspect-[1586/992]">
+            <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:h-full md:w-full md:object-contain md:[mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"/>
+            <div className="absolute left-[36%] top-[15%] hidden w-[29%] md:block">
+              <svg viewBox="0 0 300 190" className="h-auto w-full" role="img" aria-label="Hai! Ada yang bisa kami bantu?">
+                <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C253 153 269 163 290 165 C263 171 238 164 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
+                <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
+                <g fill="#4b3025" fontSize="25" fontWeight="500" textAnchor="middle" transform="rotate(-2 150 90)">
+                  <text x="150" y="66">Hai! 👋</text>
+                  <text x="150" y="96">Ada yang bisa</text>
+                  <text x="150" y="126">kami bantu?</text>
+                </g>
+              </svg>
             </div>
           </div>
-          <div className="absolute right-[22%] top-[12%] hidden w-[22%] max-w-[255px] md:block">
-            <svg viewBox="0 0 300 200" className="h-auto w-full" aria-hidden="true">
-              <path d="M35 42 C70 10 190 8 247 37 C290 60 291 116 250 141 C243 157 251 173 270 183 C245 181 225 168 219 153 C159 174 62 161 31 127 C5 98 9 65 35 42Z" fill="#fff0d5"/>
-              <path d="M23 37 L8 30 M37 24 L25 9 M51 19 L48 3" stroke="#efb63e" strokeWidth="4" strokeLinecap="round" fill="none"/>
-            </svg>
-            <div className="absolute left-[18%] top-[24%] -rotate-2 text-left text-[clamp(14px,1.5vw,22px)] font-medium leading-[1.22] text-[#4b3025]">
-              Hai! 👋<br/>Ada yang bisa<br/>kami bantu?
+          <div className="relative mx-auto max-w-6xl px-6 py-10 md:py-16 lg:py-20">
+            <div className="max-w-lg md:max-w-[40%]">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e5bca5]">Hubungi Kami</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
+              <p className="mt-5 text-base leading-relaxed text-white/85">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
+              <div className="mt-8 border-l-2 border-[#bd101b] pl-5">
+                <h3 className="text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
+                <p className="mt-2 text-sm text-white/75">Dari Kayu Menjadi Cerita</p>
+              </div>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center rounded-full bg-[#bd101b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div className="mt-8 md:mt-8 md:text-left">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-[#bd101b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
-          </div>
-          <div className="mt-10 border-t border-white/20 pt-5 text-center text-xs text-white/75 md:mt-auto md:pt-4">
-            <p>© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</p>
-          </div>
+        </div>
+        <div className="bg-[#30190e] px-6 py-5 text-center text-xs text-white/75">
+          <div className="mx-auto max-w-6xl border-t border-white/15 pt-4">© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</div>
         </div>
       </footer>
     </main>
