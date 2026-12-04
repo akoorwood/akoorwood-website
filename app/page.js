@@ -84,9 +84,9 @@ export default async function HomePage() {
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
       <footer id="contact" className="relative isolate mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#30190e] text-white">
-        <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-right"/>
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#201109]/60 via-transparent to-transparent md:block"/>
-        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-8 md:min-h-[560px] md:px-10 md:pt-16 lg:min-h-[640px] lg:pt-20">
+        <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:absolute md:bottom-0 md:right-0 md:h-full md:w-auto md:max-w-none md:object-contain md:object-right-bottom"/>
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#30190e] via-[#30190e]/10 to-transparent md:block"/>
+        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-8 md:min-h-[500px] md:px-10 md:pt-12 lg:min-h-[560px] lg:pt-14">
           <div className="max-w-lg md:max-w-[43%]">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e5bca5]">Hubungi Kami</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight lg:text-5xl">Ada Rencana untuk Ruang Anda?</h2>
@@ -96,14 +96,14 @@ export default async function HomePage() {
               <p className="mt-2 text-sm text-white/75">Dari Kayu Menjadi Cerita</p>
             </div>
           </div>
-          <div className="absolute right-[31%] top-[12%] hidden max-w-[23%] rounded-[45%] bg-[#fff0d5] px-6 py-5 text-center text-lg font-semibold leading-snug text-[#4b3025] shadow-sm md:block lg:text-2xl">
+          <div className="absolute right-[27%] top-[13%] hidden max-w-[23%] rounded-[45%] bg-[#fff0d5] px-6 py-5 text-center text-lg font-semibold leading-snug text-[#4b3025] shadow-sm md:block lg:text-2xl">
             Hai! 👋<br/>Ada yang bisa kami bantu?
             <span aria-hidden="true" className="absolute -bottom-3 right-5 h-6 w-7 rotate-45 rounded-br-xl bg-[#fff0d5]"/>
           </div>
-          <div className="mt-8 md:mt-10 md:text-center">
+          <div className="mt-8 md:mt-8 md:text-left">
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-[#bd101b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
           </div>
-          <div className="mt-10 border-t border-white/20 pt-5 text-center text-xs text-white/75 md:mt-14">
+          <div className="mt-10 border-t border-white/20 pt-5 text-center text-xs text-white/75 md:mt-10">
             <p>© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</p>
           </div>
         </div>
