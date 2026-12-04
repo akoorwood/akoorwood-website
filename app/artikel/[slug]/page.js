@@ -118,6 +118,20 @@ const relatedSlugs = {
   ]
 }
 
+function DiningGuide({heading}) {
+  if(heading==='## Contoh perencanaan ruang makan 3 × 4 meter') return <figure className="mx-auto max-w-xl rounded-lg border border-[#e3d8cc] bg-white p-4">
+    <svg viewBox="0 0 400 390" role="img" aria-label="Denah ruang 4 kali 3 meter dengan meja 160 kali 85 sentimeter di tengah dan jarak bebas dari tepi meja" className="h-auto w-full">
+      <rect x="40" y="50" width="320" height="240" rx="2" fill="#faf7f2" stroke="#9b8170" strokeWidth="2"/>
+      <g fill="#d9c4ad" stroke="#8b6850">{[155,205].map(x=><g key={x}><rect x={x} y="101" width="40" height="29" rx="5"/><rect x={x} y="210" width="40" height="29" rx="5"/></g>)}<rect x="102" y="151" width="29" height="38" rx="5"/><rect x="269" y="151" width="29" height="38" rx="5"/></g>
+      <rect x="136" y="136" width="128" height="68" rx="5" fill="#8b6042"/>
+      <g fontSize="12" textAnchor="middle" fill="#4b3025"><text x="200" y="34">400 cm</text><text x="20" y="170" transform="rotate(-90 20 170)">300 cm</text><text x="200" y="166" fill="white">160 × 85 cm</text><text x="200" y="183" fill="white">Meja makan</text><text x="200" y="77">107,5 cm</text><text x="200" y="273">107,5 cm</text><text x="86" y="140">120 cm</text><text x="314" y="140">120 cm</text></g>
+      <g stroke="#96382e" strokeDasharray="4 3" fill="none"><path d="M40 146H136 M264 146H360 M200 50V136 M200 204V290"/></g>
+      <g fontSize="12" fill="#66564b" textAnchor="middle"><text x="200" y="322">Jarak bebas diukur dari tepi meja.</text><text x="200" y="342">Kursi bersifat ilustratif.</text></g>
+    </svg><figcaption className="text-sm text-[#66564b]">Contoh denah proporsional ruang makan 3 × 4 m. Jarak efektif saat kursi digunakan akan lebih kecil.</figcaption></figure>;
+  if(heading==='## 5. Pilih bentuk meja sesuai karakter ruangan') return <figure className="mx-auto max-w-xl rounded-lg border border-[#e3d8cc] bg-white p-4"><div className="grid grid-cols-2 gap-4">{[['Persegi panjang','Ruang memanjang','rect'],['Bundar','Susunan duduk menghadap tengah','circle'],['Persegi','Ruang berproporsi seimbang','square'],['Oval','Memanjang tanpa sudut tajam','oval']].map(([name,desc,shape])=><div key={name} className="rounded-md bg-[#faf7f2] p-3 text-center"><svg viewBox="0 0 140 90" role="img" aria-label={name} className="mx-auto w-full max-w-[140px]">{shape==='circle'?<circle cx="70" cy="45" r="34" fill="#a77a55"/>:shape==='oval'?<ellipse cx="70" cy="45" rx="55" ry="30" fill="#a77a55"/>:<rect x={shape==='square'?35:15} y={shape==='square'?10:18} width={shape==='square'?70:110} height={shape==='square'?70:54} rx="4" fill="#a77a55"/>}</svg><p className="font-semibold">{name}</p><p className="text-xs text-[#66564b]">{desc}</p></div>)}</div><figcaption className="mt-3 text-sm text-[#66564b]">Perbandingan bentuk meja makan, ilustrasi konseptual.</figcaption></figure>;
+  return null;
+}
+
 function ArticleBlock({p}) {
   const inline = (t) => t.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/(?:artikel\/[a-z0-9-]+|katalog|custom)\))/g).map((v,i)=>{
     const m=v.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
@@ -160,7 +174,7 @@ export default async function ArticlePage({ params }) {
       <time dateTime={a.publishedAt} className="mt-3 block text-sm text-[#66564b]">{date}</time>
       <p className="mt-5 text-lg leading-relaxed text-[#66564b]">{a.excerpt}</p>
       {a.image && <img src={a.image} alt={a.imageAlt || a.title} className="mt-7 h-auto w-full rounded-lg object-contain"/>}
-      <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===Math.floor(body.length/3)?files[0]:i===Math.floor(body.length*2/3)?files[1]:null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5"><ArticleBlock p={p}/>{file && <figure className="mx-auto max-w-xl py-3"><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#66564b]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
+      <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===Math.floor(body.length/3)?files[0]:i===Math.floor(body.length*2/3)?files[1]:null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5"><ArticleBlock p={p}/>{a.slug==='panduan-ukuran-meja-makan' && <DiningGuide heading={p}/>}{file && <figure className="mx-auto max-w-xl py-3"><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#66564b]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
       <p className="mt-8 text-xs leading-relaxed text-[#66564b]">Catatan visual: gambar merupakan ilustrasi editorial, bukan dokumentasi produk asli Akoor Wood.</p>
       <div className="mt-8 flex flex-wrap gap-3"><a href="/katalog" className="rounded-full border border-[#96382e] px-6 py-3 text-sm font-semibold text-[#96382e]">Jelajahi Katalog</a><a href="/custom" className="rounded-full px-6 py-3 text-sm font-semibold text-[#96382e]">Custom Studio →</a></div>
     </article>
