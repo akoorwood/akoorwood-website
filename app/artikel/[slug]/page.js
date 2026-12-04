@@ -118,6 +118,23 @@ const relatedSlugs = {
   ]
 }
 
+function ArticleBlock({p}) {
+  const inline = (t) => t.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/(?:artikel\/[a-z0-9-]+|katalog|custom)\))/g).map((v,i)=>{
+    const m=v.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
+    return m?<a key={i} href={m[2]} className="text-[#96382e] underline underline-offset-2">{m[1]}</a>:v.startsWith('**')&&v.endsWith('**')?<strong key={i}>{v.slice(2,-2)}</strong>:v;
+  });
+  if(p.startsWith('### ')) return <h3 className="mt-5 font-serif text-xl font-semibold">{inline(p.slice(4))}</h3>;
+  if(p.startsWith('## ')) return <h2 className="mt-7 font-serif text-2xl font-semibold">{inline(p.slice(3))}</h2>;
+  const lines=p.split('\n');
+  if(lines[0].startsWith('|') && lines.length>2){
+    const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(v=>v.trim());
+    return <div className="overflow-x-auto"><table className="w-full border-collapse text-sm"><thead><tr>{cells(lines[0]).map((v,i)=><th key={i} className="border border-[#e3d8cc] bg-[#f0e8dc] p-3 text-left">{inline(v)}</th>)}</tr></thead><tbody>{lines.slice(2).map((l,i)=><tr key={i}>{cells(l).map((v,j)=><td key={j} className="border border-[#e3d8cc] p-3 align-top">{inline(v)}</td>)}</tr>)}</tbody></table></div>;
+  }
+  if(lines.every(l=>/^[-*] /.test(l))) return <ul className="list-disc space-y-2 pl-6">{lines.map((l,i)=><li key={i}>{inline(l.slice(2))}</li>)}</ul>;
+  if(lines.every(l=>/^\d+\. /.test(l))) return <ol className="list-decimal space-y-2 pl-6">{lines.map((l,i)=><li key={i}>{inline(l.replace(/^\d+\. /,''))}</li>)}</ol>;
+  return <p>{inline(p)}</p>;
+}
+
 export async function generateMetadata({ params }) {
   const a = await getPublishedArticle(params.slug)
   if (!a) return { title: 'Artikel tidak ditemukan', robots: { index: false } }
@@ -143,7 +160,7 @@ export default async function ArticlePage({ params }) {
       <time dateTime={a.publishedAt} className="mt-3 block text-sm text-[#66564b]">{date}</time>
       <p className="mt-5 text-lg leading-relaxed text-[#66564b]">{a.excerpt}</p>
       {a.image && <img src={a.image} alt={a.imageAlt || a.title} className="mt-7 aspect-[16/10] w-full rounded-lg object-cover"/>}
-      <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===Math.floor(body.length/3)?files[0]:i===Math.floor(body.length*2/3)?files[1]:null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5">{heading?<h2 className="mt-7 font-serif text-2xl font-semibold">{p.slice(3)}</h2>:<p>{p}</p>}{file && <figure className="mx-auto max-w-xl py-3"><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#66564b]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
+      <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=i===Math.floor(body.length/3)?files[0]:i===Math.floor(body.length*2/3)?files[1]:null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5"><ArticleBlock p={p}/>{file && <figure className="mx-auto max-w-xl py-3"><img src={imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#66564b]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
       <p className="mt-8 text-xs leading-relaxed text-[#66564b]">Catatan visual: gambar merupakan ilustrasi editorial, bukan dokumentasi produk asli Akoor Wood.</p>
       <div className="mt-8 flex flex-wrap gap-3"><a href="/katalog" className="rounded-full border border-[#96382e] px-6 py-3 text-sm font-semibold text-[#96382e]">Jelajahi Katalog</a><a href="/custom" className="rounded-full px-6 py-3 text-sm font-semibold text-[#96382e]">Custom Studio →</a></div>
     </article>
