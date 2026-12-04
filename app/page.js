@@ -83,36 +83,27 @@ export default async function HomePage() {
 
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
 
-      <footer id="contact" className="scroll-mt-24 bg-[#30231d] bg-cover bg-center px-6 py-16 text-white md:px-10 md:py-20 md:mx-auto md:max-w-[1440px]" style={{ backgroundImage: "linear-gradient(rgba(24, 14, 9, 0.52), rgba(24, 14, 9, 0.62)), url('/contact-wood-home.png')" }}>
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-10 md:grid-cols-[1.05fr_.95fr] md:items-start md:gap-16">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#d6a58e]">Hubungi Kami</p>
-              <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
-                Ada Rencana untuk Ruang Anda?
-              </h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">
-                Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.
-              </p>
-              <div className="mt-10 border-l-2 border-[#bd101b] pl-5">
-                <h3 className="text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
-                <p className="mt-2 text-sm text-white/60">Dari Kayu Menjadi Cerita</p>
-              </div>
-            </div>
-            <div className="pt-1 md:pt-12">
-              <p className="leading-relaxed text-white/75">
-                Jangan ragu untuk bertanya atau berkonsultasi. Sampaikan gambaran kebutuhan Anda, dan mari bicarakan kemungkinan terbaik untuk mewujudkannya.
-              </p>
-              <p className="mt-5 leading-relaxed text-white/75">
-                Baik untuk kebutuhan pribadi maupun proyek usaha, setiap percakapan bisa menjadi awal dari sebuah karya.
-              </p>
-              <p className="mt-7 font-medium text-white">Mari mulai percakapan bersama Akoor Wood.</p>
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center rounded-full bg-[#bd101b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#a30c16]">
-                Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span>
-              </a>
+      <footer id="contact" className="relative isolate mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#30190e] text-white">
+        <img src="/contact-customer-support.webp" alt="" loading="lazy" decoding="async" width="1586" height="992" className="block h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover md:object-right"/>
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#201109]/60 via-transparent to-transparent md:block"/>
+        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-8 md:min-h-[560px] md:px-10 md:pt-16 lg:min-h-[640px] lg:pt-20">
+          <div className="max-w-lg md:max-w-[43%]">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e5bca5]">Hubungi Kami</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight lg:text-5xl">Ada Rencana untuk Ruang Anda?</h2>
+            <p className="mt-5 text-base leading-relaxed text-white/85">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
+            <div className="mt-8 border-l-2 border-[#bd101b] pl-5">
+              <h3 className="text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
+              <p className="mt-2 text-sm text-white/75">Dari Kayu Menjadi Cerita</p>
             </div>
           </div>
-          <div className="mt-14 border-t border-white/15 pt-6 text-center text-xs text-white/50">
+          <div className="absolute right-[31%] top-[12%] hidden max-w-[23%] rounded-[45%] bg-[#fff0d5] px-6 py-5 text-center text-lg font-semibold leading-snug text-[#4b3025] shadow-sm md:block lg:text-2xl">
+            Hai! 👋<br/>Ada yang bisa kami bantu?
+            <span aria-hidden="true" className="absolute -bottom-3 right-5 h-6 w-7 rotate-45 rounded-br-xl bg-[#fff0d5]"/>
+          </div>
+          <div className="mt-8 md:mt-10 md:text-center">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-[#bd101b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#a30c16]">Hubungi Kami via WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
+          </div>
+          <div className="mt-10 border-t border-white/20 pt-5 text-center text-xs text-white/75 md:mt-14">
             <p>© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</p>
           </div>
         </div>
