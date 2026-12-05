@@ -20,17 +20,18 @@ export default function CatalogLayout({seo,category='',page=1}) {
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <section className="relative isolate overflow-hidden bg-[#f4eadc] md:mx-auto md:max-w-[1440px] lg:flex lg:items-center lg:min-h-[340px]">
-   <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-full bg-right bg-no-repeat lg:block" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"auto 100%",maskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)",WebkitMaskImage:"linear-gradient(to right,transparent 0%,transparent 30%,black 65%)"}}/>
-   <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#f4eadc]/30 via-transparent to-transparent lg:block"/>
-   <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[78%] min-[560px]:block lg:hidden" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"auto 100%",backgroundRepeat:"no-repeat",backgroundPosition:"right bottom",maskImage:"linear-gradient(to right,transparent 0%,transparent 24%,black 64%)",WebkitMaskImage:"linear-gradient(to right,transparent 0%,transparent 24%,black 64%)"}}/>
-   <div aria-hidden="true" className="absolute bottom-0 right-0 h-[180px] w-full min-[560px]:hidden" style={{backgroundImage:"url('/catalog-hero.webp')",backgroundSize:"auto 100%",backgroundRepeat:"no-repeat",backgroundPosition:"right bottom",maskImage:"linear-gradient(to bottom,transparent 0%,black 24%)",WebkitMaskImage:"linear-gradient(to bottom,transparent 0%,black 24%)"}}/>
-   <div className="relative mx-auto w-full max-w-[1440px] px-4 pt-5 pb-[180px] min-[560px]:min-h-[300px] min-[560px]:pb-6 sm:px-6 sm:pt-6 lg:px-10 lg:py-8">
+  <section className="relative isolate flex items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[clamp(340px,33.33vw,480px)]">
+   <picture aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+    <source media="(min-width:1024px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-desktop.webp"/>
+    <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-mobile.webp" alt="" fetchPriority="high" className="absolute right-0 top-0 h-full w-[78%] object-cover object-right sm:w-[85%] lg:w-full"/>
+   </picture>
+   <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#f4eadc_0%,#f4eadc_28%,rgba(244,234,220,.94)_42%,rgba(244,234,220,.25)_62%,transparent_76%)] lg:bg-[linear-gradient(90deg,rgba(244,234,220,.55)_0%,rgba(244,234,220,.2)_35%,transparent_52%)]"/>
+   <div className="relative mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-8">
     <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[#735748]"><a href="/">Beranda</a> / {category?<><a href="/katalog">Katalog</a> / {category}</>:'Katalog'}</nav>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#873c29] md:text-xs">Katalog Produk</p>
-    <h1 className="max-w-3xl min-[560px]:max-w-[55%] lg:max-w-[58%] font-serif text-[28px] font-bold leading-tight text-[#542d1d] sm:text-[30px] lg:text-[42px]">{seo.heading}</h1>
-    <p className="mt-2 max-w-2xl min-[560px]:max-w-[49%] lg:max-w-[58%] text-sm font-medium text-[#633d2d] lg:text-lg">{seo.subtitle}</p>
-    <p className="mt-3 max-w-[580px] min-[560px]:w-[48%] lg:w-[52%] border-l-2 border-[#96382e] pl-3 text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
+    <h1 className="max-w-[58%] lg:max-w-[53%] font-serif text-[21px] font-bold leading-tight text-[#542d1d] sm:text-[30px] lg:text-[42px]">{seo.heading}</h1>
+    <p className="mt-2 max-w-[54%] lg:max-w-[53%] text-xs sm:text-sm font-medium text-[#633d2d] lg:text-lg">{seo.subtitle}</p>
+    <p className="mt-3 max-w-[580px] w-[54%] lg:w-[48%] border-l-2 border-[#96382e] pl-2 sm:pl-3 text-[10px] sm:text-xs leading-relaxed text-[#594235] md:text-sm">{seo.intro}</p>
    </div>
   </section>
   <div className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 md:px-10 md:py-6">
