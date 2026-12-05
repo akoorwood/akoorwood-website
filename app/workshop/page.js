@@ -26,7 +26,7 @@ export default function WorkshopPage() {
     <a href="#alur" className="mt-5 inline-flex items-center gap-3 rounded-full border border-[#873128] px-5 py-3 text-sm font-semibold"><span aria-hidden="true">↓</span> Lihat Proses Kami</a>
    </div>
    <div className="relative aspect-[2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[66%]">
-    <img src="/workshop-hero.webp" alt="Ilustrasi pengrajin sedang menghaluskan kayu" className="h-full w-full object-cover object-right"/>
+    <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-hero-modern.webp" alt="Ilustrasi pengrajin sedang menghaluskan kayu" className="h-full w-full object-cover object-right"/>
     <div className="absolute inset-0 bg-gradient-to-b from-[#f3e8d9] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#f3e8d9] lg:via-transparent lg:to-transparent"/>
    </div>
   </section>
@@ -39,7 +39,7 @@ export default function WorkshopPage() {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-10 w-10 text-[#793e23]" aria-hidden="true"><path d={path}/></svg>
       <h3 className="mt-2 font-serif text-lg font-bold">{title}</h3>
      </div>
-     <div className="relative mt-2 aspect-[2/1] overflow-hidden rounded-b-xl"><img src={'/workshop-'+key+'.webp'} alt={'Ilustrasi '+title.toLowerCase()} loading="lazy" className="h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-b from-[#f5ecdf] via-transparent to-transparent"/></div>
+     <div className="relative mt-2 aspect-[2/1] overflow-hidden rounded-b-xl"><img src={key==='pengerjaan'?'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-pengerjaan-table-saw.webp':key==='pengiriman'?'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-pengiriman-truk.webp':'/workshop-'+key+'.webp'} alt={'Ilustrasi '+title.toLowerCase()} loading="lazy" className="h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-b from-[#f5ecdf] via-transparent to-transparent"/></div>
      {i<4&&<span aria-hidden="true" className="absolute -right-5 top-1/2 hidden text-2xl text-[#793e23] lg:block">›</span>}
     </article>)}
    </div>
