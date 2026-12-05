@@ -20,12 +20,12 @@ export default function CatalogLayout({seo,category='',page=1}) {
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <section className="relative isolate flex items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[clamp(340px,33.33vw,480px)]">
+  <section className="relative isolate flex items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[340px]">
    <picture aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
     <source media="(min-width:1024px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-desktop.webp"/>
-    <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-mobile.webp" alt="" fetchPriority="high" className="absolute right-0 top-0 h-full w-[78%] object-cover object-right sm:w-[85%] lg:w-full"/>
+    <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-mobile.webp" alt="" fetchPriority="high" className="absolute right-0 top-0 h-full w-[78%] object-cover object-right sm:w-[85%] lg:w-auto lg:max-w-none lg:object-contain"/>
    </picture>
-   <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#f4eadc_0%,#f4eadc_28%,rgba(244,234,220,.94)_42%,rgba(244,234,220,.25)_62%,transparent_76%)] lg:bg-[linear-gradient(90deg,rgba(244,234,220,.55)_0%,rgba(244,234,220,.2)_35%,transparent_52%)]"/>
+   <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#f4eadc_0%,#f4eadc_28%,rgba(244,234,220,.94)_42%,rgba(244,234,220,.25)_62%,transparent_76%)] lg:bg-[linear-gradient(90deg,#f4eadc_0%,#f4eadc_28%,rgba(244,234,220,.96)_36%,rgba(244,234,220,.75)_43%,rgba(244,234,220,.25)_50%,transparent_58%)]"/>
    <div className="relative mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-8">
     <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[#735748]"><a href="/">Beranda</a> / {category?<><a href="/katalog">Katalog</a> / {category}</>:'Katalog'}</nav>
     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#873c29] md:text-xs">Katalog Produk</p>
