@@ -14,7 +14,7 @@ export default async function HomePage() {
         <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-[center_72%] lg:hidden" />
         <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/hero-desktop-natural-teak.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#172832]/95 via-[#172832]/70 via-40% to-transparent sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent lg:from-[#172832]/55 lg:via-[#172832]/10 lg:via-40% lg:to-transparent" />
-        <div className="relative z-10 mx-auto flex min-h-[clamp(320px,65vw,370px)] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(400px,36vw,520px)] lg:px-20">
+        <div className="relative z-10 mx-auto flex min-h-[clamp(320px,65vw,370px)] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(430px,39vw,560px)] lg:px-20">
           <div className="max-w-[58%] sm:max-w-[44%] lg:max-w-[43%]">
             <span className="mb-3 block h-1 w-12 rounded-full bg-[#c91420]" />
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90 sm:text-xs lg:mb-4">Handcrafted Furniture</p>
