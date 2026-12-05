@@ -12,7 +12,7 @@ export default async function HomePage() {
 
       <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#405866] lg:bg-[#263b48] text-white mx-auto max-w-[1440px]">
         <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-[center_72%] lg:hidden" />
-        <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/hero-desktop-v2.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
+        <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/hero-desktop-natural-teak.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#172832]/95 via-[#172832]/70 via-40% to-transparent sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent lg:from-[#172832]/55 lg:via-[#172832]/10 lg:via-40% lg:to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-[clamp(320px,65vw,370px)] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(400px,36vw,520px)] lg:px-20">
           <div className="max-w-[58%] sm:max-w-[44%] lg:max-w-[43%]">
