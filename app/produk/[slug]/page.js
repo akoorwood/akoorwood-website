@@ -39,7 +39,7 @@ export default function ProductPage({ params }) {
           <ProductCustomization product={p} />
           <div className="mt-8 rounded-xl border border-[#eadfd3] bg-white p-5">
             <h2 className="text-xl font-semibold">Spesifikasi Produk</h2>
-            <dl className="mt-4 divide-y divide-[#eadfd3] text-sm">{[['Material',p.material],['Panjang',p.dimensions.length+' cm'],['Lebar',p.dimensions.width+' cm'],['Tinggi',p.dimensions.height+' cm'],['Finishing',p.finishing],['Bahan jok',p.upholstery]].filter(([,v])=>v).map(([k,v])=><div key={k} className="flex justify-between gap-4 py-3"><dt className="text-[#806e61]">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
+            <dl className="mt-4 divide-y divide-[#eadfd3] text-sm">{[['Material',p.material],['Panjang',p.dimensions.length+' cm'],['Lebar',p.dimensions.width+' cm'],['Tinggi',p.dimensions.height+' cm'],['Tinggi Dudukan',p.dimensions.seatHeight != null ? p.dimensions.seatHeight+' cm' : null],['Finishing',p.finishing],['Bahan jok',p.upholstery]].filter(([,v])=>v).map(([k,v])=><div key={k} className="flex justify-between gap-4 py-3"><dt className="text-[#806e61]">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
           </div>
       </div>
       <section aria-labelledby="related-title" className="mt-16 border-t border-[#eadfd3] pt-10">
