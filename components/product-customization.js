@@ -7,7 +7,7 @@ const fabric = [["Ivory","#ded0b8"],["Sand","#bca184"],["Olive","#666849"],["Gre
 const wood = [["Natural","#d8ac70"],["Oak","#ac783e"],["Teak","#995b30"],["Walnut","#69432d"],["Espresso","#402a20"]]
 function Swatches({ items, type }) {
   return <div className="mt-3 grid grid-cols-5 gap-1.5">
-    {items.map(([name,color]) => <div key={name} className="min-w-0 text-center"><div aria-hidden="true" className="aspect-[6/5] rounded-md border border-black/10" style={{backgroundColor:color,backgroundImage:type==="fabric"?"repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.17) 2px 3px),repeating-linear-gradient(90deg,transparent 0 2px,rgba(0,0,0,.13) 2px 3px)":"repeating-linear-gradient(3deg,transparent 0 4px,rgba(55,24,9,.12) 5px,transparent 7px,rgba(255,255,255,.13) 9px,transparent 12px)"}}/><span className="mt-1 block text-[10px] leading-tight text-[#554238]">{name}</span></div>)}
+    {items.map(([name,color]) => <div key={name} className="min-w-0 text-center"><div aria-hidden="true" className="aspect-[6/5] rounded-md border border-black/10" style={{backgroundColor:color,backgroundImage:`url(https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/swatch-${type==="fabric"?"kain":"kayu"}-${name.toLowerCase()}.webp)`,backgroundSize:"cover",backgroundPosition:"center"}}/><span className="mt-1 block text-[10px] leading-tight text-[#554238]">{name}</span></div>)}
   </div>
 }
 function CustomRow({type,title,description,src,alt,items}) {
@@ -21,7 +21,7 @@ export default function ProductCustomization({ product }) {
   const hasFinishing = product.customFinishing !== false
   if (!hasJok && !hasFinishing) return null
   return <section aria-labelledby="customization-title" className="mt-8 rounded-xl border border-[#dfcdbb] bg-[#f7eee3] p-4 sm:p-5" style={{backgroundImage:"url('/customization-bg.webp')",backgroundSize:"cover",backgroundPosition:"right top",backgroundRepeat:"no-repeat"}}>
-    <h2 id="customization-title" className="font-serif text-2xl font-bold text-[#6f392b]">Sesuai Selera Anda</h2>
+    <h2 id="customization-title" className="inline-block font-serif text-2xl font-bold text-[#6f392b]">Sesuai Selera Anda<svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="block h-3 w-full text-[#a63d32]" fill="none"><path d="M2 3 C65 25 175 -7 248 6 Q280 11 298 2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></h2>
     <p className="mt-2 text-sm leading-relaxed text-[#66564b]">Punya warna favorit atau ingin menyesuaikan furniture dengan ruangan Anda? Tentu bisa!</p>
     <div className="mt-2 divide-y divide-[#dfcdbb]">
       {hasJok && <CustomRow type="fabric" title="Custom Jok" description="Pilih bahan dan warna kain jok sesuai selera dan kebutuhan Anda." src="/custom-fabric.webp" alt="Ilustrasi pilihan kain jok" items={fabric}/>}
