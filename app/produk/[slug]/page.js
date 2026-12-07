@@ -32,22 +32,22 @@ export default function ProductPage({ params }) {
     <SiteHeader />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(crumbs)}} />
-    <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
-      <nav className="mb-6 text-sm text-[#806e61]"><a href="/">Beranda</a> / <a href="/katalog">Katalog</a> / {p.name}</nav>
-      <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+    <div className="mx-auto max-w-6xl px-5 py-5 md:py-7">
+      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#806e61]"><a href="/">Beranda</a><span aria-hidden="true">›</span><a href="/katalog">Katalog</a><span aria-hidden="true">›</span><a href={categoryUrl(p.category)}>{p.category}</a><span aria-hidden="true">›</span><span aria-current="page" className="font-medium text-[#39291f]">{p.name}</span></nav>
+      <div className="grid items-start gap-6 md:grid-cols-2 md:gap-7">
         <Gallery images={p.images} title={seoTitle(p)} />
-        <div className="py-2">
-          <p className="text-sm font-semibold text-[#a66e50]"><a href={categoryUrl(p.category)}>{p.category}</a></p>
-          <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{p.name}</h1>
+        <div className="min-w-0 py-1">
+          <p className="inline-block rounded-md bg-[#efe3d7] px-3 py-1 text-xs font-semibold text-[#6f392b]"><a href={categoryUrl(p.category)}>{p.category}</a></p>
+          <h1 className="mt-2 text-2xl font-semibold md:text-[28px] md:leading-tight">{p.name}</h1>
           <p className="mt-2 text-sm text-[#806e61]">SKU: {p.sku}</p>
-          <p className="mt-6 text-3xl font-semibold text-[#6f392b]">{formatPrice(p.price)}</p>
+          <p className="mt-4 text-2xl font-semibold text-[#6f392b]">{formatPrice(p.price)}</p>
           <p className="mt-1 text-sm text-[#806e61]">Harga per unit</p>
-          <div className="mt-6 space-y-3 leading-relaxed">{p.description.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
+          <div className="mt-4 space-y-3 text-sm leading-relaxed md:text-[15px]">{p.description.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
           <ProductOrder product={p} />
           <p className="mt-3 text-sm text-[#806e61]">Konfirmasi ketersediaan, kebutuhan custom, dan pengiriman dengan admin.</p>
         </div>
       </div>
-      <div className="grid items-start gap-6 md:grid-cols-2 md:gap-12">
+      <div className="grid items-start gap-6 md:grid-cols-2 md:gap-7">
           <ProductCustomization product={p} />
           <div className="mt-8 rounded-xl border border-[#eadfd3] bg-white p-5">
             <h2 className="text-xl font-semibold">Spesifikasi Produk</h2>
