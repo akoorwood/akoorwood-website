@@ -10,20 +10,20 @@ export default async function HomePage() {
     <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
       <SiteHeader />
 
-      <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#405866] lg:bg-[#263b48] text-white mx-auto max-w-[1440px]">
-        <img src="/akoorwood-hero-v2-1.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-[center_72%] lg:hidden" />
-        <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/hero-desktop-natural-teak.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#172832]/95 via-[#172832]/70 via-40% to-transparent sm:from-[#172832]/95 sm:via-[#172832]/55 sm:via-45% sm:to-transparent lg:from-[#172832]/55 lg:via-[#172832]/10 lg:via-40% lg:to-transparent" />
+      <section id="home" className="relative isolate scroll-mt-24 overflow-hidden bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
+        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="absolute bottom-0 right-0 h-full w-[60%] object-contain object-right-bottom lg:hidden" />
+        <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center lg:block" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#c5d5dc] via-[#c5d5dc]/90 via-35% to-transparent lg:from-transparent lg:via-transparent" />
         <div className="relative z-10 mx-auto flex min-h-[clamp(320px,65vw,370px)] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[350px] sm:justify-center sm:px-7 sm:py-8 lg:min-h-[clamp(430px,39vw,560px)] lg:px-20">
-          <div className="max-w-[58%] sm:max-w-[44%] lg:max-w-[43%]">
+          <div className="max-w-[48%] sm:max-w-[44%] lg:max-w-[43%]">
             <span className="mb-3 block h-1 w-12 rounded-full bg-[#c91420]" />
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90 sm:text-xs lg:mb-4">Handcrafted Furniture</p>
-            <h1 className="text-[clamp(1.25rem,4.5vw,2.2rem)] font-semibold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.1rem,3.55vw,3.75rem)]">AKOOR WOOD</h1>
-            <p className="mt-1 text-sm font-light sm:mt-3 sm:text-lg lg:mt-3 lg:text-xl">Dari Kayu Menjadi Cerita</p>
-            <p className="mt-3 text-xs leading-relaxed sm:text-sm text-white/90 lg:mt-5 lg:max-w-[420px] lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#503629] sm:text-xs lg:mb-4">Handcrafted Furniture</p>
+            <h1 className="text-[clamp(1.25rem,4.5vw,2.2rem)] font-serif font-bold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.1rem,3.55vw,3.75rem)]">AKOOR WOOD</h1>
+            <p className="mt-1 font-serif text-sm italic sm:mt-3 sm:text-lg lg:mt-3 lg:text-xl">Dari Kayu Menjadi Cerita</p>
+            <p className="mt-3 text-xs leading-relaxed sm:text-sm text-[#503629] lg:mt-5 lg:max-w-[420px] lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
             <div className="mt-4 flex flex-wrap gap-2 max-[400px]:flex-col max-[400px]:items-start lg:mt-7">
               <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#a33b32] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#873027] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
-              <a href="/katalog" className="rounded-full border border-white/90 bg-white/10 px-4 py-3 text-center text-xs font-semibold text-white hover:bg-white hover:text-[#35251c] lg:px-6 lg:text-sm">Lihat Katalog</a>
+              <a href="/katalog" className="rounded-full border border-[#503629] bg-transparent px-4 py-3 text-center text-xs font-semibold text-[#503629] hover:bg-[#503629] hover:text-white lg:px-6 lg:text-sm">Lihat Katalog</a>
             </div>
           </div>
         </div>
