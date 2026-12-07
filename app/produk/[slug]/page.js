@@ -53,7 +53,7 @@ export default function ProductPage({ params }) {
         <ProductTabs product={p}/>
         <aside className="grid grid-cols-2 gap-4 rounded-xl bg-[#f3e6d7] p-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">{[['shield','Kualitas','Material pilihan'],['tools','Handmade','Pengrajin Jepara'],['truck','Pengiriman','Konfirmasi admin'],['headset','Konsultasi','Sesuai kebutuhan']].map(([icon,title,sub])=><div key={title} className="flex flex-col items-center gap-2 text-center text-xs"><DetailIcon type={icon}/><span className="font-semibold">{title}</span><span>{sub}</span></div>)}</aside>
       </div>
-      <ProductCustomization product={p} />
+      {/* ProductCustomization temporarily hidden on product detail. */}
       <section aria-labelledby="related-title" className="mt-16 border-t border-[#eadfd3] pt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="related-title" className="text-2xl font-semibold text-[#6f392b] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
