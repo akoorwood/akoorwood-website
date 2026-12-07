@@ -34,11 +34,10 @@ export default function ProductPage({ params }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(crumbs)}} />
     <div className="mx-auto max-w-[1256px] px-5 py-5 md:py-7">
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <nav aria-label="Breadcrumb" className="flex flex-1 flex-wrap items-center gap-2 rounded-xl bg-[#f5f2ee] px-4 py-3 text-sm"><a href="/" aria-label="Beranda">⌂</a><span>›</span><a href="/katalog">Katalog</a><span>›</span><a href={categoryUrl(p.category)}>{p.category}</a><span>›</span><span aria-current="page">{p.name}</span></nav>
-        <a href={categoryUrl(p.category)} className="rounded-xl bg-[#f5f2ee] px-4 py-3 text-sm">▦ Kategori: {p.category} ›</a>
-      </div>
-      <div className="grid items-start gap-6 lg:grid-cols-[46%_minmax(0,1fr)] lg:gap-10">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 py-2 text-sm">
+        <a href="/" aria-label="Beranda" className="text-[#795b43]"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a><span aria-hidden="true" className="text-[#a99a8d]">›</span><a href="/katalog">Produk</a><span aria-hidden="true" className="text-[#a99a8d]">›</span><a href={categoryUrl(p.category)}>{p.category}</a><span aria-hidden="true" className="text-[#a99a8d]">›</span><span aria-current="page">{p.name}</span>
+      </nav>
+      <div className="grid items-start gap-6 lg:grid-cols-[51%_minmax(0,1fr)] lg:gap-10">
         <Gallery images={p.images} title={seoTitle(p)} sku={p.sku} />
         <div className="min-w-0">
           <a href={categoryUrl(p.category)} className="inline-block rounded-full bg-[#f5f2ee] px-3 py-1.5 text-sm font-semibold text-[#795b43]">{p.category}</a>
