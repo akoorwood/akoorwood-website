@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
 import { products, formatPrice } from '../../../lib/products'
 import Gallery from './gallery'
+import ProductTabs, { DetailIcon } from './product-tabs'
 import { categoryUrl } from '../../../lib/catalog-seo'
 
 const site = 'https://www.akoorwood.com'
@@ -32,28 +33,27 @@ export default function ProductPage({ params }) {
     <SiteHeader />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(crumbs)}} />
-    <div className="mx-auto max-w-6xl px-5 py-5 md:py-7">
-      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#806e61]"><a href="/">Beranda</a><span aria-hidden="true">›</span><a href="/katalog">Katalog</a><span aria-hidden="true">›</span><a href={categoryUrl(p.category)}>{p.category}</a><span aria-hidden="true">›</span><span aria-current="page" className="font-medium text-[#39291f]">{p.name}</span></nav>
-      <div className="grid items-start gap-6 md:grid-cols-2 md:gap-7">
-        <Gallery images={p.images} title={seoTitle(p)} />
-        <div className="min-w-0 py-1">
-          <p className="inline-block rounded-md bg-[#efe3d7] px-3 py-1 text-xs font-semibold text-[#6f392b]"><a href={categoryUrl(p.category)}>{p.category}</a></p>
-          <h1 className="mt-2 text-2xl font-semibold md:text-[28px] md:leading-tight">{p.name}</h1>
-          <p className="mt-2 text-sm text-[#806e61]">SKU: {p.sku}</p>
-          <p className="mt-4 text-2xl font-semibold text-[#6f392b]">{formatPrice(p.price)}</p>
-          <p className="mt-1 text-sm text-[#806e61]">Harga per unit</p>
-          <div className="mt-4 space-y-3 text-sm leading-relaxed md:text-[15px]">{p.description.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
+    <div className="mx-auto max-w-[1256px] px-5 py-5 md:py-7">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <nav aria-label="Breadcrumb" className="flex flex-1 flex-wrap items-center gap-2 rounded-xl bg-[#f3e6d7] px-4 py-3 text-sm"><a href="/" aria-label="Beranda">⌂</a><span>›</span><a href="/katalog">Katalog</a><span>›</span><a href={categoryUrl(p.category)}>{p.category}</a><span>›</span><span aria-current="page">{p.name}</span></nav>
+        <a href={categoryUrl(p.category)} className="rounded-xl bg-[#f0dfcc] px-4 py-3 text-sm">▦ Kategori: {p.category} ›</a>
+      </div>
+      <div className="grid items-start gap-6 lg:grid-cols-[46%_minmax(0,1fr)] lg:gap-10">
+        <Gallery images={p.images} title={seoTitle(p)} sku={p.sku} />
+        <div className="min-w-0">
+          <a href={categoryUrl(p.category)} className="inline-block rounded-lg bg-[#bd101b] px-3 py-1.5 text-sm font-semibold text-white">{p.category}</a>
+          <h1 className="mt-2 font-serif text-3xl font-bold leading-tight md:text-5xl">{p.name}</h1>
+          <div className="mt-4 space-y-3 text-[15px] leading-relaxed">{p.description.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
+          <div className="mt-5 border-t border-[#dfcdbb] pt-3"><p className="text-3xl font-bold text-[#bd101b]">{formatPrice(p.price)}</p><p className="text-xs text-[#806e61]">Harga per unit · SKU: {p.sku}</p></div>
+          <dl className="mt-4 space-y-3 text-sm md:text-base">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[24px_100px_1fr] items-start gap-3"><DetailIcon type={icon}/><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
           <ProductOrder product={p} />
-          <p className="mt-3 text-sm text-[#806e61]">Konfirmasi ketersediaan, kebutuhan custom, dan pengiriman dengan admin.</p>
         </div>
       </div>
-      <div className="grid items-start gap-6 md:grid-cols-2 md:gap-7">
-          <ProductCustomization product={p} />
-          <div className="mt-8 rounded-xl border border-[#eadfd3] bg-white p-5">
-            <h2 className="text-xl font-semibold">Spesifikasi Produk</h2>
-            <dl className="mt-4 divide-y divide-[#eadfd3] text-sm">{[['Material',p.material],['Panjang',p.dimensions.length+' cm'],['Lebar',p.dimensions.width+' cm'],['Tinggi',p.dimensions.height+' cm'],['Tinggi Dudukan',p.dimensions.seatHeight != null ? p.dimensions.seatHeight+' cm' : null],['Finishing',p.finishing],['Bahan jok',p.upholstery]].filter(([,v])=>v).map(([k,v])=><div key={k} className="flex justify-between gap-4 py-3"><dt className="text-[#806e61]">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
-          </div>
+      <div className="mt-8 grid items-start gap-5 lg:grid-cols-[62%_minmax(0,1fr)]">
+        <ProductTabs product={p}/>
+        <aside className="grid grid-cols-2 gap-4 rounded-xl bg-[#f3e6d7] p-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">{[['shield','Kualitas','Material pilihan'],['tools','Handmade','Pengrajin Jepara'],['truck','Pengiriman','Konfirmasi admin'],['headset','Konsultasi','Sesuai kebutuhan']].map(([icon,title,sub])=><div key={title} className="flex flex-col items-center gap-2 text-center text-xs"><DetailIcon type={icon}/><span className="font-semibold">{title}</span><span>{sub}</span></div>)}</aside>
       </div>
+      <ProductCustomization product={p} />
       <section aria-labelledby="related-title" className="mt-16 border-t border-[#eadfd3] pt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="related-title" className="text-2xl font-semibold text-[#6f392b] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
