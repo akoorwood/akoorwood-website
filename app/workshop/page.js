@@ -1,10 +1,6 @@
 import SiteHeader from '../../components/site-header'
 
-export const metadata = {
-  title: 'Workshop Furniture Jepara – Proses Pengerjaan Akoor Wood',
-  description: 'Kenali tahapan pengerjaan furniture Akoor Wood, dari pemilihan kayu hingga pengiriman.',
-  alternates: { canonical: '/workshop' },
-}
+export const metadata = {"title":"Workshop Furniture Jepara – Proses Pengerjaan","description":"Kenali tahapan pengerjaan furniture Akoor Wood, dari pemilihan kayu hingga pengiriman.","alternates":{"canonical":"/workshop"},"openGraph":{"title":"Workshop Furniture Jepara – Proses Pengerjaan","description":"Kenali tahapan pengerjaan furniture Akoor Wood, dari pemilihan kayu hingga pengiriman.","url":"/workshop","images":["https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-hero-modern.webp"]},"twitter":{"card":"summary_large_image","title":"Workshop Furniture Jepara – Proses Pengerjaan","description":"Kenali tahapan pengerjaan furniture Akoor Wood, dari pemilihan kayu hingga pengiriman.","images":["https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-hero-modern.webp"]}}
 
 const steps = [
   ['Pilih Kayu','kayu','M12 3 3 8v8l9 5 9-5V8l-9-5ZM3 8l9 5 9-5M12 13v8'],
