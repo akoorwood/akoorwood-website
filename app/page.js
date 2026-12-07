@@ -11,7 +11,7 @@ export default async function HomePage() {
       <SiteHeader />
 
       <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden sm:block sm:aspect-[16/9] lg:aspect-[2.5/1] bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
-        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:hidden" />
+        <img src="/hero-mobile-final.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:hidden" />
         <img src="/hero-tablet-final.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center sm:block lg:hidden" />
         <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover lg:block lg:object-[center_60%]" />
         <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:absolute sm:inset-0 sm:px-7 sm:py-4 lg:px-20">
