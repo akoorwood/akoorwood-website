@@ -7,7 +7,7 @@ const base='https://www.akoorwood.com'
 export function seoMetadata(seo,path,page=1) {
  const title=seo.title+(page>1?' - Halaman '+page:'')
  const url=path+(page>1?'?page='+page:'')
- return {title,description:seo.description,alternates:{canonical:url},openGraph:{type:'website',locale:'id_ID',siteName:'Akoor Wood',title,description:seo.description,url},twitter:{card:'summary',title,description:seo.description}}
+ return {title:path==='/katalog'?{absolute:title}:title,description:seo.description,alternates:{canonical:url},openGraph:{type:'website',locale:'id_ID',siteName:'Akoor Wood',title,description:seo.description,url},twitter:{card:'summary',title,description:seo.description}}
 }
 export function resolvePage(value,category='') {
  const n=Number(value||1)

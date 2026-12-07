@@ -1,13 +1,13 @@
 import SiteHeader from '../../components/site-header'
 
 const whatsapp = 'https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih.'
-const description = 'Mengenal Akoor Wood, brand furnitur Jepara dengan karakter alami kayu, desain modern, dan perhatian pada detail pengerjaan.'
+const description = 'Akoor Wood adalah produsen furniture Jepara yang mengutamakan karakter alami kayu, keindahan desain, kenyamanan, dan kualitas pengerjaan.'
 export const metadata = {
- title: 'Tentang Kami – Furniture Jepara',
+ title: { absolute: 'Mengenal Akoor Wood - Produsen Furniture Jepara' },
  description,
  alternates: { canonical: '/tentang-kami' },
- openGraph: { title: 'Tentang Kami | Akoor Wood', description, url: '/tentang-kami' },
- twitter: { title: 'Tentang Kami | Akoor Wood', description },
+ openGraph: { title: 'Mengenal Akoor Wood - Produsen Furniture Jepara', description, url: '/tentang-kami' },
+ twitter: { title: 'Mengenal Akoor Wood - Produsen Furniture Jepara', description },
 }
 const principles = [
  ['Material','Menghargai karakter alami kayu dalam pemilihan material.'],
