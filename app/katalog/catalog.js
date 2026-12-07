@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { products, formatPrice } from '../../lib/products'
 
 import { categories, categoryUrl } from '../../lib/catalog-seo'
-const pageSize = 10
+import { catalogPageSize as pageSize } from '../../lib/catalog-pagination'
 function CategoryIcon({category}) {
  const paths = {'Kursi Bar':'M7 4h10v5H7z M8 9l-2 13 M16 9l2 13 M7 16h10','Kursi Makan':'M7 3h10v10H7z M5 13h14v3H5z M7 16v6 M17 16v6','Kursi Santai':'M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4 M5 11a2 2 0 0 0-3 2v5h20v-5a2 2 0 0 0-3-2v4H5z M5 18v3 M19 18v3','Meja':'M3 7h18v4H3z M6 11l-2 10 M18 11l2 10'}
  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0">{paths[category]?<path d={paths[category]}/>:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>}</svg>

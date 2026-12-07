@@ -2,6 +2,7 @@ import SiteHeader from '../../components/site-header'
 import { products } from '../../lib/products'
 import { categoryUrl } from '../../lib/catalog-seo'
 import Catalog from './catalog'
+import { catalogPageSize as pageSize } from '../../lib/catalog-pagination'
 const base='https://www.akoorwood.com'
 export function seoMetadata(seo,path,page=1) {
  const title=seo.title+(page>1?' - Halaman '+page:'')
@@ -10,13 +11,13 @@ export function seoMetadata(seo,path,page=1) {
 }
 export function resolvePage(value,category='') {
  const n=Number(value||1)
- const max=Math.max(1,Math.ceil(products.filter(p=>!category||p.category===category).length/10))
+ const max=Math.max(1,Math.ceil(products.filter(p=>!category||p.category===category).length/pageSize))
  return Number.isSafeInteger(n)&&n>=1&&n<=max?n:1
 }
 export default function CatalogLayout({seo,category='',page=1}) {
  const path=categoryUrl(category)
- const items=products.filter(p=>!category||p.category===category).slice((page-1)*10,page*10)
- const schema={'@context':'https://schema.org','@type':'CollectionPage',name:seo.heading,url:base+path+(page>1?'?page='+page:''),description:seo.description,mainEntity:{'@type':'ItemList',itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*10+i+1,url:base+'/produk/'+p.slug,name:p.name}))}}
+ const items=products.filter(p=>!category||p.category===category).slice((page-1)*pageSize,page*pageSize)
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:seo.heading,url:base+path+(page>1?'?page='+page:''),description:seo.description,mainEntity:{'@type':'ItemList',itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*pageSize+i+1,url:base+'/produk/'+p.slug,name:p.name}))}}
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],...(category?[[category,path]]:[])].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}).replace(/</g,'\\u003c')}}/>
