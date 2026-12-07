@@ -185,7 +185,7 @@ export async function generateMetadata({ params }) {
   const a = await getPublishedArticle(params.slug)
   if (!a) return { title: 'Artikel tidak ditemukan', robots: { index: false } }
   const url = '/artikel/' + encodeURIComponent(a.slug)
-  return { title: a.title + ' | Akoor Wood', description: a.excerpt, alternates: { canonical: url }, openGraph: { type: 'article', title: a.title, description: a.excerpt, url, publishedTime: a.publishedAt, ...(a.image ? {images:[{url:a.image,alt:a.imageAlt || a.title}]} : {}) } }
+  return { title: a.title, description: a.excerpt, alternates: { canonical: url }, openGraph: { type: 'article', title: a.title, description: a.excerpt, url, publishedTime: a.publishedAt, ...(a.image ? {images:[{url:a.image,alt:a.imageAlt || a.title}]} : {}) }, twitter: {card:'summary_large_image',title:a.title,description:a.excerpt,...(a.image?{images:[a.image]}:{})} }
 }
 export default async function ArticlePage({ params }) {
   const a = await getPublishedArticle(params.slug)
@@ -198,6 +198,7 @@ export default async function ArticlePage({ params }) {
   const body = a.paragraphs.filter(p=>!p.startsWith('Catatan visual:'))
   return <main className="min-h-screen bg-[#faf7f2] text-[#4b3025]">
     <SiteHeader />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Artikel & Panduan','/artikel'],[a.title,'/artikel/'+encodeURIComponent(a.slug)]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:'https://www.akoorwood.com'+path}))}).replace(/</g,'\\u003c')}}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
     <article className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-14">
       <a href="/artikel" className="text-sm text-[#96382e]">← Semua Artikel</a>
