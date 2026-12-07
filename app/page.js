@@ -80,7 +80,7 @@ export default async function HomePage() {
           </picture>
           <div className="absolute inset-y-0 right-0 hidden w-[70%] overflow-hidden lg:block">
             <div className="relative w-full h-full">
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-desktop-beige.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right lg:object-bottom [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
+            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-desktop-beige.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right lg:object-[right_65%] [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
             </div>
           </div>
           <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[max(340px,133.333vw)] max-sm:flex max-sm:items-center sm:min-h-[66.667vw] sm:flex sm:items-center lg:min-h-0 lg:block sm:px-8 sm:py-8 lg:px-6 lg:py-12">
