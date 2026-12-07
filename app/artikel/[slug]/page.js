@@ -194,7 +194,7 @@ export default async function ArticlePage({ params }) {
   const preferred = (relatedSlugs[a.slug] || []).map(slug=>all.find(b=>b.slug===slug)).filter(Boolean)
   const related = [...preferred,...all.filter(b=>b.category===a.category&&!preferred.includes(b)),...all.filter(b=>b.category!==a.category&&!preferred.includes(b))].slice(0,3)
   const date = new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeZone:'Asia/Jakarta'}).format(new Date(a.publishedAt))
-  const schema = {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.excerpt,datePublished:a.publishedAt,image:a.image,author:{'@type':'Organization',name:'Akoor Wood'},publisher:{'@type':'Organization',name:'Akoor Wood'},mainEntityOfPage:'https://www.akoorwood.com/artikel/'+encodeURIComponent(a.slug)}
+  const schema = {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.excerpt,datePublished:a.publishedAt,image:a.image,author:{'@type':'Organization',name:'Akoor Wood',url:'https://www.akoorwood.com/'},publisher:{'@type':'Organization',name:'Akoor Wood'},mainEntityOfPage:'https://www.akoorwood.com/artikel/'+encodeURIComponent(a.slug)}
   const body = a.paragraphs.filter(p=>!p.startsWith('Catatan visual:'))
   return <main className="min-h-screen bg-[#faf7f2] text-[#4b3025]">
     <SiteHeader />
