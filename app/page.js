@@ -10,15 +10,15 @@ export default async function HomePage() {
     <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
       <SiteHeader />
 
-      <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden md:grid md:grid-cols-[44%_56%] md:items-center lg:grid-cols-[43%_57%] lg:min-h-[480px] lg:max-h-[560px] bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
-        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:mx-auto sm:max-w-[540px] md:order-2 md:max-w-none md:w-full md:h-auto lg:hidden" />
-        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="hidden lg:block lg:order-2 lg:w-full lg:h-auto lg:max-h-[540px] lg:object-contain lg:object-right" />
-        <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 md:order-1 md:px-8 lg:px-12 xl:px-16">
-          <div className="w-full max-w-[520px] lg:max-w-none">
+      <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden sm:block sm:aspect-[16/9] lg:aspect-[2.5/1] bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
+        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:hidden" />
+        <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-right sm:block lg:object-[center_60%]" />
+        <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:absolute sm:inset-0 sm:px-7 sm:py-4 lg:px-20">
+          <div className="w-full max-w-[520px] sm:max-w-[40%] lg:max-w-[43%]">
             <span className="mb-3 block h-1 w-12 rounded-full bg-[#a33b32]" />
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#503629] sm:text-xs lg:mb-4">Handcrafted Furniture</p>
-            <h1 className="text-[clamp(1.65rem,6vw,2.2rem)] font-serif font-bold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.1rem,3.55vw,3.75rem)]">AKOOR WOOD</h1>
-            <p className="mt-1 font-serif text-base italic sm:mt-3 sm:text-lg lg:mt-3 lg:text-xl">Dari Kayu Menjadi Cerita</p>
+            <h1 className="text-[clamp(1.65rem,6vw,2.2rem)] font-serif font-bold leading-tight tracking-tight sm:text-2xl lg:text-[clamp(2.1rem,3.55vw,3.75rem)]">AKOOR WOOD</h1>
+            <p className="mt-1 font-serif text-base italic sm:mt-2 sm:text-base lg:mt-3 lg:text-xl">Dari Kayu Menjadi Cerita</p>
             <p className="mt-3 text-sm leading-relaxed sm:text-sm text-[#503629] lg:mt-5 lg:max-w-[420px] lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
             <div className="mt-4 flex flex-wrap gap-2  lg:mt-7">
               <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#a33b32] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#873027] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
