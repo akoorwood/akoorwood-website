@@ -44,7 +44,7 @@ export default function ProductPage({ params }) {
           <a href={categoryUrl(p.category)} className="inline-block rounded-full bg-[#f5f2ee] px-3 py-1.5 text-sm font-semibold text-[#795b43]">{p.category}</a>
           <h1 className="mt-2 font-serif text-3xl font-bold leading-tight md:text-5xl">{p.name}</h1>
           <div className="mt-4 space-y-3 text-[15px] leading-relaxed"><p>{p.shortDescription || p.description.split(/\n\n+/)[0]}</p></div>
-          <div className="mt-5 border-t border-[#e7ded4] pt-3"><p className="text-3xl font-bold text-[#bd101b]">{formatPrice(p.price)}</p><p className="text-xs text-[#756b62]">Harga per unit · SKU: {p.sku}</p></div>
+          <div className="mt-5 border-t border-[#e7ded4] pt-3"><p className="text-3xl font-bold text-[#a33b32]">{formatPrice(p.price)}</p><p className="text-xs text-[#756b62]">Harga per unit · SKU: {p.sku}</p></div>
           <dl className="mt-4 space-y-3 text-sm md:text-base">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[24px_100px_1fr] items-start gap-3"><span className="text-[#795b43]"><DetailIcon type={icon}/></span><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
           <ProductOrder product={p} />
         </div>
@@ -57,7 +57,7 @@ export default function ProductPage({ params }) {
       <section aria-labelledby="related-title" className="mt-16 border-t border-[#e7ded4] pt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="related-title" className="text-2xl font-semibold text-[#302b27] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
-          <a href="/katalog" className="text-sm font-semibold text-[#bd101b] hover:underline">Lihat Semua Produk →</a>
+          <a href="/katalog" className="text-sm font-semibold text-[#a33b32] hover:underline">Lihat Semua Produk →</a>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
           {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,4).map(item => (
@@ -66,8 +66,8 @@ export default function ProductPage({ params }) {
               <div className="flex flex-1 flex-col p-3 sm:p-4">
                 <p className="text-xs text-[#756b62]">{item.category}</p>
                 <h3 className="mt-2 font-semibold"><a href={'/produk/'+item.slug}>{item.name}</a></h3>
-                <p className="mt-2 text-sm font-semibold text-[#bd101b]">{formatPrice(item.price)}</p>
-                <div className="mt-auto pt-4"><a href={'/produk/'+item.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div>
+                <p className="mt-2 text-sm font-semibold text-[#a33b32]">{formatPrice(item.price)}</p>
+                <div className="mt-auto pt-4"><a href={'/produk/'+item.slug} className="block rounded-lg bg-[#a33b32] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#873027] sm:text-sm">Lihat Detail</a></div>
               </div>
             </article>
           ))}

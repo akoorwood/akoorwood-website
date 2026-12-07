@@ -10,7 +10,7 @@ export default function Gallery({images,title}) {
  <button type="button" aria-label="Foto sebelumnya" onClick={()=>move(-1)} className="absolute left-3 top-1/2 rounded-full bg-white px-4 py-2 shadow">‹</button>
  <button type="button" aria-label="Foto berikutnya" onClick={()=>move(1)} className="absolute right-3 top-1/2 rounded-full bg-white px-4 py-2 shadow">›</button>
  </div>
- <div className="mt-3 grid grid-cols-4 gap-2">{images.map((src,i)=><button type="button" key={src} aria-label={'Lihat foto '+(i+1)} aria-pressed={i===index} onClick={()=>setIndex(i)} className={'overflow-hidden rounded-lg border-2 '+(i===index?'border-[#bd101b]':'border-transparent')}><img src={src} alt={title+' - foto '+(i+1)} width={1080} height={1350} className="aspect-[6/5] w-full object-contain"/></button>)}</div>
+ <div className="mt-3 grid grid-cols-4 gap-2">{images.map((src,i)=><button type="button" key={src} aria-label={'Lihat foto '+(i+1)} aria-pressed={i===index} onClick={()=>setIndex(i)} className={'overflow-hidden rounded-lg border-2 '+(i===index?'border-[#a33b32]':'border-transparent')}><img src={src} alt={title+' - foto '+(i+1)} width={1080} height={1350} className="aspect-[6/5] w-full object-contain"/></button>)}</div>
  {zoom&&<div role="dialog" aria-modal="true" aria-label="Foto produk diperbesar" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4" onClick={()=>setZoom(false)}><button type="button" autoFocus onKeyDown={e=>{if(e.key==='Escape')setZoom(false)}} className="absolute right-4 top-4 rounded-full bg-white px-4 py-2" aria-label="Tutup foto">✕</button><img src={images[index]} alt={title} className="max-h-[90vh] max-w-full object-contain"/></div>}
  </div>
 }
