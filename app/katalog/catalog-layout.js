@@ -19,6 +19,7 @@ export default function CatalogLayout({seo,category='',page=1}) {
  const schema={'@context':'https://schema.org','@type':'CollectionPage',name:seo.heading,url:base+path+(page>1?'?page='+page:''),description:seo.description,mainEntity:{'@type':'ItemList',itemListElement:items.map((p,i)=>({'@type':'ListItem',position:(page-1)*10+i+1,url:base+'/produk/'+p.slug,name:p.name}))}}
  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
   <SiteHeader/>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],...(category?[[category,path]]:[])].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}).replace(/</g,'\\u003c')}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <section className="relative isolate flex items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[340px]">
    <picture aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
