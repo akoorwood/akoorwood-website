@@ -44,33 +44,5 @@ export default function WorkshopPage() {
     <div className="flex flex-col items-center justify-center rounded-xl border border-[#e5d8cf] bg-white p-8 text-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-12 w-12 text-[#a33b32]" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><h3 className="mt-4 font-serif text-2xl">Lokasi Workshop</h3><p className="mt-3 text-sm text-[#66564b]">Buka Google Maps untuk melihat lokasi dan petunjuk arah. Lokasi saat ini tercatat sebagai Tribun Furniture.</p><a href={maps} target="_blank" rel="noopener noreferrer" className="mt-5 rounded-full border border-[#a33b32] px-5 py-3 text-sm font-semibold text-[#a33b32] hover:bg-[#a33b32] hover:text-white">Petunjuk Arah ↗</a></div>
    </div></div></section>
   </main>
-      <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
-        <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
-          <picture className="absolute inset-0 lg:hidden">
-            <source media="(min-width: 640px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-tablet-beige.webp" />
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-beige.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain min-[375px]:max-[400px]:object-contain min-[375px]:max-[400px]:w-full min-[375px]:max-[400px]:translate-x-[10%] object-bottom translate-x-[8%] sm:translate-x-[10%] [mask-image:linear-gradient(to_right,transparent,black_18%)] min-[375px]:max-[400px]:[mask-image:linear-gradient(to_right,transparent_12%,black_30%)] min-[375px]:max-[400px]:[-webkit-mask-image:linear-gradient(to_right,transparent_12%,black_30%)]" />
-          </picture>
-          <div className="absolute inset-y-0 right-0 hidden w-[70%] overflow-hidden lg:block">
-            <div className="relative w-full h-full">
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-desktop-beige.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right lg:object-[right_65%] [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
-            </div>
-          </div>
-          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[max(340px,133.333vw)] min-[375px]:max-[400px]:min-h-[120vw] max-sm:flex max-sm:items-center sm:min-h-[66.667vw] sm:flex sm:items-center lg:min-h-0 lg:block sm:px-8 sm:py-8 lg:px-6 lg:py-12">
-            <div className="max-w-[43%] sm:max-w-[43%]">
-              <p className="text-xs max-sm:text-[max(0.75rem,3.4783vw)] font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
-              <h2 className="mt-2 sm:mt-4 text-[clamp(1rem,3.5vw,1.35rem)] max-sm:text-[max(1rem,4.6377vw)] font-semibold leading-tight tracking-tight sm:text-2xl lg:text-[42px] lg:leading-[1.2]">Ada Rencana untuk Ruang Anda?</h2>
-              <p className="mt-3 sm:mt-5 text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-base leading-relaxed text-[#66564b]">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
-              <div className="mt-3 sm:mt-8 border-l-2 border-[#bd101b] pl-4 max-sm:pl-[max(1rem,4.6377vw)]">
-                <h3 className="text-sm max-sm:text-[max(0.875rem,4.058vw)] sm:text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
-                <p className="mt-2 text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm text-[#66564b]">Dari Kayu Menjadi Cerita</p>
-              </div>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 sm:mt-8 inline-flex w-auto max-w-full items-center justify-center sm:w-auto rounded-full bg-[#bd101b] px-3 py-3 max-sm:px-[max(0.75rem,3.4783vw)] text-center text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm sm:py-3.5 sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#a30c16]"><span className="sm:hidden">Hubungi WhatsApp</span><span className="hidden sm:inline">Hubungi Kami via WhatsApp</span> <span className="ml-2" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-        <div className="bg-[#f8efe2] px-4 py-4 text-center text-xs text-[#66564b]">
-          <div className="mx-auto max-w-6xl">© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</div>
-        </div>
-      </footer>
- </div>
+</div>
 }
