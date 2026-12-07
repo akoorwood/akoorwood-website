@@ -9,11 +9,12 @@ function Icon({type}) {
 export default function CustomStudio(){
 return <><SiteHeader/><main className="mx-auto max-w-[1440px] bg-[#faf7f2] text-[#493126]">
 <section className="relative isolate overflow-hidden bg-[#f7f3eb]">
-<div className="absolute inset-y-0 right-0 -z-10 w-[65%] bg-cover bg-right" style={{backgroundImage:"linear-gradient(90deg,#f7f3eb 0%,rgba(247,243,235,.85) 12%,transparent 42%),url('https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp')"}}/>
-<div className="relative flex min-h-[300px] w-[64%] flex-col justify-center px-4 py-7 sm:min-h-[340px] sm:w-[52%] sm:px-8 lg:min-h-[380px] lg:w-[43%] lg:px-14">
+<img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp" alt="Ilustrasi sampel kain jok dan material furnitur" className="block h-auto w-full sm:hidden" />
+<div className="absolute inset-y-0 right-0 -z-10 hidden w-[65%] bg-cover bg-right sm:block" style={{backgroundImage:"linear-gradient(90deg,#f7f3eb 0%,rgba(247,243,235,.85) 12%,transparent 42%),url('https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp')"}}/>
+<div className="relative flex w-full flex-col justify-center px-6 py-7 sm:min-h-[340px] sm:w-[52%] sm:px-8 lg:min-h-[380px] lg:w-[43%] lg:px-14">
 <p className="text-[10px] font-bold tracking-[.18em] text-[#80502d] sm:text-xs">CUSTOM STUDIO AKOOR WOOD</p>
 <h1 className="mt-3 font-serif text-2xl font-bold leading-tight sm:text-4xl lg:text-5xl">Rancang Furnitur Sesuai Selera Anda</h1>
-<p className="mt-3 text-xs leading-relaxed sm:text-base">Bebas memilih kain jok, warna finishing kayu, dan kombinasinya. Wujudkan furnitur yang serasi dengan gaya dan kebutuhan ruang Anda.</p>
+<p className="mt-3 text-sm leading-relaxed sm:text-base">Bebas memilih kain jok, warna finishing kayu, dan kombinasinya. Wujudkan furnitur yang serasi dengan gaya dan kebutuhan ruang Anda.</p>
 <div className="mt-5 flex flex-wrap gap-2"><a href={wa} target="_blank" rel="noreferrer" className="rounded-full bg-[#a63d32] px-4 py-2.5 text-xs font-semibold text-white sm:text-sm">Konsultasi Custom</a><a href="#pilihan" className="rounded-full border border-[#a63d32] bg-[#faf7f2]/80 px-4 py-2.5 text-xs font-semibold sm:text-sm">Jelajahi Pilihan</a></div>
 </div></section>
 <nav id="pilihan" aria-label="Pilihan custom" className="grid scroll-mt-24 grid-cols-2 gap-3 px-4 py-5 md:px-8 lg:grid-cols-4">
