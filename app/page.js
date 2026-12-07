@@ -54,13 +54,13 @@ export default async function HomePage() {
           <h2 className="mt-3 text-4xl font-semibold text-[#6f392b]">Produk Unggulan</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[#66564b]">Furniture dengan desain modern, karakter kayu alami, dan pengerjaan penuh perhatian.</p>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-5">
-          {products.slice(0,8).map(product => (
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-5 lg:gap-4">
+          {products.slice(0,10).map(product => (
             <article key={product.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
               <a href={'/produk/'+product.slug}><img src={product.images[0]} alt={product.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" /></a>
-              <div className="flex flex-1 flex-col p-3 sm:p-5">
+              <div className="flex flex-1 flex-col p-3">
                 <p className="text-xs text-[#806e61]">{product.category}<span className="block whitespace-nowrap">{product.sku}</span></p>
-                <h3 className="mt-2 text-base font-semibold text-[#39291f] sm:text-xl"><a href={'/produk/'+product.slug}>{product.name}</a></h3>
+                <h3 className="mt-2 text-sm font-semibold text-[#39291f] sm:text-base"><a href={'/produk/'+product.slug}>{product.name}</a></h3>
                 <p className="mt-2 text-sm font-semibold text-[#6f392b] sm:text-lg">{formatPrice(product.price)}</p>
                 <div className="mt-auto pt-4"><a href={'/produk/'+product.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div>
               </div>

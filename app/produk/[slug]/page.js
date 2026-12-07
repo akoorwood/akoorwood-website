@@ -50,21 +50,21 @@ export default function ProductPage({ params }) {
       </div>
       <div className="mt-8 grid items-start gap-5 lg:grid-cols-[62%_minmax(0,1fr)]">
         <ProductTabs product={p}/>
-        <aside className="grid grid-cols-2 gap-4 rounded-xl bg-[#f5f2ee] p-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">{[['shield','Kualitas','Material pilihan'],['tools','Handmade','Pengrajin Jepara'],['truck','Pengiriman','Konfirmasi admin'],['headset','Konsultasi','Sesuai kebutuhan']].map(([icon,title,sub])=><div key={title} className="flex flex-col items-center gap-2 text-center text-xs"><span className="text-[#795b43]"><DetailIcon type={icon}/></span><span className="font-semibold">{title}</span><span>{sub}</span></div>)}</aside>
+        <aside className="flex items-center gap-5 rounded-xl bg-[#f5f2ee] p-6"><svg aria-hidden="true" viewBox="0 0 80 100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-16 shrink-0 text-[#795b43] sm:w-20"><rect x="18" y="8" width="44" height="37" rx="8"/><rect x="12" y="45" width="56" height="14" rx="7"/><path d="M23 59 15 91M57 59 65 91"/></svg><div className="min-w-0"><h2 className="text-xl font-semibold">Custom Furniture</h2><p className="mt-2 text-sm leading-relaxed">Ukuran, warna finishing, dan pilihan kain jok dapat didiskusikan sesuai konsep ruang Anda.</p><a href="/custom" className="mt-4 inline-flex rounded-lg border border-[#a33b32] px-4 py-2 text-sm font-semibold text-[#a33b32] transition-colors hover:bg-[#a33b32] hover:text-white">Ajukan Custom →</a></div></aside>
       </div>
       {/* ProductCustomization temporarily hidden on product detail. */}
       <section aria-labelledby="related-title" className="mt-16 border-t border-[#e7ded4] pt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="related-title" className="text-2xl font-semibold text-[#302b27] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
+          <h2 id="related-title" className="text-2xl font-semibold text-[#302b27] md:text-3xl">Produk Terkait</h2>
           <a href="/katalog" className="text-sm font-semibold text-[#a33b32] hover:underline">Lihat Semua Produk →</a>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
-          {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,4).map(item => (
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+          {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,5).map(item => (
             <article key={item.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#e7ded4] bg-white shadow-sm">
               <a href={'/produk/'+item.slug}><img src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#ffffff]" /></a>
-              <div className="flex flex-1 flex-col p-3 sm:p-4">
+              <div className="flex flex-1 flex-col p-3">
                 <p className="text-xs text-[#756b62]">{item.category}</p>
-                <h3 className="mt-2 font-semibold"><a href={'/produk/'+item.slug}>{item.name}</a></h3>
+                <h3 className="mt-2 text-sm font-semibold"><a href={'/produk/'+item.slug}>{item.name}</a></h3>
                 <p className="mt-2 text-sm font-semibold text-[#a33b32]">{formatPrice(item.price)}</p>
                 <div className="mt-auto pt-4"><a href={'/produk/'+item.slug} className="block rounded-lg bg-[#a33b32] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#873027] sm:text-sm">Lihat Detail</a></div>
               </div>
