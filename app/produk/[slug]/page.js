@@ -2,6 +2,13 @@ import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
 import { products, formatPrice } from '../../../lib/products'
 import Gallery from './gallery'
+import { categoryUrl } from '../../../lib/catalog-seo'
+
+const site = 'https://www.akoorwood.com'
+const absolute = path => new URL(path, site).href
+const seoTitle = p => p.seoTitle || [p.name, p.category, p.material, 'Jepara'].filter(Boolean).join(' ')
+const seoDescription = p => p.seoDescription || `${p.name}, ${p.category.toLowerCase()} ${p.material.toLowerCase()}${p.finishing ? ' dengan finishing '+p.finishing : ''}${p.upholstery ? ' dan jok '+p.upholstery : ''}. Lihat harga dan spesifikasi di Akoor Wood.`
+const json = value => JSON.stringify(value).replace(/</g, '\\u003c')
 import ProductCustomization from '../../../components/product-customization'
 import { ProductOrder } from '../../../components/cart'
 
@@ -10,20 +17,25 @@ export function generateStaticParams() {
 }
 export function generateMetadata({ params }) {
   const p = products.find(p => p.slug === params.slug)
-  if (!p) return {}
+  if (!p) return { title: 'Produk tidak ditemukan', robots: { index: false } }
   const url = '/produk/' + p.slug
-  const description = p.seoTitle + ' dari Akoor Wood. Kayu jati, finishing ' + p.finishing + '. Konsultasikan pilihan furniture Anda.'
-  return { title: p.seoTitle, description, alternates: { canonical: url }, openGraph: { title: p.seoTitle + ' | Akoor Wood', description, url, images: [p.images[0]] }, twitter: { card: 'summary_large_image', title: p.seoTitle, description, images: [p.images[0]] } }
+  const description = seoDescription(p)
+  return { title: seoTitle(p), description, alternates: { canonical: url }, openGraph: { title: seoTitle(p) + ' | Akoor Wood', description, url, images: [p.images[0]] }, twitter: { card: 'summary_large_image', title: seoTitle(p), description, images: [p.images[0]] } }
 }
 export default function ProductPage({ params }) {
   const p = products.find(p => p.slug === params.slug)
   if (!p) notFound()
+  const url = absolute('/produk/'+p.slug)
+  const schema = {'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.sku,description:p.description,image:p.images.map(absolute),brand:{'@type':'Brand',name:'Akoor Wood'},material:p.material,category:p.category,url,offers:{'@type':'Offer',url,price:p.price,priceCurrency:'IDR'}}
+  const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],[p.category,categoryUrl(p.category)],[p.name,'/produk/'+p.slug]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(path)}))}
   return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
     <SiteHeader />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(crumbs)}} />
     <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
       <nav className="mb-6 text-sm text-[#806e61]"><a href="/">Beranda</a> / <a href="/katalog">Katalog</a> / {p.name}</nav>
       <div className="grid gap-8 md:grid-cols-2 md:gap-12">
-        <Gallery images={p.images} title={p.seoTitle} />
+        <Gallery images={p.images} title={seoTitle(p)} />
         <div className="py-2">
           <p className="text-sm font-semibold text-[#a66e50]">{p.category}</p>
           <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{p.name}</h1>
