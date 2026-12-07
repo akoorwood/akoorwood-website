@@ -22,7 +22,7 @@ export default async function HomePage() {
             <p className="mt-1 text-sm font-light sm:mt-3 sm:text-lg lg:mt-3 lg:text-xl">Dari Kayu Menjadi Cerita</p>
             <p className="mt-3 text-xs leading-relaxed sm:text-sm text-white/90 lg:mt-5 lg:max-w-[420px] lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
             <div className="mt-4 flex flex-wrap gap-2 max-[400px]:flex-col max-[400px]:items-start lg:mt-7">
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#bd101b] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#a30c16] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#a33b32] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#873027] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
               <a href="/katalog" className="rounded-full border border-white/90 bg-white/10 px-4 py-3 text-center text-xs font-semibold text-white hover:bg-white hover:text-[#35251c] lg:px-6 lg:text-sm">Lihat Katalog</a>
             </div>
           </div>
@@ -44,7 +44,7 @@ export default async function HomePage() {
             <p>Dari kursi makan dan meja hingga sofa serta furnitur custom, kami memperhatikan pemilihan material, konstruksi, kenyamanan dan detail finishing dalam setiap pengerjaan.</p>
             <p>Bagi kami, furnitur bukan sekadar pengisi ruangan. Kami ingin setiap karya memiliki fungsi, karakter dan nilai yang dapat dinikmati dalam kehidupan sehari-hari.</p>
           </div>
-          <a href="/tentang-kami" className="mt-6 inline-flex items-center gap-2 border-b border-[#96382e] pb-1 text-sm font-semibold text-[#96382e] hover:text-[#6f392b]">Selengkapnya tentang kami <span aria-hidden="true">→</span></a>
+          <a href="/tentang-kami" className="mt-6 inline-flex items-center gap-2 border-b border-[#a33b32] pb-1 text-sm font-semibold text-[#a33b32] hover:text-[#6f392b]">Selengkapnya tentang kami <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -62,12 +62,12 @@ export default async function HomePage() {
                 <p className="text-xs text-[#806e61]">{product.category}<span className="block whitespace-nowrap">{product.sku}</span></p>
                 <h3 className="mt-2 text-sm font-semibold text-[#39291f] sm:text-base"><a href={'/produk/'+product.slug}>{product.name}</a></h3>
                 <p className="mt-2 text-sm font-semibold text-[#6f392b] sm:text-lg">{formatPrice(product.price)}</p>
-                <div className="mt-auto pt-4"><a href={'/produk/'+product.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div>
+                <div className="mt-auto pt-4"><a href={'/produk/'+product.slug} className="block rounded-lg bg-[#a33b32] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#873027] sm:text-sm">Lihat Detail</a></div>
               </div>
             </article>
           ))}
         </div>
-        <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#96382e] px-6 py-3 font-semibold text-[#96382e] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
+        <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#a33b32] px-6 py-3 font-semibold text-[#a33b32] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
       </section>
 
       <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
@@ -92,7 +92,7 @@ export default async function HomePage() {
                 <h3 className="text-sm max-sm:text-[max(0.875rem,4.058vw)] sm:text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
                 <p className="mt-2 text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm text-[#66564b]">Dari Kayu Menjadi Cerita</p>
               </div>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 sm:mt-8 inline-flex w-auto max-w-full items-center justify-center sm:w-auto rounded-full bg-[#bd101b] px-3 py-3 max-sm:px-[max(0.75rem,3.4783vw)] text-center text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm sm:py-3.5 sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#a30c16]"><span className="sm:hidden">Hubungi WhatsApp</span><span className="hidden sm:inline">Hubungi Kami via WhatsApp</span> <span className="ml-2" aria-hidden="true">↗</span></a>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 sm:mt-8 inline-flex w-auto max-w-full items-center justify-center sm:w-auto rounded-full bg-[#a33b32] px-3 py-3 max-sm:px-[max(0.75rem,3.4783vw)] text-center text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm sm:py-3.5 sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#873027]"><span className="sm:hidden">Hubungi WhatsApp</span><span className="hidden sm:inline">Hubungi Kami via WhatsApp</span> <span className="ml-2" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
