@@ -1,7 +1,7 @@
 import SiteHeader from '../../components/site-header'
 import { getPublishedArticles } from '../../lib/articles'
 
-export const metadata = { title: 'Artikel & Panduan Furniture | Akoor Wood', description: 'Inspirasi interior, material kayu, panduan memilih dan merawat furniture.', alternates: { canonical: '/artikel' } }
+export const metadata = { title: 'Artikel & Panduan Furniture', description: 'Inspirasi interior, material kayu, panduan memilih dan merawat furniture.', alternates: { canonical: '/artikel' }, openGraph: {title:'Artikel & Panduan Furniture',description:'Inspirasi interior, material kayu, panduan memilih dan merawat furniture.',url:'/artikel'}, twitter:{card:'summary',title:'Artikel & Panduan Furniture',description:'Inspirasi interior dan panduan furniture Akoor Wood.'} }
 
 export default async function ArticlesPage() {
   const articles = await getPublishedArticles()
