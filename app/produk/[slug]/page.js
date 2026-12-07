@@ -37,7 +37,7 @@ export default function ProductPage({ params }) {
       <div className="grid gap-8 md:grid-cols-2 md:gap-12">
         <Gallery images={p.images} title={seoTitle(p)} />
         <div className="py-2">
-          <p className="text-sm font-semibold text-[#a66e50]">{p.category}</p>
+          <p className="text-sm font-semibold text-[#a66e50]"><a href={categoryUrl(p.category)}>{p.category}</a></p>
           <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{p.name}</h1>
           <p className="mt-2 text-sm text-[#806e61]">SKU: {p.sku}</p>
           <p className="mt-6 text-3xl font-semibold text-[#6f392b]">{formatPrice(p.price)}</p>
