@@ -9,6 +9,7 @@ export default async function sitemap() {
     { url: base + '/', changeFrequency: 'weekly', priority: 1 },
     { url: base + '/katalog', changeFrequency: 'weekly', priority: 0.9 },
     { url: base + '/custom', changeFrequency: 'weekly', priority: 0.8 },
+    { url: base + '/tentang-kami', changeFrequency: 'monthly', priority: 0.8 },
     { url: base + '/workshop', changeFrequency: 'monthly', priority: 0.8 },
     ...(articles.length ? [{ url: base + '/artikel', changeFrequency: 'weekly', priority: 0.7 }] : []),
     ...articles.map(article => ({ url: base + '/artikel/' + encodeURIComponent(article.slug), lastModified: article.publishedAt, changeFrequency: 'monthly', priority: 0.7 })),

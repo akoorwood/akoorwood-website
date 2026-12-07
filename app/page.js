@@ -44,7 +44,7 @@ export default async function HomePage() {
             <p>Dari kursi makan dan meja hingga sofa serta furnitur custom, kami memperhatikan pemilihan material, konstruksi, kenyamanan dan detail finishing dalam setiap pengerjaan.</p>
             <p>Bagi kami, furnitur bukan sekadar pengisi ruangan. Kami ingin setiap karya memiliki fungsi, karakter dan nilai yang dapat dinikmati dalam kehidupan sehari-hari.</p>
           </div>
-          <a href="/workshop" className="mt-6 inline-flex items-center gap-2 border-b border-[#96382e] pb-1 text-sm font-semibold text-[#96382e] hover:text-[#6f392b]">Kenali proses pengerjaan kami <span aria-hidden="true">→</span></a>
+          <a href="/tentang-kami" className="mt-6 inline-flex items-center gap-2 border-b border-[#96382e] pb-1 text-sm font-semibold text-[#96382e] hover:text-[#6f392b]">Selengkapnya tentang kami <span aria-hidden="true">→</span></a>
         </div>
       </section>
 

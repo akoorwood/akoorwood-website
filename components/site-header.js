@@ -7,7 +7,7 @@ const links = [
   ['Produk', '/#produk'],
   ['Katalog', '/katalog'],
   ['Custom Studio', '/custom'],
-  ['Tentang Kami', '/#about'],
+  ['Tentang Kami', '/tentang-kami'],
   ['Workshop', '/workshop'],
   ['Artikel & Panduan', '/artikel'],
   ['Kontak', '/#contact'],
