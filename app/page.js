@@ -74,12 +74,16 @@ export default async function HomePage() {
 
       <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
         <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
-          <div className="absolute inset-y-0 right-0 w-[65%] overflow-hidden sm:w-[60%] lg:w-[65%]">
+          <picture className="absolute inset-0 lg:hidden">
+            <source media="(min-width: 640px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-tablet.webp" />
+            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-v2.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain object-bottom" />
+          </picture>
+          <div className="absolute inset-y-0 right-0 hidden w-[65%] overflow-hidden lg:block">
             <div className="relative w-full h-full">
             <img src="/akoorwood-contact-v2.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
             </div>
           </div>
-          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[340px] max-sm:flex max-sm:items-end sm:px-8 sm:py-8 lg:px-6 lg:py-12">
+          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[max(340px,133.333vw)] max-sm:flex max-sm:items-center sm:min-h-[66.667vw] sm:flex sm:items-center lg:min-h-0 lg:block sm:px-8 sm:py-8 lg:px-6 lg:py-12">
             <div className="max-w-[43%] sm:max-w-[43%]">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
               <h2 className="mt-2 sm:mt-4 text-[clamp(1rem,3.5vw,1.35rem)] font-semibold leading-tight tracking-tight sm:text-2xl lg:text-[42px]">Ada Rencana untuk Ruang Anda?</h2>
