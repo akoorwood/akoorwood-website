@@ -76,14 +76,14 @@ export default async function HomePage() {
         <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
           <picture className="absolute inset-0 lg:hidden">
             <source media="(min-width: 640px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-tablet-beige.webp" />
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-beige.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain object-bottom translate-x-[8%] sm:translate-x-[10%] [mask-image:linear-gradient(to_right,transparent,black_18%)]" />
+            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-beige.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain min-[375px]:max-[400px]:object-cover object-bottom translate-x-[8%] sm:translate-x-[10%] [mask-image:linear-gradient(to_right,transparent,black_18%)]" />
           </picture>
           <div className="absolute inset-y-0 right-0 hidden w-[70%] overflow-hidden lg:block">
             <div className="relative w-full h-full">
             <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-desktop-beige.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right lg:object-[right_65%] [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
             </div>
           </div>
-          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[max(340px,133.333vw)] max-sm:flex max-sm:items-center sm:min-h-[66.667vw] sm:flex sm:items-center lg:min-h-0 lg:block sm:px-8 sm:py-8 lg:px-6 lg:py-12">
+          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[max(340px,133.333vw)] min-[375px]:max-[400px]:min-h-[120vw] max-sm:flex max-sm:items-center sm:min-h-[66.667vw] sm:flex sm:items-center lg:min-h-0 lg:block sm:px-8 sm:py-8 lg:px-6 lg:py-12">
             <div className="max-w-[43%] sm:max-w-[43%]">
               <p className="text-xs max-sm:text-[max(0.75rem,3.4783vw)] font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
               <h2 className="mt-2 sm:mt-4 text-[clamp(1rem,3.5vw,1.35rem)] max-sm:text-[max(1rem,4.6377vw)] font-semibold leading-tight tracking-tight sm:text-2xl lg:text-[42px] lg:leading-[1.2]">Ada Rencana untuk Ruang Anda?</h2>
