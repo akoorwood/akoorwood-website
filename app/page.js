@@ -76,7 +76,7 @@ export default async function HomePage() {
         <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
           <picture className="absolute inset-0 lg:hidden">
             <source media="(min-width: 640px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-tablet-beige.webp" />
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-beige.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain object-bottom origin-bottom-right scale-[0.90] translate-x-[8%] sm:scale-[0.95] sm:translate-x-[7%] [mask-image:linear-gradient(to_right,transparent,black_18%)]" />
+            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-beige.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain object-bottom translate-x-[8%] sm:translate-x-[7%] [mask-image:linear-gradient(to_right,transparent,black_18%)]" />
           </picture>
           <div className="absolute inset-y-0 right-0 hidden w-[65%] overflow-hidden lg:block">
             <div className="relative w-full h-full">
