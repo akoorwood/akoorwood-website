@@ -34,9 +34,9 @@ export const metadata = {
       'Furniture Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop. Dari Kayu Menjadi Cerita.',
     images: [
       {
-        url: '/akoor-hero-interior.png',
-        width: 1536,
-        height: 1024,
+        url: 'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/hero-desktop-natural-teak.webp',
+        width: 1672,
+        height: 941,
         alt: 'Furniture kayu Akoor Wood dalam interior ruang yang hangat',
       },
     ],
@@ -46,7 +46,7 @@ export const metadata = {
     title: 'Akoor Wood | Furniture Jepara, Mebel Minimalis & Custom',
     description:
       'Furniture Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.',
-    images: ['/akoor-hero-interior.png'],
+    images: ['https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/hero-desktop-natural-teak.webp'],
   },
   icons: {
     icon: [{ url: '/akoor-logo-transparant.png', type: 'image/png' }],
