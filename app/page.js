@@ -10,11 +10,11 @@ export default async function HomePage() {
     <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
       <SiteHeader />
 
-      <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden lg:block bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
-        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:mx-auto sm:max-w-[540px] lg:hidden" />
-        <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="hidden h-auto w-full lg:block" />
-        <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:absolute lg:inset-0 lg:px-20">
-          <div className="w-full max-w-[520px] lg:max-w-[43%]">
+      <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden md:grid md:grid-cols-[44%_56%] md:items-center lg:grid-cols-[43%_57%] lg:min-h-[480px] lg:max-h-[560px] bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
+        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:mx-auto sm:max-w-[540px] md:order-2 md:max-w-none md:w-full md:h-auto lg:hidden" />
+        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="hidden lg:block lg:order-2 lg:w-full lg:h-auto lg:max-h-[540px] lg:object-contain lg:object-right" />
+        <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 md:order-1 md:px-8 lg:px-12 xl:px-16">
+          <div className="w-full max-w-[520px] lg:max-w-none">
             <span className="mb-3 block h-1 w-12 rounded-full bg-[#a33b32]" />
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#503629] sm:text-xs lg:mb-4">Handcrafted Furniture</p>
             <h1 className="text-[clamp(1.65rem,6vw,2.2rem)] font-serif font-bold leading-tight tracking-tight sm:text-3xl lg:text-[clamp(2.1rem,3.55vw,3.75rem)]">AKOOR WOOD</h1>
