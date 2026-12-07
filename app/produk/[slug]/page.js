@@ -29,51 +29,51 @@ export default function ProductPage({ params }) {
   const url = absolute('/produk/'+p.slug)
   const schema = {'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.sku,description:p.description,image:p.images.map(absolute),brand:{'@type':'Brand',name:'Akoor Wood'},material:p.material,category:p.category,url,offers:{'@type':'Offer',url,price:p.price,priceCurrency:'IDR'}}
   const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],[p.category,categoryUrl(p.category)],[p.name,'/produk/'+p.slug]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(path)}))}
-  return <main className="min-h-screen bg-[#f8f5f0] text-[#39291f]">
+  return <main className="min-h-screen bg-[#ffffff] text-[#18252e]">
     <SiteHeader />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(crumbs)}} />
     <div className="mx-auto max-w-[1256px] px-5 py-5 md:py-7">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <nav aria-label="Breadcrumb" className="flex flex-1 flex-wrap items-center gap-2 rounded-xl bg-[#f3e6d7] px-4 py-3 text-sm"><a href="/" aria-label="Beranda">⌂</a><span>›</span><a href="/katalog">Katalog</a><span>›</span><a href={categoryUrl(p.category)}>{p.category}</a><span>›</span><span aria-current="page">{p.name}</span></nav>
-        <a href={categoryUrl(p.category)} className="rounded-xl bg-[#f0dfcc] px-4 py-3 text-sm">▦ Kategori: {p.category} ›</a>
+        <nav aria-label="Breadcrumb" className="flex flex-1 flex-wrap items-center gap-2 rounded-xl bg-[#e1f1fc] px-4 py-3 text-sm"><a href="/" aria-label="Beranda">⌂</a><span>›</span><a href="/katalog">Katalog</a><span>›</span><a href={categoryUrl(p.category)}>{p.category}</a><span>›</span><span aria-current="page">{p.name}</span></nav>
+        <a href={categoryUrl(p.category)} className="rounded-xl bg-[#e1f1fc] px-4 py-3 text-sm">▦ Kategori: {p.category} ›</a>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[46%_minmax(0,1fr)] lg:gap-10">
         <Gallery images={p.images} title={seoTitle(p)} sku={p.sku} />
         <div className="min-w-0">
-          <a href={categoryUrl(p.category)} className="inline-block rounded-lg bg-[#bd101b] px-3 py-1.5 text-sm font-semibold text-white">{p.category}</a>
+          <a href={categoryUrl(p.category)} className="inline-block rounded-full bg-[#e1f1fc] px-3 py-1.5 text-sm font-semibold text-[#216d9c]">{p.category}</a>
           <h1 className="mt-2 font-serif text-3xl font-bold leading-tight md:text-5xl">{p.name}</h1>
           <div className="mt-4 space-y-3 text-[15px] leading-relaxed"><p>{p.shortDescription || p.description.split(/\n\n+/)[0]}</p></div>
-          <div className="mt-5 border-t border-[#dfcdbb] pt-3"><p className="text-3xl font-bold text-[#bd101b]">{formatPrice(p.price)}</p><p className="text-xs text-[#806e61]">Harga per unit · SKU: {p.sku}</p></div>
-          <dl className="mt-4 space-y-3 text-sm md:text-base">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[24px_100px_1fr] items-start gap-3"><DetailIcon type={icon}/><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
+          <div className="mt-5 border-t border-[#b9d9ed] pt-3"><p className="text-3xl font-bold text-[#bd101b]">{formatPrice(p.price)}</p><p className="text-xs text-[#596773]">Harga per unit · SKU: {p.sku}</p></div>
+          <dl className="mt-4 space-y-3 text-sm md:text-base">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[24px_100px_1fr] items-start gap-3"><span className="text-[#216d9c]"><DetailIcon type={icon}/></span><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
           <ProductOrder product={p} />
         </div>
       </div>
       <div className="mt-8 grid items-start gap-5 lg:grid-cols-[62%_minmax(0,1fr)]">
         <ProductTabs product={p}/>
-        <aside className="grid grid-cols-2 gap-4 rounded-xl bg-[#f3e6d7] p-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">{[['shield','Kualitas','Material pilihan'],['tools','Handmade','Pengrajin Jepara'],['truck','Pengiriman','Konfirmasi admin'],['headset','Konsultasi','Sesuai kebutuhan']].map(([icon,title,sub])=><div key={title} className="flex flex-col items-center gap-2 text-center text-xs"><DetailIcon type={icon}/><span className="font-semibold">{title}</span><span>{sub}</span></div>)}</aside>
+        <aside className="grid grid-cols-2 gap-4 rounded-xl bg-[#e1f1fc] p-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">{[['shield','Kualitas','Material pilihan'],['tools','Handmade','Pengrajin Jepara'],['truck','Pengiriman','Konfirmasi admin'],['headset','Konsultasi','Sesuai kebutuhan']].map(([icon,title,sub])=><div key={title} className="flex flex-col items-center gap-2 text-center text-xs"><span className="text-[#216d9c]"><DetailIcon type={icon}/></span><span className="font-semibold">{title}</span><span>{sub}</span></div>)}</aside>
       </div>
       {/* ProductCustomization temporarily hidden on product detail. */}
-      <section aria-labelledby="related-title" className="mt-16 border-t border-[#eadfd3] pt-10">
+      <section aria-labelledby="related-title" className="mt-16 border-t border-[#b9d9ed] pt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="related-title" className="text-2xl font-semibold text-[#6f392b] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
+          <h2 id="related-title" className="text-2xl font-semibold text-[#18252e] md:text-3xl">Anda Mungkin Juga Menyukai</h2>
           <a href="/katalog" className="text-sm font-semibold text-[#bd101b] hover:underline">Lihat Semua Produk →</a>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
           {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,4).map(item => (
-            <article key={item.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
-              <a href={'/produk/'+item.slug}><img src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" /></a>
+            <article key={item.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#b9d9ed] bg-white shadow-sm">
+              <a href={'/produk/'+item.slug}><img src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#ffffff]" /></a>
               <div className="flex flex-1 flex-col p-3 sm:p-4">
-                <p className="text-xs text-[#806e61]">{item.category}</p>
+                <p className="text-xs text-[#596773]">{item.category}</p>
                 <h3 className="mt-2 font-semibold"><a href={'/produk/'+item.slug}>{item.name}</a></h3>
-                <p className="mt-2 text-sm font-semibold text-[#6f392b]">{formatPrice(item.price)}</p>
+                <p className="mt-2 text-sm font-semibold text-[#bd101b]">{formatPrice(item.price)}</p>
                 <div className="mt-auto pt-4"><a href={'/produk/'+item.slug} className="block rounded-lg bg-[#bd101b] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#a30c16] sm:text-sm">Lihat Detail</a></div>
               </div>
             </article>
           ))}
         </div>
       </section>
-      <a href="/katalog" className="mt-10 inline-block text-sm font-semibold text-[#6f392b]">← Kembali ke katalog</a>
+      <a href="/katalog" className="mt-10 inline-block text-sm font-semibold text-[#18252e]">← Kembali ke katalog</a>
     </div>
   </main>
 }
