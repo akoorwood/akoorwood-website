@@ -23,7 +23,7 @@ export default function CatalogLayout({seo,category='',page=1}) {
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],...(category?[[category,path]]:[])].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}).replace(/</g,'\\u003c')}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <section className="relative isolate flex flex-col sm:flex-row sm:items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[340px]">
-   <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-mobile.webp" alt="Ilustrasi showroom furnitur Akoor Wood" fetchPriority="high" className="block h-auto w-full sm:hidden"/>
+   <img src="/katalog-hero-mobile-final.webp" alt="Ilustrasi showroom furnitur Akoor Wood" fetchPriority="high" className="block h-auto w-full sm:hidden"/>
    <picture aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden sm:block">
     <source media="(min-width:1024px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-desktop.webp"/>
     <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-mobile.webp" alt="" fetchPriority="high" className="absolute right-0 top-0 h-full w-[78%] object-cover object-right sm:w-[85%] lg:w-auto lg:max-w-none lg:object-contain"/>
