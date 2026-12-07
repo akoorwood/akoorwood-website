@@ -43,7 +43,7 @@ export default function ProductPage({ params }) {
         <div className="min-w-0">
           <a href={categoryUrl(p.category)} className="inline-block rounded-lg bg-[#bd101b] px-3 py-1.5 text-sm font-semibold text-white">{p.category}</a>
           <h1 className="mt-2 font-serif text-3xl font-bold leading-tight md:text-5xl">{p.name}</h1>
-          <div className="mt-4 space-y-3 text-[15px] leading-relaxed">{p.description.split(/\n\n+/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
+          <div className="mt-4 space-y-3 text-[15px] leading-relaxed"><p>{p.shortDescription || p.description.split(/\n\n+/)[0]}</p></div>
           <div className="mt-5 border-t border-[#dfcdbb] pt-3"><p className="text-3xl font-bold text-[#bd101b]">{formatPrice(p.price)}</p><p className="text-xs text-[#806e61]">Harga per unit · SKU: {p.sku}</p></div>
           <dl className="mt-4 space-y-3 text-sm md:text-base">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[24px_100px_1fr] items-start gap-3"><DetailIcon type={icon}/><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
           <ProductOrder product={p} />
