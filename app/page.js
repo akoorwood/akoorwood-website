@@ -11,9 +11,9 @@ export default async function HomePage() {
       <SiteHeader />
 
       <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden lg:block bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
-        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-2 block h-auto w-full object-contain sm:mx-auto sm:max-w-[540px] lg:hidden" />
-        <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-contain object-center lg:block" />
-        <div className="relative z-10 order-1 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:min-h-[min(50vw,720px)] lg:px-20">
+        <img src="/hero-tablet-mobile-pale-blue.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:mx-auto sm:max-w-[540px] lg:hidden" />
+        <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="hidden h-auto w-full lg:block" />
+        <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:absolute lg:inset-0 lg:px-20">
           <div className="w-full max-w-[520px] lg:max-w-[43%]">
             <span className="mb-3 block h-1 w-12 rounded-full bg-[#a33b32]" />
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#503629] sm:text-xs lg:mb-4">Handcrafted Furniture</p>
