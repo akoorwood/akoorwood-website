@@ -7,8 +7,8 @@ export default function ArticleSection({ articles = [] }) {
         <p className="mt-4 max-w-2xl leading-relaxed text-[#66564b]">Temukan inspirasi, kenali karakter material, dan pelajari cara memilih serta merawat furniture untuk ruang Anda.</p>
         {articles.length > 0 ? (
           <>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {articles.slice(0, 3).map(article => (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {articles.slice(0, 4).map(article => (
                 <article key={article.slug} className="overflow-hidden rounded-xl border border-[#eadfd3] bg-white">
                   <a href={'/artikel/' + encodeURIComponent(article.slug)} className="block">
                     {article.image && <img src={article.image} alt={article.imageAlt || ''} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full object-cover" />}

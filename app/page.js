@@ -70,7 +70,7 @@ export default async function HomePage() {
         <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#a33b32] px-6 py-3 font-semibold text-[#a33b32] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
       </section>
 
-      <ArticleSection articles={(await getPublishedArticles()).slice(0, 3)} />
+      <ArticleSection articles={(await getPublishedArticles()).slice(0, 4)} />
 
       <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
         <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
