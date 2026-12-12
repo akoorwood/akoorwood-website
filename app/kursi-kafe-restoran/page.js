@@ -27,7 +27,7 @@ const d={
     ]
   ],
   "custom": "Satu konsep, banyak tempat duduk.",
-  "customText": "Butuh penyesuaian desain atau kombinasi model? Diskusikan spesifikasi, jumlah unit dan target pengerjaan sebelum menyepakati pesanan.",
+  "customText": "Ekspresikan karakter usaha Anda melalui furnitur yang dirancang sesuai selera. Pilih model, ukuran, warna finishing, dan kain jok untuk menciptakan suasana interior yang khas dan berkesan.",
   "cta": "Minta Penawaran Proyek",
   "message": "Halo Akoor Wood, saya ingin meminta penawaran kursi kafe/restoran.\nNama usaha:\nLokasi:\nModel/jumlah unit:\nTarget kebutuhan:",
   "faq": [
