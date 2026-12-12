@@ -6,6 +6,7 @@ const links = [
   ['Beranda', '/#home'],
   ['Produk', '/#produk'],
   ['Katalog', '/katalog'],
+  ['Koleksi', '/koleksi'],
   ['Custom Studio', '/custom'],
   ['Tentang Kami', '/tentang-kami'],
   ['Workshop', '/workshop'],
@@ -27,7 +28,7 @@ export default function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-4 xl:gap-6 xl:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-3 2xl:gap-5 xl:flex">
           {links.map(([label, href]) => (
             <a key={href} href={href} className="nav-link py-3 text-[13px] font-medium tracking-wide text-[#51443c] transition-colors duration-200 hover:text-[#a63d32]">
               {label}

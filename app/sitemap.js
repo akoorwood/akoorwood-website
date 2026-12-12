@@ -8,8 +8,9 @@ export default async function sitemap() {
   return [
     { url: base + '/', changeFrequency: 'weekly', priority: 1 },
     { url: base + '/katalog', changeFrequency: 'weekly', priority: 0.9 },
+    { url: base + '/koleksi', changeFrequency: 'weekly', priority: 0.8 },
     { url: base + '/kursi-makan-minimalis', changeFrequency: 'weekly', priority: 0.8 },
-    { url: base + '/vendor-kursi-kafe-restoran', changeFrequency: 'weekly', priority: 0.8 },
+    { url: base + '/kursi-kafe-restoran', changeFrequency: 'weekly', priority: 0.8 },
     { url: base + '/custom', changeFrequency: 'weekly', priority: 0.8 },
     { url: base + '/tentang-kami', changeFrequency: 'monthly', priority: 0.8 },
     { url: base + '/workshop', changeFrequency: 'monthly', priority: 0.8 },
