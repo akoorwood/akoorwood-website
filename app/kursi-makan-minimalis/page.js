@@ -1,4 +1,4 @@
-import ProductLanding from '../../components/product-landing'
+import DiningEditorial from '../../components/dining-editorial'
 const d={
   "slug": "kursi-makan-minimalis",
   "title": "Kursi Makan Minimalis Kayu Jati Jepara",
@@ -50,4 +50,4 @@ const d={
   ]
 }
 export const metadata={title:d.title,description:d.description,alternates:{canonical:'/'+d.slug},openGraph:{title:d.title,description:d.description,url:'/'+d.slug,type:'website'},twitter:{card:'summary',title:d.title,description:d.description}}
-export default function Page(){return <ProductLanding d={d}/>}
+export default function Page(){return <DiningEditorial d={d}/>}
