@@ -1,0 +1,23 @@
+import SiteHeader from './site-header'
+import { products, formatPrice } from '../lib/products'
+const btn='inline-flex justify-center rounded-full bg-[#a33b32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#873027]'
+const outline='inline-flex justify-center rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] hover:bg-[#f1e5db]'
+export default function ProductLanding({d}) {
+ const business=d.slug==='vendor-kursi-kafe-restoran'
+ const items=products.filter(p=>p.category==='Kursi Makan'||(business&&p.category==='Kursi Bar'))
+ const hero=products.find(p=>p.sku===d.hero), feature=products.find(p=>p.sku===d.feature)
+ const wa='https://wa.me/6281226162778?text='+encodeURIComponent(d.message)
+ return <main className="min-h-screen bg-[#faf7f2] text-[#493126]"><SiteHeader/>
+ <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+ <nav className="py-5 text-xs text-[#776459]" aria-label="Breadcrumb"><a href="/">Beranda</a> / {d.title}</nav>
+ <section className={'grid overflow-hidden rounded-2xl lg:grid-cols-2 '+(business?'bg-[#e5e9df]':'bg-[#eee4d6]')}>
+ <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-14"><p className="text-xs font-bold tracking-[.18em] text-[#96382e]">{d.eyebrow}</p><h1 className="mt-4 font-serif text-3xl font-bold leading-tight sm:text-5xl">{d.headline}</h1><p className="mt-5 max-w-xl leading-relaxed">{d.intro}</p><div className="mt-7 flex flex-wrap gap-3"><a href={wa} className={btn}>{d.cta}</a><a href="#koleksi" className={outline}>Lihat Koleksi</a></div></div>
+ <img src={hero.images[0]} alt={hero.name} fetchPriority="high" className="h-full max-h-[520px] w-full object-contain bg-[#e8dfd3]"/>
+ </section>
+ <div className="grid grid-cols-3 gap-2 border-b border-[#e3d8cc] py-6 text-center text-xs font-semibold sm:text-sm"><span>Kayu jati</span><span>Produsen Jepara</span><span>Pilihan custom</span></div>
+ <section id="koleksi" className="scroll-mt-28 py-12"><h2 className="font-serif text-3xl font-bold sm:text-4xl">{d.collection}</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed">{d.collectionIntro}</p><div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{items.map(p=><a key={p.sku} href={'/produk/'+p.slug} className="group flex flex-col overflow-hidden rounded-xl border border-[#e3d8cc] bg-white hover:shadow-md"><img src={p.images[0]} alt={p.name} loading="lazy" className="aspect-[4/5] w-full object-cover"/><div className="flex flex-1 flex-col p-3"><h3 className="font-semibold">{p.name}</h3><p className="mt-1 text-sm font-bold text-[#a33b32]">{formatPrice(p.price)}</p><span className="mt-auto pt-3 text-xs font-semibold text-[#a33b32]">Lihat detail →</span></div></a>)}</div></section>
+ <section className="grid items-center gap-8 border-t border-[#e3d8cc] py-12 lg:grid-cols-2"><img src={feature.images[0]} alt={feature.name} loading="lazy" className="mx-auto max-h-[440px] w-full rounded-xl object-contain"/><div><h2 className="font-serif text-3xl font-bold sm:text-4xl">{d.story}</h2><p className="mt-4 leading-relaxed">{d.storyText}</p><div className="mt-6 divide-y divide-[#e3d8cc]">{d.points.map(([t,p])=><div key={t} className="py-4"><h3 className="font-semibold">{t}</h3><p className="mt-1 text-sm leading-relaxed">{p}</p></div>)}</div></div></section>
+ <section className="rounded-2xl bg-[#eee5d9] p-7 sm:p-12"><h2 className="font-serif text-3xl font-bold">{d.custom}</h2><p className="mt-4 max-w-2xl leading-relaxed">{d.customText}</p><div className="mt-6 flex flex-wrap gap-3"><a href={wa} className={btn}>{d.cta}</a><a href="/custom" className={outline}>Eksplorasi Custom Studio</a></div></section>
+ <section className="mx-auto max-w-3xl py-12"><h2 className="font-serif text-3xl font-bold">Sebelum Anda memesan</h2><div className="mt-6 divide-y divide-[#e3d8cc]">{d.faq.map(([q,p])=><details key={q} className="py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-relaxed">{p}</p></details>)}</div><a href={business?'/kursi-makan-minimalis':'/vendor-kursi-kafe-restoran'} className="mt-5 inline-block text-sm font-semibold text-[#a33b32]">{business?'Koleksi kursi makan untuk rumah':'Pengadaan kursi untuk kafe & restoran'} →</a></section>
+ </div><footer className="bg-[#493126] px-6 py-10 text-center text-white"><h2 className="font-serif text-3xl">Mari bicarakan kebutuhan Anda.</h2><a href={wa} className={btn+' mt-5'}>{d.cta}</a><p className="mt-6 text-xs">AKOOR WOOD · Jepara</p><a href="/katalog" className="mt-3 inline-block text-sm underline">Lihat seluruh katalog</a></footer></main>
+}
