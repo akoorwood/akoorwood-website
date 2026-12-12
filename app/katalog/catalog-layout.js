@@ -22,7 +22,7 @@ export default function CatalogLayout({seo,category='',page=1}) {
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],...(category?[[category,path]]:[])].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}).replace(/</g,'\\u003c')}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <section className="relative isolate flex flex-col sm:flex-row sm:items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[340px]">
+  <section className={'relative isolate flex flex-col sm:flex-row sm:items-center overflow-hidden bg-[#f4eadc] min-h-[240px] sm:min-h-[290px] lg:min-h-[340px]'+(!category?' lg:mx-auto lg:mt-6 lg:w-[calc(100%_-_5rem)] lg:max-w-[1360px] lg:rounded-xl':'')}>
    <img src="/katalog-hero-mobile-final.webp" alt="Ilustrasi showroom furnitur Akoor Wood" fetchPriority="high" className="block h-auto w-full sm:hidden"/>
    <picture aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden sm:block">
     <source media="(min-width:1024px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/katalog-hero-showroom-desktop.webp"/>
