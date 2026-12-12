@@ -1,4 +1,4 @@
-import ProductLanding from '../../components/product-landing'
+import CafeEditorial from '../../components/cafe-editorial'
 const d={
   "slug": "kursi-kafe-restoran",
   "title": "Kursi Kafe dan Restoran Minimalis Kayu Jati - Furniture Jepara",
@@ -50,4 +50,4 @@ const d={
   ]
 }
 export const metadata={title:{absolute:d.title},description:d.description,alternates:{canonical:'/'+d.slug},openGraph:{title:d.title,description:d.description,url:'/'+d.slug,type:'website'},twitter:{card:'summary',title:d.title,description:d.description}}
-export default function Page(){return <ProductLanding d={d}/>}
+export default function Page(){return <CafeEditorial d={d}/>}
