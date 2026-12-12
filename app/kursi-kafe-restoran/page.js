@@ -33,19 +33,19 @@ const d={
   "faq": [
     [
       "Apakah melayani pesanan banyak unit?",
-      "Sampaikan jumlah dan model untuk konfirmasi kapasitas, harga dan jadwal produksi."
+      "Ya, tentu saja. Kami siap melayani produksi furnitur dalam jumlah banyak sesuai kebutuhan kafe, restoran, maupun proyek komersial Anda. Dapatkan penawaran harga terbaik dengan perencanaan jadwal produksi yang fleksibel sesuai kapasitas dan target pembukaan usaha Anda."
     ],
     [
       "Apakah bisa mengikuti desain interior usaha?",
-      "Referensi desain, ukuran, finishing dan jok dapat didiskusikan sebelum pemesanan."
+      "Tentu bisa. Kami memahami bahwa setiap usaha memiliki konsep dan karakter interior yang berbeda. Anda dapat mendiskusikan model furnitur, ukuran, warna finishing, hingga pilihan kain jok agar selaras dengan konsep ruang dan identitas bisnis Anda."
     ],
     [
-      "Apakah ada harga proyek?",
-      "Penawaran dihitung berdasarkan spesifikasi, jumlah dan kebutuhan pesanan; hubungi admin untuk rincian."
+      "Apakah ada harga khusus untuk pesanan proyek?",
+      "Ya, kami menyediakan penawaran harga khusus untuk pemesanan proyek dan pembelian dalam jumlah banyak. Penawaran disesuaikan dengan model, spesifikasi, material, dan jumlah unit yang dibutuhkan. Konsultasikan kebutuhan serta anggaran Anda bersama kami untuk mendapatkan pilihan terbaik."
     ],
     [
-      "Berapa lama pengerjaan?",
-      "Jadwal dikonfirmasi setelah spesifikasi, jumlah dan kapasitas produksi diketahui."
+      "Berapa lama proses pengerjaan?",
+      "Waktu pengerjaan menyesuaikan jumlah pesanan, tingkat kerumitan desain, dan spesifikasi furnitur yang Anda pilih. Kami akan mendiskusikan estimasi waktu produksi sejak awal agar Anda dapat merencanakan kebutuhan furnitur sesuai jadwal renovasi atau pembukaan usaha."
     ]
   ]
 }
