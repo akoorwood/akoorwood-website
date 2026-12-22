@@ -1,4 +1,5 @@
 import './globals.css'
+import { BackToTop } from '../components/page-utilities'
 
 const siteUrl = 'https://www.akoorwood.com'
 
@@ -67,13 +68,15 @@ const organizationSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('akoor-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}"}} /></head>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         {children}
+        <BackToTop />
       </body>
     </html>
   )

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { CartIcon } from './cart'
 import { useFavorites } from './favorites'
+import { HeaderUtilities } from './page-utilities'
 
 const nav = [
  ['Katalog', '/katalog'], ['Koleksi', '/koleksi'], ['Custom Furniture', '/custom'],
@@ -33,12 +34,13 @@ export default function SiteHeader() {
    <a href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><img src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></a>
    <Search className="hidden max-w-[520px] flex-1 lg:block"/>
    <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
+    <HeaderUtilities className="hidden lg:flex"/>
     <a href="/katalog?favorit=1#catalog-results" aria-label={'Favorit, '+favorites.length+' produk'} title="Favorit" className="relative flex h-10 items-center gap-2 rounded-lg px-2 text-[#394743] hover:bg-[#f4f6f5]"><Icon type="heart"/><span className="hidden text-sm font-medium xl:inline">Favorit</span>{favorites.length>0&&<span className="absolute -right-0.5 -top-0.5 rounded-full bg-[#a33b32] px-1.5 text-[10px] text-white">{favorites.length}</span>}</a>
     <CartIcon/>
     <button type="button" className="flex h-10 w-10 items-center justify-center rounded-lg text-[#394743] hover:bg-[#f4f6f5] lg:hidden" aria-label={open?'Tutup menu':'Buka menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)}><Icon type={open?'close':'menu'}/></button>
    </div>
   </div>
-  <div className="mx-auto max-w-[1344px] px-3 pb-3 sm:px-6 lg:hidden"><Search className="lg:hidden"/></div>
+  <div className="mx-auto flex max-w-[1344px] items-center gap-2 px-3 pb-3 sm:px-6 lg:hidden"><Search className="flex-1 lg:hidden"/><HeaderUtilities className="flex shrink-0 lg:hidden"/></div>
   <div className="hidden border-t border-[#f0f1f0] lg:block"><div className="mx-auto flex max-w-[1344px] items-center justify-between gap-4 px-8">
    <nav aria-label="Navigasi utama" className="flex items-center gap-7 xl:gap-9">{nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className={'border-b-2 py-3 text-sm font-medium transition-colors hover:text-[#a33b32] '+(active(href)?'border-[#a33b32] text-[#a33b32]':'border-transparent text-[#394743]')}>{label}</a>)}</nav>
    <a href={wa} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap py-3 text-sm font-semibold text-[#a33b32] hover:underline">Konsultasi WhatsApp ↗</a>

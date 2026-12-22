@@ -9,3 +9,21 @@ body {
   color: #111111;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Explicit dark palette; photography and the approved hero composition stay untouched. */
+html[data-theme="dark"] { color-scheme: dark; background: #171e1c; }
+html[data-theme="dark"] body { color: #e4eae7; background: #171e1c; }
+html[data-theme="dark"] :is(main,section,header,footer,article,aside,div,figure,button,a,nav,form,span,input,select,textarea,td,th,ul,li):is([class~="bg-white"],[class^="bg-white/"],[class*=" bg-white/"],[class^="bg-[#f"],[class*=" bg-[#f"],[class^="bg-[#e"],[class*=" bg-[#e"],[class~="bg-gray-50"],[class~="bg-gray-100"],[class~="bg-stone-50"],[class~="bg-stone-100"],[class~="bg-slate-50"],[class~="bg-neutral-50"]) { background-color:#232c29; }
+html[data-theme="dark"] main { background-color: #171e1c !important; }
+html[data-theme="dark"] :is([class^="text-[#"],[class*=" text-[#"],[class~="text-black"],[class~="text-gray-900"],[class~="text-gray-800"],[class~="text-gray-700"],[class~="text-gray-600"],[class~="text-gray-500"],[class~="text-stone-700"],[class~="text-stone-600"]) { color:#dce5e1; }
+html[data-theme="dark"] :is([class~="text-[#a33b32]"],[class~="text-[#98352c]"],[class~="text-[#96382e]"],[class~="text-[#a63d32]"],[class~="text-[#bd101b]"]) { color:#ffaaa1; }
+html[data-theme="dark"] :is([class^="border-[#"],[class*=" border-[#"],[class^="border-t-[#"],[class*=" border-t-[#"],[class^="border-b-[#"],[class*=" border-b-[#"],[class~="border-gray-200"],[class~="border-gray-300"]) { border-color:#414e48; }
+html[data-theme="dark"] :is([class~="border-[#a33b32]"],[class~="border-[#a63d32]"],[class~="border-[#bd101b]"],[class~="border-[#96382e]"]) { border-color:#b96b61; }
+html[data-theme="dark"] :is(input,select,textarea) { background-color:#232c29; color:#e4eae7; border-color:#414e48; }
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color:#a7b4ae; }
+html[data-theme="dark"] :is([class*="hover:bg-[#f"],[class*="hover:bg-[#e"],[class*="hover:bg-white"]):hover { background-color:#303c36; }
+html[data-theme="dark"] #home { color:#27332f; background:#c5dce9; }
+html[data-theme="dark"] #home h1 { color:#27332f; }
+html[data-theme="dark"] #home p { color:#394b49; }
+html[data-theme="dark"] #home p:first-child { color:#98352c; }
+html[data-theme="dark"] #home a[class*="bg-white"] { color:#98352c; background-color:rgba(255,255,255,.94); border-color:#a33b32; }
