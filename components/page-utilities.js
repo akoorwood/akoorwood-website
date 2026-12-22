@@ -33,7 +33,7 @@ export function HeaderUtilities({className=''}) {
   if(navigator.share){try{await navigator.share({title:document.title,url});return}catch(e){if(e?.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);setNotice('Tautan disalin')}catch{window.prompt('Salin tautan halaman ini',url)}
  }
- const cls='flex h-10 w-9 items-center justify-center rounded-lg text-[#394743] transition hover:bg-[#f4f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a33b32] sm:w-10'
+ const cls='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#e3e6e5] bg-[#f4f6f5] text-[#394743] transition hover:bg-[#e9edeb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a33b32] sm:w-10'
  return <div className={'relative items-center gap-0.5 '+className}>
   <button type="button" className={cls} onClick={toggle} aria-label={dark?'Aktifkan mode terang':'Aktifkan mode gelap'} title={dark?'Mode terang':'Mode gelap'} aria-pressed={dark}><Icon name={dark?'sun':'moon'}/></button>
   <button type="button" className={cls} onClick={share} title="Bagikan halaman" aria-label="Bagikan halaman"><Icon name="share"/></button>
