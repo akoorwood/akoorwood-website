@@ -30,17 +30,17 @@ export default async function HomePage(){
  return <main className="min-h-screen bg-[#fdfdfc] text-[#27332f]">
   <SiteHeader/>
   <div className={shell}>
-   <section id="home" className="relative isolate mt-4 grid scroll-mt-36 overflow-hidden rounded-2xl bg-[#c5dce9] sm:mt-6 lg:aspect-[2/1] lg:min-h-[440px]">
-    <div className="relative z-10 flex min-w-0 flex-col items-start justify-center px-6 pt-8 pb-3 sm:px-9 sm:pt-10 lg:w-[44%] lg:px-10 lg:py-9 xl:px-12">
-     <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#98352c]">Furniture Jepara</p>
-     <h1 className="mt-3 max-w-[510px] text-[clamp(2rem,3.6vw,3.5rem)] font-semibold leading-[1.1] tracking-[-.045em]">Furnitur yang membuat ruang terasa istimewa.</h1>
-     <p className="mt-4 max-w-[430px] text-sm leading-relaxed text-[#394b49] sm:text-base">Temukan furnitur kayu jati untuk rumah, kafe, restoran, dan proyek Anda. Pilih desain favorit atau konsultasikan kebutuhan custom.</p>
-     <div className="mt-5 flex flex-wrap gap-2"><a href="/katalog" className={action}>Jelajahi Katalog <span className="ml-2" aria-hidden="true">→</span></a><a href="/custom" className={secondary}>Custom Furniture</a></div>
+   <section id="home" className="relative isolate mt-4 flex aspect-[2/1] min-h-[144px] scroll-mt-36 overflow-hidden rounded-2xl bg-[#c5dce9] sm:mt-6 sm:min-h-[320px] lg:min-h-[440px]">
+    <img src="/v3-hero-blue-final.webp" alt="Kursi santai kayu jati dengan jok krem dan nakas dengan dua buku di ruang bernuansa biru" width={1774} height={887} fetchPriority="high" className="pointer-events-none absolute inset-0 -z-10 block h-full w-full object-cover object-right"/>
+    <div className="relative z-10 flex w-[45%] min-w-0 flex-col items-start justify-center self-center pl-3 sm:w-[43%] sm:px-6 sm:py-6 md:px-8 lg:px-10 lg:py-9 xl:px-12">
+     <p className="text-[8px] font-semibold uppercase tracking-[.12em] text-[#98352c] min-[400px]:text-[10px] sm:text-[11px] lg:text-xs">Furnitur Jepara</p>
+     <h1 className="mt-1 max-w-[510px] text-[clamp(0.95rem,4.4vw,1.75rem)] font-semibold leading-[1.08] tracking-[-.045em] sm:mt-2 sm:text-[clamp(1.55rem,3.6vw,3.5rem)] lg:mt-3">Hidupkan ruang Anda dengan furnitur jati.</h1>
+     <p className="mt-3 hidden max-w-[430px] text-xs leading-relaxed text-[#394b49] sm:block md:text-sm lg:mt-4 lg:text-base">Temukan furnitur kayu jati untuk rumah, kafe, restoran, dan proyek Anda. Pilih desain favorit atau konsultasikan kebutuhan custom.</p>
+     <div className="mt-2 flex flex-wrap items-center gap-1 sm:mt-4 sm:gap-2 lg:mt-5">
+      <a href="/katalog" className="inline-flex items-center justify-center rounded-md bg-[#a33b32] px-2 py-2 text-[10px] font-semibold leading-none text-white transition hover:bg-[#873027] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32] min-[400px]:px-3 min-[400px]:text-xs sm:min-h-10 sm:rounded-lg sm:px-3 sm:py-2.5 lg:min-h-11 lg:px-5 lg:py-3 lg:text-sm"><span className="sm:hidden">Lihat katalog</span><span className="hidden sm:inline">Jelajahi Katalog</span><span className="ml-1 sm:ml-2" aria-hidden="true">→</span></a>
+      <a href="/custom" className="inline-flex items-center justify-center rounded-md border border-[#a33b32] bg-white/90 px-2 py-1.5 text-[10px] font-semibold leading-none text-[#a33b32] transition hover:bg-[#faf1ef] min-[400px]:px-3 min-[400px]:text-xs sm:min-h-10 sm:rounded-lg sm:px-3 sm:py-2.5 lg:min-h-11 lg:px-5 lg:py-3 lg:text-sm"><span className="sm:hidden">Custom</span><span className="hidden sm:inline">Custom Furniture</span></a>
+     </div>
     </div>
-    <picture className="relative block min-w-0 lg:absolute lg:inset-0 lg:-z-10 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-12 after:bg-gradient-to-b after:from-[#c5dce9] after:to-transparent lg:after:hidden">
-     <source media="(min-width: 1024px)" srcSet="/v3-hero-blue-final.webp" width={1774} height={887}/>
-     <img src="/v3-hero-blue-mobile.webp" alt="Kursi santai kayu jati dengan jok krem dan nakas di ruang bernuansa biru" width={900} height={675} fetchPriority="high" className="block h-auto w-full lg:h-full lg:object-cover lg:object-right"/>
-    </picture>
    </section>
    <section aria-label="Kategori furnitur" className="py-8 sm:py-12">
     <div className="mb-5 flex items-baseline justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Pilih kategori</h2><a href="/katalog" className="shrink-0 text-xs font-semibold text-[#a33b32] sm:text-sm">Semua produk →</a></div>
