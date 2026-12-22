@@ -1,105 +1,76 @@
 import { getPublishedArticles } from '../lib/articles'
 import ArticleSection from '../components/article-section'
 import { products, formatPrice } from '../lib/products'
+import { categoryUrl } from '../lib/catalog-seo'
 import SiteHeader from '../components/site-header'
+import { FavoriteButton } from '../components/favorites'
 
-const whatsapp = 'https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih.'
-
-export default async function HomePage() {
-  return (
-    <main className="min-h-screen bg-[#f8f5f0] text-[#241b16]">
-      <SiteHeader />
-
-      <section id="home" className="relative isolate flex flex-col scroll-mt-24 overflow-hidden sm:block sm:aspect-[16/9] lg:aspect-[2.5/1] bg-[#c5d5dc] text-[#503629] mx-auto max-w-[1440px]">
-        <img src="/hero-mobile-final.webp" alt="Interior furniture Akoor Wood dengan kursi kayu dan meja samping" fetchPriority="high" className="order-1 block h-auto w-full object-contain sm:hidden" />
-        <img src="/hero-tablet-final.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover object-center sm:block lg:hidden" />
-        <img src="/hero-desktop-pale-blue.webp" alt="Interior dengan kursi kayu dan meja samping" className="absolute inset-0 hidden h-full w-full object-cover lg:block lg:object-[center_60%]" />
-        <div className="relative z-10 order-2 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-7 sm:absolute sm:inset-0 sm:px-7 sm:py-4 lg:px-20">
-          <div className="w-full max-w-[520px] sm:max-w-[40%] lg:max-w-[43%]">
-            <span className="mb-3 block h-1 w-12 rounded-full bg-[#a33b32]" />
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#503629] sm:text-xs lg:mb-4">Handcrafted Furniture</p>
-            <h1 className="text-[clamp(1.65rem,6vw,2.2rem)] font-serif font-bold leading-tight tracking-tight sm:text-2xl lg:text-[clamp(2.1rem,3.55vw,3.75rem)]">AKOOR WOOD</h1>
-            <p className="mt-1 font-serif text-base italic sm:mt-2 sm:text-base lg:mt-3 lg:text-xl">Dari Kayu Menjadi Cerita</p>
-            <p className="mt-3 text-sm leading-relaxed sm:text-sm text-[#503629] lg:mt-5 lg:max-w-[420px] lg:text-base">Furniture premium Jepara dengan karakter kayu alami, desain modern, dan sentuhan handmade workshop.</p>
-            <div className="mt-4 flex flex-wrap gap-2  lg:mt-7">
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#a33b32] px-4 py-3 text-center text-xs font-semibold text-white hover:bg-[#873027] lg:px-6 lg:text-sm">Hubungi WhatsApp</a>
-              <a href="/katalog" className="rounded-full border border-[#503629] bg-transparent px-4 py-3 text-center text-xs font-semibold text-[#503629] hover:bg-[#503629] hover:text-white lg:px-6 lg:text-sm">Lihat Katalog</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      
-
-      <section id="about" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-8 px-6 py-14 sm:py-16 md:grid-cols-2 md:gap-14 md:py-24">
-        <figure>
-          <img src="/workshop-home-final.webp" alt="Ilustrasi proses pengerjaan furnitur kayu oleh pengrajin" loading="lazy" className="h-auto w-full rounded-xl"/>
-          <figcaption className="mt-2 text-xs text-[#806e61]">Ilustrasi proses pengerjaan furnitur kayu.</figcaption>
-        </figure>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#96382e]">Tentang Akoor Wood</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-[#6f392b] md:text-4xl">Dari Kayu Menjadi Cerita</h2>
-          <div className="mt-5 space-y-4 text-base leading-relaxed text-[#66564b]">
-            <p>Berawal dari Jepara, Akoor Wood menghadirkan furnitur yang mempertemukan karakter alami kayu dengan keterampilan pengrajin dan kebutuhan ruang masa kini.</p>
-            <p>Dari kursi makan dan meja hingga sofa serta furnitur custom, kami memperhatikan pemilihan material, konstruksi, kenyamanan dan detail finishing dalam setiap pengerjaan.</p>
-            <p>Bagi kami, furnitur bukan sekadar pengisi ruangan. Kami ingin setiap karya memiliki fungsi, karakter dan nilai yang dapat dinikmati dalam kehidupan sehari-hari.</p>
-          </div>
-          <a href="/tentang-kami" className="mt-6 inline-flex items-center gap-2 border-b border-[#a33b32] pb-1 text-sm font-semibold text-[#a33b32] hover:text-[#6f392b]">Selengkapnya tentang kami <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <section id="produk" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24">
-        <div id="catalog" className="scroll-mt-28 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a66e50]">Pilihan Akoor Wood</p>
-          <h2 className="mt-3 text-4xl font-semibold text-[#6f392b]">Produk Unggulan</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[#66564b]">Furniture dengan desain modern, karakter kayu alami, dan pengerjaan penuh perhatian.</p>
-        </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-5 lg:gap-4">
-          {products.slice(0,10).map(product => (
-            <article key={product.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#eadfd3] bg-white shadow-sm">
-              <a href={'/produk/'+product.slug}><img src={product.images[0]} alt={product.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#f8f5f0]" /></a>
-              <div className="flex flex-1 flex-col p-3">
-                <p className="text-xs text-[#806e61]">{product.category}<span className="block whitespace-nowrap">{product.sku}</span></p>
-                <h3 className="mt-2 text-sm font-semibold text-[#39291f] sm:text-base"><a href={'/produk/'+product.slug}>{product.name}</a></h3>
-                <p className="mt-2 text-sm font-semibold text-[#6f392b] sm:text-lg">{formatPrice(product.price)}</p>
-                <div className="mt-auto pt-4"><a href={'/produk/'+product.slug} className="block rounded-lg bg-[#a33b32] px-2 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#873027] sm:text-sm">Lihat Detail</a></div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8 text-center"><a href="/katalog" className="inline-block rounded-lg border border-[#a33b32] px-6 py-3 font-semibold text-[#a33b32] hover:bg-[#f5ede3]">Lihat Semua Produk</a></div>
-      </section>
-
-      <ArticleSection articles={(await getPublishedArticles()).slice(0, 4)} />
-
-      <footer id="contact" className="mx-auto max-w-[1440px] scroll-mt-24 overflow-hidden bg-[#f8efe2] text-[#493025]">
-        <div className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[360px] lg:min-h-[460px]">
-          <picture className="absolute inset-0 lg:hidden">
-            <source media="(min-width: 640px)" srcSet="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-tablet-beige.webp" />
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-mobile-beige.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-contain min-[375px]:max-[400px]:object-contain min-[375px]:max-[400px]:w-full min-[375px]:max-[400px]:translate-x-[10%] object-bottom translate-x-[8%] sm:translate-x-[10%] [mask-image:linear-gradient(to_right,transparent,black_18%)] min-[375px]:max-[400px]:[mask-image:linear-gradient(to_right,transparent_12%,black_30%)] min-[375px]:max-[400px]:[-webkit-mask-image:linear-gradient(to_right,transparent_12%,black_30%)]" />
-          </picture>
-          <div className="absolute inset-y-0 right-0 hidden w-[70%] overflow-hidden lg:block">
-            <div className="relative w-full h-full">
-            <img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/contact-desktop-beige.webp" alt="" loading="lazy" decoding="async" width="1600" height="800" className="block h-full w-full object-cover object-right lg:object-[right_65%] [mask-image:linear-gradient(to_right,transparent_0%,black_45%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_35%)]"/>
-            </div>
-          </div>
-          <div className="relative mx-auto max-w-6xl px-4 py-6 max-sm:min-h-[max(340px,133.333vw)] min-[375px]:max-[400px]:min-h-[120vw] max-sm:flex max-sm:items-center sm:min-h-[66.667vw] sm:flex sm:items-center lg:min-h-0 lg:block sm:px-8 sm:py-8 lg:px-6 lg:py-12">
-            <div className="max-w-[43%] sm:max-w-[43%]">
-              <p className="text-xs max-sm:text-[max(0.75rem,3.4783vw)] font-semibold uppercase tracking-[0.25em] text-[#96382e]">Hubungi Kami</p>
-              <h2 className="mt-2 sm:mt-4 text-[clamp(1rem,3.5vw,1.35rem)] max-sm:text-[max(1rem,4.6377vw)] font-semibold leading-tight tracking-tight sm:text-2xl lg:text-[42px] lg:leading-[1.2]">Ada Rencana untuk Ruang Anda?</h2>
-              <p className="mt-3 sm:mt-5 text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-base leading-relaxed text-[#66564b]">Punya ide, kebutuhan, atau proyek furniture yang sedang Anda persiapkan? Kami ingin mendengarnya.</p>
-              <div className="mt-3 sm:mt-8 border-l-2 border-[#bd101b] pl-4 max-sm:pl-[max(1rem,4.6377vw)]">
-                <h3 className="text-sm max-sm:text-[max(0.875rem,4.058vw)] sm:text-xl font-semibold tracking-[0.12em]">AKOOR WOOD</h3>
-                <p className="mt-2 text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm text-[#66564b]">Dari Kayu Menjadi Cerita</p>
-              </div>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 sm:mt-8 inline-flex w-auto max-w-full items-center justify-center sm:w-auto rounded-full bg-[#a33b32] px-3 py-3 max-sm:px-[max(0.75rem,3.4783vw)] text-center text-xs max-sm:text-[max(0.75rem,3.4783vw)] sm:text-sm sm:py-3.5 sm:px-7 font-semibold text-white shadow-lg transition hover:bg-[#873027]"><span className="sm:hidden">Hubungi WhatsApp</span><span className="hidden sm:inline">Hubungi Kami via WhatsApp</span> <span className="ml-2" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-        <div className="bg-[#f8efe2] px-4 py-4 text-center text-xs text-[#66564b]">
-          <div className="mx-auto max-w-6xl">© 2026 Akoor Wood — Dari Kayu Menjadi Cerita</div>
-        </div>
-      </footer>
-    </main>
-  )
+const whatsapp='https://wa.me/6281226162778?text='+encodeURIComponent('Halo Admin Akoor Wood, saya ingin berkonsultasi mengenai kebutuhan furniture.')
+const bySku=sku=>products.find(p=>p.sku===sku)
+const groups=[['Kursi Makan','AW-001'],['Kursi Santai','AW-003'],['Kursi Bar','AW-002'],['Meja','AW-013']]
+const featured=['AW-001','AW-006','AW-003','AW-002','AW-013','AW-008','AW-004','AW-014'].map(bySku).filter(Boolean)
+const shell='mx-auto max-w-[1344px] px-4 sm:px-6 lg:px-8'
+const action='inline-flex items-center justify-center rounded-lg bg-[#a33b32] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#873027] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32]'
+const secondary='inline-flex items-center justify-center rounded-lg border border-[#a33b32] bg-white px-5 py-3 text-sm font-semibold text-[#a33b32] transition hover:bg-[#faf1ef]'
+function ProductCard({product:p}){
+ return <article className="group min-w-0">
+  <div className="relative overflow-hidden rounded-xl border border-[#e7e9e7] bg-[#f7f8f7]">
+   <a href={'/produk/'+p.slug} className="block"><img src={p.images[0]} alt={p.seoTitle||p.name} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain transition duration-300 group-hover:scale-[1.025]"/></a>
+   <FavoriteButton sku={p.sku} name={p.name}/>
+  </div>
+  <div className="px-1 pt-3">
+   <p className="text-xs text-[#67736e]">{p.category}</p>
+   <h3 className="mt-1 text-sm font-semibold leading-snug sm:text-base"><a href={'/produk/'+p.slug} className="hover:text-[#a33b32]">{p.name}</a></h3>
+   <p className="mt-1 text-sm font-semibold text-[#a33b32] sm:text-base">{formatPrice(p.price)}<span className="ml-1 text-xs font-normal text-[#67736e]">/ unit</span></p>
+  </div>
+ </article>
+}
+export default async function HomePage(){
+ const articles=(await getPublishedArticles()).slice(0,4)
+ return <main className="min-h-screen bg-[#fdfdfc] text-[#27332f]">
+  <SiteHeader/>
+  <div className={shell}>
+   <section id="home" className="mt-4 grid scroll-mt-36 overflow-hidden rounded-2xl bg-[#eaf0f2] sm:mt-6 md:grid-cols-[43%_57%] lg:min-h-[425px]">
+    <div className="order-2 flex flex-col items-start justify-center px-6 py-8 sm:px-9 sm:py-10 md:order-1 lg:px-12 lg:py-14">
+     <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#a33b32]">Furniture Jepara</p>
+     <h1 className="mt-3 max-w-[510px] text-[clamp(2rem,4.15vw,3.8rem)] font-semibold leading-[1.1] tracking-[-.045em]">Furnitur yang membuat ruang terasa istimewa.</h1>
+     <p className="mt-4 max-w-[430px] text-sm leading-relaxed text-[#50605d] sm:text-base">Temukan furnitur kayu jati untuk rumah, kafe, restoran, dan proyek Anda. Pilih desain favorit atau konsultasikan kebutuhan custom.</p>
+     <div className="mt-6 flex flex-wrap gap-2"><a href="/katalog" className={action}>Jelajahi Katalog <span className="ml-2" aria-hidden="true">→</span></a><a href="/custom" className={secondary}>Custom Furniture</a></div>
+    </div>
+    <picture className="order-1 block overflow-hidden md:order-2"><source media="(min-width:768px)" srcSet="/hero-desktop-pale-blue.webp"/><source media="(min-width:640px)" srcSet="/hero-tablet-final.webp"/><img src="/hero-mobile-final.webp" alt="Interior dengan furnitur kayu Akoor Wood" fetchPriority="high" className="block aspect-[16/10] h-full w-full object-cover object-right md:aspect-auto"/></picture>
+   </section>
+   <section aria-label="Kategori furnitur" className="py-8 sm:py-12">
+    <div className="mb-5 flex items-baseline justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Pilih kategori</h2><a href="/katalog" className="shrink-0 text-xs font-semibold text-[#a33b32] sm:text-sm">Semua produk →</a></div>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">{groups.map(([label,sku])=>{const p=bySku(sku);return <a key={label} href={categoryUrl(label)} className="group flex min-w-0 items-center gap-2 overflow-hidden rounded-xl border border-[#e5e9e7] bg-[#f4f6f5] p-2 transition hover:border-[#a33b32] sm:flex-col sm:gap-0 sm:p-3 lg:flex-row lg:gap-3"><img src={p.images[0]} alt={label} loading="lazy" className="h-[76px] w-[60px] shrink-0 rounded-md object-contain sm:h-28 sm:w-full lg:h-28 lg:w-[44%]"/><div className="min-w-0 sm:py-2"><h3 className="text-sm font-semibold leading-snug sm:text-base">{label}</h3><span className="mt-1 block text-xs text-[#66736e]">{products.filter(p=>p.category===label).length} produk</span><span className="mt-2 hidden text-xs font-semibold text-[#a33b32] lg:block">Lihat pilihan →</span></div></a>})}</div>
+   </section>
+   <section id="produk" className="scroll-mt-36 border-t border-[#e4e8e6] py-8 sm:py-12">
+    <div id="catalog" className="scroll-mt-36 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Pilihan furnitur untuk Anda</h2><p className="mt-2 text-sm leading-relaxed text-[#65726c]">Bandingkan model, harga, dan spesifikasi sebelum menentukan pilihan.</p></div><a href="/katalog" className="text-sm font-semibold text-[#a33b32] hover:underline">Lihat semua produk →</a></div>
+    <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8">{featured.map(p=><ProductCard key={p.sku} product={p}/>)}</div>
+   </section>
+   <section className="border-t border-[#e4e8e6] py-8 sm:py-12">
+    <div className="flex items-baseline justify-between gap-3"><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Temukan sesuai kebutuhan ruang</h2><a href="/koleksi" className="hidden shrink-0 text-sm font-semibold text-[#a33b32] sm:block">Semua koleksi →</a></div>
+    <div className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6">
+     <a href="/kursi-makan-minimalis" className="group grid overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#f0f3f4] sm:grid-cols-[43%_57%] md:grid-cols-[45%_55%]"><div className="flex flex-col justify-center p-6"><h3 className="text-xl font-semibold leading-tight sm:text-2xl">Kursi makan untuk rumah</h3><p className="mt-2 text-sm leading-relaxed text-[#56645f]">Lengkapi ruang makan dengan model dan warna pilihan Anda.</p><span className="mt-4 text-sm font-semibold text-[#a33b32]">Jelajahi koleksi →</span></div><img src={bySku('AW-008').images[0]} alt="Kursi makan kayu jati" loading="lazy" className="h-52 w-full object-contain sm:h-full sm:min-h-[225px]"/></a>
+     <a href="/kursi-kafe-restoran" className="group grid overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#eef3ef] sm:grid-cols-[43%_57%] md:grid-cols-[45%_55%]"><div className="flex flex-col justify-center p-6"><h3 className="text-xl font-semibold leading-tight sm:text-2xl">Kafe &amp; restoran</h3><p className="mt-2 text-sm leading-relaxed text-[#56645f]">Furnitur untuk kebutuhan interior dan pengadaan proyek.</p><span className="mt-4 text-sm font-semibold text-[#a33b32]">Jelajahi koleksi →</span></div><img src="/kafe-restoran-hero.webp" alt="Inspirasi interior kafe dan restoran" loading="lazy" className="h-52 w-full object-cover sm:h-full sm:min-h-[225px]"/></a>
+    </div>
+   </section>
+   <section className="my-5 grid overflow-hidden rounded-2xl bg-[#f2f5f3] md:grid-cols-2 sm:my-8">
+    <img src="/custom-finishing.webp" alt="Pilihan material dan finishing kayu" loading="lazy" className="h-56 w-full object-cover md:h-full md:min-h-[330px]"/>
+    <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12"><h2 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Ruang Anda, pilihan Anda.</h2><p className="mt-3 max-w-md text-sm leading-relaxed text-[#56645f] sm:text-base">Punya ukuran, warna kayu, atau jenis jok tertentu? Diskusikan kebutuhan furnitur Anda bersama kami, mulai dari satuan hingga proyek.</p><a href="/custom" className={action+' mt-6'}>Eksplorasi Custom Furniture →</a></div>
+   </section>
+   <section id="about" className="grid scroll-mt-36 items-center gap-6 border-b border-[#e4e8e6] py-10 sm:py-14 md:grid-cols-[1fr_1fr] md:gap-12">
+    <div><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Dari Jepara, untuk ruang Anda.</h2><p className="mt-4 max-w-lg leading-relaxed text-[#596761]">Akoor Wood mempertemukan karakter alami kayu dengan keterampilan pengrajin dan desain masa kini. Kami membantu Anda memilih furnitur sesuai fungsi, ukuran, dan kebutuhan ruang.</p><div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#a33b32]"><a href="/tentang-kami" className="hover:underline">Tentang Akoor Wood →</a><a href="/workshop" className="hover:underline">Lihat workshop →</a></div></div>
+    <figure><img src="/workshop-home-final.webp" alt="Ilustrasi pengrajin mengerjakan furnitur kayu" loading="lazy" className="aspect-[16/9] w-full rounded-xl object-cover"/><figcaption className="mt-2 text-xs text-[#69736e]">Ilustrasi proses pengerjaan furnitur kayu.</figcaption></figure>
+   </section>
+  </div>
+  <ArticleSection articles={articles}/>
+  <footer id="contact" className="scroll-mt-36 border-t border-[#e3e8e5] bg-[#f3f6f5]">
+   <div className={shell+' grid gap-8 py-10 sm:py-14 md:grid-cols-[1.6fr_1fr_1fr]'}>
+    <div><h2 className="text-2xl font-semibold tracking-tight">Ada yang ingin ditanyakan?</h2><p className="mt-3 max-w-md text-sm leading-relaxed text-[#56645f]">Kami siap membantu memilih model, mendiskusikan pesanan custom, serta mengonfirmasi harga dan pengiriman.</p><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={action+' mt-5'}>Hubungi WhatsApp ↗</a></div>
+    <div><h3 className="font-semibold">Jelajahi Akoor</h3><div className="mt-3 grid gap-2.5 text-sm text-[#56645f]">{[['Katalog','/katalog'],['Koleksi','/koleksi'],['Custom Furniture','/custom'],['Artikel & Panduan','/artikel']].map(([l,h])=><a key={h} href={h} className="hover:text-[#a33b32]">{l}</a>)}</div></div>
+    <div><h3 className="font-semibold">Pemesanan</h3><div className="mt-3 grid gap-2.5 text-sm text-[#56645f]"><a href="/keranjang" className="hover:text-[#a33b32]">Keranjang penawaran</a><a href="/katalog?favorit=1#catalog-results" className="hover:text-[#a33b32]">Produk favorit</a><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-[#a33b32]">Informasi pengiriman &amp; pembayaran</a><a href="/tentang-kami" className="hover:text-[#a33b32]">Tentang kami</a></div></div>
+   </div>
+   <div className="border-t border-[#e3e8e5] px-4 py-4 text-center text-xs text-[#65726c]">© 2026 Akoor Wood · Jepara, Indonesia</div>
+  </footer>
+ </main>
 }

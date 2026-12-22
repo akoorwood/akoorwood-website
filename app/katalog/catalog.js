@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { products, formatPrice } from '../../lib/products'
+import { useFavorites } from '../../components/favorites'
 
 import { categories, categoryUrl } from '../../lib/catalog-seo'
 import { catalogPageSize as pageSize } from '../../lib/catalog-pagination'
@@ -17,21 +18,21 @@ export default function Catalog({initialCategory='',initialPage=1}) {
   const [query,setQuery] = useState('')
   const [sort,setSort] = useState('default')
   const [page,setPage] = useState(initialPage)
-  const [favorites,setFavorites] = useState([])
+  const [favorites,updateFavorite] = useFavorites()
   const [onlyFavorites,setOnlyFavorites] = useState(false)
   const [view,setView] = useState('grid')
   useEffect(()=>{
     try {
-      const saved=JSON.parse(localStorage.getItem('akoor-favorites-v1')||'[]')
-      if(Array.isArray(saved)) setFavorites(saved.filter(x=>typeof x==='string'))
+      const params=new URLSearchParams(window.location.search)
+      const q=params.get('q')||''
+      if(q){setQuery(q);setPage(1)}
+      if(params.get('favorit')==='1'){setOnlyFavorites(true);setPage(1)}
       if(localStorage.getItem('akoor-catalog-view-v1')==='list') setView('list')
     } catch {}
   },[])
   const toggleFavorite = sku => {
-    const next=favorites.includes(sku)?favorites.filter(x=>x!==sku):[...favorites,sku]
-    setFavorites(next)
+    updateFavorite(sku)
     if(onlyFavorites) setPage(1)
-    try {localStorage.setItem('akoor-favorites-v1',JSON.stringify(next))} catch {}
   }
   const changeView = mode => {setView(mode);try {localStorage.setItem('akoor-catalog-view-v1',mode)} catch {}}
   const filtered = products.filter(p => (!category || p.category === category) && (!onlyFavorites || favorites.includes(p.sku)) && [p.name,p.sku,p.seoTitle,p.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
@@ -55,7 +56,7 @@ export default function Catalog({initialCategory='',initialPage=1}) {
        <h2 className="font-serif text-xl font-bold">Butuh Furniture Custom?</h2><p className="mt-2 text-sm leading-relaxed text-[#f4e5d5]">Wujudkan desain sesuai konsep ruang Anda.</p><a href="https://wa.me/6281226162778" className="mt-5 block rounded-lg bg-[#f4e5d5] px-3 py-3 text-center text-xs font-semibold text-[#593321]">Konsultasi Sekarang →</a>
       </div>
     </aside>
-    <section id="catalog-results" className="min-w-0 scroll-mt-28">
+    <section id="catalog-results" className="min-w-0 scroll-mt-36">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(145px,0.85fr)] items-center gap-2 sm:grid-cols-[minmax(0,3.3fr)_minmax(0,1fr)] sm:gap-6 xl:gap-8">
         <div className="relative min-w-0 flex-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#873c29]"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Cari produk" type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari produk..." className="block h-11 w-full min-w-0 rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] pl-9 pr-2 text-base sm:pl-10 sm:text-sm" style={{WebkitAppearance:"none",appearance:"none",boxSizing:"border-box"}}/></div>
         <div className="relative min-w-0"><select aria-label="Urutkan produk" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}} className="block h-11 w-full min-w-0 rounded-lg border border-[#dfcdbb] bg-[#fcf9f5] pl-2 pr-7 text-base text-[#39291f] sm:pl-3 sm:pr-9 sm:text-sm" style={{WebkitAppearance:'none',appearance:'none',boxSizing:'border-box'}}><option value="default">Urutan katalog</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-[#873c29] sm:right-3"><path d="m6 9 6 6 6-6"/></svg></div>

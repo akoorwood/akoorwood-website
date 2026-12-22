@@ -1,66 +1,54 @@
 'use client'
+import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { CartIcon } from './cart'
+import { useFavorites } from './favorites'
 
-import { useState } from 'react'
-
-const links = [
-  ['Beranda', '/#home'],
-  ['Produk', '/#produk'],
-  ['Katalog', '/katalog'],
-  ['Koleksi', '/koleksi'],
-  ['Custom Studio', '/custom'],
-  ['Tentang Kami', '/tentang-kami'],
-  ['Workshop', '/workshop'],
-  ['Artikel & Panduan', '/artikel'],
-  ['Kontak', '/#contact'],
+const nav = [
+ ['Katalog', '/katalog'], ['Koleksi', '/koleksi'], ['Custom Furniture', '/custom'],
+ ['Artikel & Panduan', '/artikel'], ['Tentang Kami', '/tentang-kami']
 ]
-
+const categories = [['Kursi Makan','kursi-makan'],['Kursi Santai','kursi-santai'],['Kursi Bar','kursi-bar'],['Meja','meja']]
+const wa = 'https://wa.me/6281226162778?text=' + encodeURIComponent('Halo Admin Akoor Wood, saya ingin berkonsultasi mengenai kebutuhan furniture.')
+function Icon({ type }) {
+ const paths = { search:'M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0', heart:'M20.8 8.5c0 4.2-8.8 10.1-8.8 10.1S3.2 12.7 3.2 8.5A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.3Z', menu:'M4 6h16M4 12h16M4 18h16', close:'M6 6l12 12M18 6L6 18' }
+ return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[type]}/></svg>
+}
+function Search({className=''}) {
+ return <form action="/katalog#catalog-results" method="get" role="search" className={'relative min-w-0 '+className}>
+  <label htmlFor={'search-'+(className.includes('lg:hidden')?'mobile':'desktop')} className="sr-only">Cari furnitur</label>
+  <input id={'search-'+(className.includes('lg:hidden')?'mobile':'desktop')} name="q" type="search" placeholder="Cari kursi, meja, atau nama produk..." className="h-11 w-full rounded-lg border border-[#e3e6e5] bg-[#f7f8f8] pl-4 pr-12 text-base text-[#27312f] placeholder:text-[#6e7876] focus:border-[#a33b32] focus:bg-white focus:outline-none lg:text-sm"/>
+  <button type="submit" aria-label="Cari produk" className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-lg text-[#465552] hover:text-[#a33b32]"><Icon type="search"/></button>
+ </form>
+}
 export default function SiteHeader() {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <header className="site-header sticky top-0 z-50 w-full border-b border-[#eadfd8] bg-[#fbf8f4]/95 text-[#332923] shadow-sm backdrop-blur-md">
-      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between px-5 md:px-8">
-        <a href="https://www.akoorwood.com/" onClick={() => setOpen(false)} className="group flex shrink-0 items-center gap-3" aria-label="Akoor Wood, beranda">
-          <img src="/akoor-logo-transparant.png" alt="Logo Akoor Wood" className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" />
-          <span className="leading-tight">
-            <span className="block text-lg font-semibold tracking-[0.12em] text-[#8f352c]">AKOOR WOOD</span>
-            <span className="hidden text-[9px] tracking-[0.24em] text-[#8b776b] sm:block">HANDCRAFTED FURNITURE</span>
-          </span>
-        </a>
-
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-3 2xl:gap-5 xl:flex">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} className="nav-link py-3 text-[13px] font-medium tracking-wide text-[#51443c] transition-colors duration-200 hover:text-[#a63d32]">
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <a href="https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih." target="_blank" rel="noreferrer" className="hidden rounded-full bg-[#a63d32] px-5 py-3 text-xs font-semibold tracking-wide text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#873128] hover:shadow-md xl:inline-flex">
-          Hubungi WhatsApp
-        </a>
-
-        <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5d8cf] text-[#8f352c] transition hover:bg-[#f2e8e1] xl:hidden" aria-label={open ? 'Tutup menu' : 'Buka menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span className="flex w-5 flex-col gap-[5px]">
-            <span className={`h-[2px] w-5 bg-current transition duration-200 ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
-            <span className={`h-[2px] w-5 bg-current transition duration-200 ${open ? 'opacity-0' : ''}`} />
-            <span className={`h-[2px] w-5 bg-current transition duration-200 ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
-          </span>
-        </button>
-      </div>
-
-      <div className={`overflow-hidden border-t border-[#eadfd8] bg-[#fbf8f4] transition-all duration-300 xl:hidden ${open ? 'max-h-[80vh] overflow-y-auto opacity-100' : 'max-h-0 border-t-transparent opacity-0'}`}>
-        <nav aria-label="Navigasi mobile" className="mx-auto flex max-w-7xl flex-col px-5 py-3 md:px-8">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="border-b border-[#eee4dd] py-3 text-sm font-medium text-[#51443c] transition-colors hover:pl-2 hover:text-[#a63d32]">
-              {label}
-            </a>
-          ))}
-          <a href="https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih." target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="my-3 rounded-full bg-[#a63d32] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#873128]">
-            Hubungi WhatsApp
-          </a>
-        </nav>
-      </div>
-    </header>
-  )
+ const [open,setOpen]=useState(false)
+ const [favorites]=useFavorites()
+ const pathname=usePathname()
+ useEffect(()=>{setOpen(false)},[pathname])
+ useEffect(()=>{const close=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[])
+ const active=href=>pathname===href||(href!=='/'&&pathname.startsWith(href+'/'))
+ return <header className="site-header sticky top-0 z-50 border-b border-[#e4e7e6] bg-white text-[#283431]">
+  <div className="mx-auto flex h-[65px] max-w-[1344px] items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:h-[76px] lg:px-8">
+   <a href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><img src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></a>
+   <Search className="hidden max-w-[520px] flex-1 lg:block"/>
+   <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
+    <a href="/katalog?favorit=1#catalog-results" aria-label={'Favorit, '+favorites.length+' produk'} title="Favorit" className="relative flex h-10 items-center gap-2 rounded-lg px-2 text-[#394743] hover:bg-[#f4f6f5]"><Icon type="heart"/><span className="hidden text-sm font-medium xl:inline">Favorit</span>{favorites.length>0&&<span className="absolute -right-0.5 -top-0.5 rounded-full bg-[#a33b32] px-1.5 text-[10px] text-white">{favorites.length}</span>}</a>
+    <CartIcon/>
+    <button type="button" className="flex h-10 w-10 items-center justify-center rounded-lg text-[#394743] hover:bg-[#f4f6f5] lg:hidden" aria-label={open?'Tutup menu':'Buka menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)}><Icon type={open?'close':'menu'}/></button>
+   </div>
+  </div>
+  <div className="mx-auto max-w-[1344px] px-3 pb-3 sm:px-6 lg:hidden"><Search className="lg:hidden"/></div>
+  <div className="hidden border-t border-[#f0f1f0] lg:block"><div className="mx-auto flex max-w-[1344px] items-center justify-between gap-4 px-8">
+   <nav aria-label="Navigasi utama" className="flex items-center gap-7 xl:gap-9">{nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className={'border-b-2 py-3 text-sm font-medium transition-colors hover:text-[#a33b32] '+(active(href)?'border-[#a33b32] text-[#a33b32]':'border-transparent text-[#394743]')}>{label}</a>)}</nav>
+   <a href={wa} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap py-3 text-sm font-semibold text-[#a33b32] hover:underline">Konsultasi WhatsApp ↗</a>
+  </div></div>
+  {open&&<nav id="mobile-navigation" aria-label="Navigasi mobile" className="max-h-[65dvh] overflow-y-auto border-t border-[#e4e7e6] bg-white px-4 pb-5 shadow-lg lg:hidden">
+   <a href="/" className="block border-b border-[#eef0ee] py-3.5 font-semibold">Beranda</a>
+   {nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className="block border-b border-[#eef0ee] py-3.5 font-medium hover:text-[#a33b32]">{label}</a>)}
+   <div className="grid grid-cols-2 gap-2 py-4">{categories.map(([label,slug])=><a key={slug} href={'/katalog/'+slug} className="rounded-lg bg-[#f5f7f6] p-3 text-sm">{label}</a>)}</div>
+   <a href="/workshop" className="block py-3 text-sm">Workshop</a>
+   <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-2 block rounded-lg bg-[#a33b32] p-3 text-center font-semibold text-white">Konsultasi WhatsApp</a>
+  </nav>}
+ </header>
 }
