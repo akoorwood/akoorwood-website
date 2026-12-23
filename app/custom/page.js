@@ -7,7 +7,7 @@ function Icon({type}) {
  const paths={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',palette:'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8zM7 9h.1M11 6h.1M16 8h.1M6 14h.1',drop:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z',sliders:'M3 5h18M3 12h18M3 19h18M8 2v6M16 9v6M10 16v6',leaf:'M20 3C8 3 3 9 5 17c8 2 14-3 15-14zM3 21L15 9',mountain:'m2 20 8-13 5 8 3-5 6 10z',ruler:'M3 16L16 3l5 5L8 21zM7 12l3 3m1-7 3 3m1-7 3 3',chair:'M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M5 11a2 2 0 0 0-3 2v5h20v-5a2 2 0 0 0-3-2v4H5zM5 18v3m14-3v3',wood:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',spark:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',shield:'M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6',book:'M12 5v16M12 5C8 2 4 3 2 4v15c4-2 7-1 10 2 3-3 6-4 10-2V4c-2-1-6-2-10 1',check:'m5 12 4 4L19 6',chat:'M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4zM8 11h8',swatch:'M4 3h6v17a3 3 0 0 1-6 0zM10 6l5-3 4 6-9 8M12 17l9-4 2 6-13 3'}
  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 shrink-0"><path d={paths[type]}/></svg>
 }
-const images='https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/'
+const images='/v3-custom-hd/'
 const customWa='https://wa.me/6281226162778?text='+encodeURIComponent('Halo Akoor Wood, saya ingin konsultasi custom furniture sesuai gambar referensi dan ukuran khusus.')
 const primary='inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#a63d32] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#98352c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32]'
 const secondary='inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#a33b32] px-5 py-3 text-center text-sm font-semibold text-[#a33b32] transition hover:bg-[#eef3ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32]'
@@ -32,10 +32,10 @@ const materials=[
 export default function CustomStudio(){
  return <><SiteHeader/><main className="bg-[#fdfdfc] text-[#27332f]">
   <div className="mx-auto max-w-[1344px] px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8">
-   <section className="relative isolate overflow-hidden rounded-2xl bg-[#f2f5f3]">
-    <img src={images+'custom-studio-hero.webp'} alt="Ilustrasi sampel kain jok dan material furnitur" className="block h-auto w-full md:hidden" />
-    <div aria-hidden="true" className="custom-hero-visual absolute inset-y-0 right-0 -z-10 hidden w-[65%] bg-cover bg-[position:12%_center] md:block lg:w-[63%]" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#f2f5f3) 0%,rgba(var(--custom-hero-rgb,242,245,243),.88) 10%,transparent 25%),url('"+images+"custom-studio-hero.webp')"}}/>
-    <div className="relative flex flex-col justify-center px-5 py-7 sm:px-8 md:min-h-[360px] md:w-[51%] lg:min-h-[420px] lg:w-[47%] lg:px-12">
+   <section className="relative isolate overflow-hidden rounded-2xl bg-[#f2f5f3] xl:flex xl:aspect-[2060/763] xl:items-stretch">
+    <img src={images+'custom-studio-hero.webp'} alt="Ilustrasi sampel kain jok dan material furnitur" width={2060} height={763} fetchPriority="high" className="block aspect-[16/10] w-full object-cover object-right sm:aspect-[2/1] xl:hidden" />
+    <div aria-hidden="true" className="custom-hero-visual absolute inset-0 -z-10 hidden bg-cover bg-center xl:block" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#e9dfd2) 0%,rgba(var(--custom-hero-rgb,233,223,210),.92) 31%,transparent 44%),url('"+images+"custom-studio-hero.webp')"}}/>
+    <div className="relative flex flex-col justify-center px-5 py-7 sm:px-8 xl:w-[43%] xl:px-9 xl:py-6 2xl:px-12">
      <p className="text-xs font-semibold tracking-[.14em] text-[#a33b32]">CUSTOM STUDIO AKOOR WOOD</p>
      <h1 className="mt-3 text-[clamp(1.85rem,3.6vw,3.15rem)] font-semibold leading-[1.12] tracking-[-.035em]">Rancang Furnitur Sesuai Selera Anda</h1>
      <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#394743] sm:text-base">Bebas memilih kain jok, warna finishing kayu, dan kombinasinya. Wujudkan furnitur yang serasi dengan gaya dan kebutuhan ruang Anda.</p>
@@ -61,7 +61,7 @@ export default function CustomStudio(){
     </div>
     <div className="mt-6 grid gap-5 md:grid-cols-2 lg:gap-7">
      {materials.map(([id,title,desc,note,cta])=><section key={id} id={id} className="flex min-w-0 scroll-mt-36 flex-col overflow-hidden rounded-2xl border border-[#e4e8e6] bg-white">
-      <img src={images+'custom-detail-'+id+'.webp'} alt={'Ilustrasi '+title} loading="lazy" className="block aspect-[16/10] w-full object-cover"/>
+      <img src={images+'custom-detail-'+id+'.webp'} alt={'Ilustrasi '+title} loading="lazy" width={1536} height={1024} className="block aspect-[3/2] w-full object-cover"/>
       <div className="flex flex-1 flex-col p-5 sm:p-7">
        <h2 className="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{title}</h2>
        <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">{desc}</p>
@@ -75,12 +75,12 @@ export default function CustomStudio(){
     <h2 id="kombinasi-heading" className={heading}>Inspirasi Kombinasi</h2>
     <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#596761] sm:text-base">Temukan ide perpaduan kain, finishing kayu, dan gaya ruangan yang serasi.</p>
     <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-7">
-     { [['01','Krem natural'],['02','Olive'],['03','Aksen terakota']].map(([n,label])=><figure key={n} className="min-w-0"><img src={images+'custom-detail-kombinasi-'+n+'.webp'} alt={'Ilustrasi kombinasi '+label} loading="lazy" className="block aspect-[4/3] w-full rounded-xl object-cover sm:aspect-square"/><figcaption className="mt-3 text-sm font-semibold sm:text-base">{label}</figcaption></figure>)}
+     { [['01','Krem natural'],['02','Olive'],['03','Aksen terakota']].map(([n,label])=><figure key={n} className="min-w-0"><img src={images+'custom-detail-kombinasi-'+n+'.webp'} alt={'Ilustrasi kombinasi '+label} loading="lazy" width={1254} height={1254} className="block aspect-square w-full rounded-xl object-contain"/><figcaption className="mt-3 text-sm font-semibold sm:text-base">{label}</figcaption></figure>)}
     </div>
     <p className="mt-5 text-xs leading-relaxed text-[#65726c] sm:text-sm">Ilustrasi inspirasi, bukan jaminan ketersediaan material. Sesuaikan dengan pencahayaan dan warna ruangan.</p>
    </section>
    <section id="custom-furniture" aria-labelledby="custom-heading" className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#eef3ef] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-    <img src={images+'custom-detail-desain-v2.webp'} alt="Ilustrasi sketsa desain furnitur dan sampel material" loading="lazy" className="block h-auto w-full self-center object-contain md:h-full md:object-cover"/>
+    <img src="/v3-room-custom.webp" alt="Ilustrasi pelanggan mencoba kursi dan memilih kain jok serta finishing kayu" width={1200} height={1200} loading="lazy" className="block aspect-square h-auto w-full self-center object-contain"/>
     <div className="min-w-0 p-5 sm:p-8 lg:p-10">
      <h2 id="custom-heading" className={heading}>Custom Furniture</h2>
      <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">Rancang furnitur sesuai kebutuhan, gaya, dan ruang Anda.</p>
