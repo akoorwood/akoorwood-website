@@ -1,4 +1,5 @@
 import SiteHeader from '../../components/site-header'
+import WhatsAppIcon from '../../components/whatsapp-icon'
 export const metadata = {"title":{"absolute":"Jasa Pembuatan Mebel Custom Minimalis - Furniture Jepara"},"description":"Akoor Wood melayani pembuatan mebel custom untuk rumah, kafe, restoran, dan hotel sesuai desain, ukuran, material, kain jok, dan finishing pilihan Anda.","alternates":{"canonical":"/custom"},"openGraph":{"title":"Jasa Pembuatan Mebel Custom Minimalis - Furniture Jepara","description":"Akoor Wood melayani pembuatan mebel custom untuk rumah, kafe, restoran, dan hotel sesuai desain, ukuran, material, kain jok, dan finishing pilihan Anda.","url":"/custom","images":["https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp"]},"twitter":{"card":"summary_large_image","title":"Jasa Pembuatan Mebel Custom Minimalis - Furniture Jepara","description":"Akoor Wood melayani pembuatan mebel custom untuk rumah, kafe, restoran, dan hotel sesuai desain, ukuran, material, kain jok, dan finishing pilihan Anda.","images":["https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp"]}}
 
 const wa='https://wa.me/6281226162778?text='+encodeURIComponent('Halo Akoor Wood, saya ingin berkonsultasi mengenai pilihan kain jok dan finishing kayu.')
@@ -6,44 +7,91 @@ function Icon({type}) {
  const paths={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',palette:'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8zM7 9h.1M11 6h.1M16 8h.1M6 14h.1',drop:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z',sliders:'M3 5h18M3 12h18M3 19h18M8 2v6M16 9v6M10 16v6',leaf:'M20 3C8 3 3 9 5 17c8 2 14-3 15-14zM3 21L15 9',mountain:'m2 20 8-13 5 8 3-5 6 10z',ruler:'M3 16L16 3l5 5L8 21zM7 12l3 3m1-7 3 3m1-7 3 3',chair:'M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M5 11a2 2 0 0 0-3 2v5h20v-5a2 2 0 0 0-3-2v4H5zM5 18v3m14-3v3',wood:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',spark:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',shield:'M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6',book:'M12 5v16M12 5C8 2 4 3 2 4v15c4-2 7-1 10 2 3-3 6-4 10-2V4c-2-1-6-2-10 1',check:'m5 12 4 4L19 6',chat:'M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4zM8 11h8',swatch:'M4 3h6v17a3 3 0 0 1-6 0zM10 6l5-3 4 6-9 8M12 17l9-4 2 6-13 3'}
  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 shrink-0"><path d={paths[type]}/></svg>
 }
+const images='https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/'
+const customWa='https://wa.me/6281226162778?text='+encodeURIComponent('Halo Akoor Wood, saya ingin konsultasi custom furniture sesuai gambar referensi dan ukuran khusus.')
+const primary='inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#a63d32] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#98352c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32]'
+const secondary='inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#a33b32] px-5 py-3 text-center text-sm font-semibold text-[#a33b32] transition hover:bg-[#eef3ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32]'
+const heading='text-2xl font-semibold leading-tight tracking-tight text-[#27332f] sm:text-3xl'
+
+const options=[
+ ['kain','Pilihan Kain Jok','chair'],
+ ['finishing','Pilihan Finishing Kayu','wood'],
+ ['panduan','Panduan Kombinasi','spark'],
+ ['custom-furniture','Custom Furniture','ruler']
+]
+const steps=[
+ ['chat','Konsultasi & Ide','Sampaikan kebutuhan, ukuran, dan gaya yang Anda inginkan.'],
+ ['swatch','Pilih Material','Tentukan kain, finishing kayu, dan kombinasinya.'],
+ ['shield','Produksi','Kami kerjakan dengan standar kualitas Akoor Wood.'],
+ ['check','Pengiriman','Furnitur siap diantar ke lokasi Anda.']
+]
+const materials=[
+ ['kain','Pilih Kain Jok Sesuai Gaya Anda','Pertimbangkan tekstur, warna, dan kebutuhan penggunaan furnitur Anda.','Katalog merek, koleksi dan kode kain sedang disiapkan.','Tanyakan pilihan kain'],
+ ['finishing','Pilih Warna Finishing Kayu','Dari nuansa natural hingga warna lebih gelap, sesuaikan karakter kayu dengan ruangan Anda.','Koleksi sampel finishing aktual sedang disiapkan.','Tanyakan pilihan finishing']
+]
 export default function CustomStudio(){
-return <><SiteHeader/><main className="mx-auto max-w-[1440px] bg-[#fdfdfc] text-[#27332f]">
-<section className="relative isolate overflow-hidden bg-[#f2f5f3]">
-<img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp" alt="Ilustrasi sampel kain jok dan material furnitur" className="block h-auto w-full sm:hidden" />
-<div className="custom-hero-visual absolute inset-y-0 right-0 -z-10 hidden w-[65%] bg-cover bg-right sm:block" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#f2f5f3) 0%,rgba(var(--custom-hero-rgb,242,245,243),.85) 12%,transparent 42%),url('https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp')"}}/>
-<div className="relative flex w-full flex-col justify-center px-6 py-7 sm:min-h-[340px] sm:w-[52%] sm:px-8 lg:min-h-[380px] lg:w-[43%] lg:px-14">
-<p className="text-[10px] font-bold tracking-[.18em] text-[#a33b32] sm:text-xs">CUSTOM STUDIO AKOOR WOOD</p>
-<h1 className="mt-3 font-serif text-2xl font-bold leading-tight sm:text-4xl lg:text-5xl">Rancang Furnitur Sesuai Selera Anda</h1>
-<p className="mt-3 text-sm leading-relaxed sm:text-base">Bebas memilih kain jok, warna finishing kayu, dan kombinasinya. Wujudkan furnitur yang serasi dengan gaya dan kebutuhan ruang Anda.</p>
-<div className="mt-5 flex flex-wrap gap-2"><a href={wa} target="_blank" rel="noreferrer" className="rounded-full bg-[#a63d32] px-4 py-2.5 text-xs font-semibold text-white sm:text-sm">Konsultasi Custom</a><a href="#pilihan" className="rounded-full border border-[#a63d32] bg-[#fdfdfc]/80 px-4 py-2.5 text-xs font-semibold sm:text-sm">Jelajahi Pilihan</a></div>
-</div></section>
-<nav id="pilihan" aria-label="Pilihan custom" className="grid scroll-mt-24 grid-cols-2 gap-3 px-4 py-5 md:px-8 lg:grid-cols-4">
-{[['kain','Pilihan Kain Jok','chair','kain'],['finishing','Pilihan Finishing Kayu','wood','finishing'],['panduan','Panduan Kombinasi','spark','kombinasi'],['custom-furniture','Custom Furniture','ruler','furniture']].map(([id,label,type,img])=><a key={id} href={'#'+id} className="flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#eef3ef] transition hover:bg-[#e5ebe7] sm:flex-row"><img src={'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-'+img+'.webp'} alt="" className="aspect-[3/2] w-full object-cover sm:aspect-auto sm:w-[44%]" loading="lazy"/><div className="flex flex-1 flex-col justify-center gap-2 p-3 text-xs font-bold sm:text-sm lg:text-base"><Icon type={type}/><span>{label}</span><span aria-hidden="true" className="self-end text-[#a33b32]">→</span></div></a>)}
-</nav>
-<section className="mx-4 mb-5 grid overflow-hidden rounded-2xl bg-[#f9faf9] md:mx-8 md:grid-cols-[23%_1fr]"><img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-alur.webp" alt="Ilustrasi detail furnitur kayu" className="hidden h-full w-full object-cover md:block" loading="lazy"/><div className="p-5 lg:p-8"><p className="text-xs font-bold tracking-[.18em] text-[#a33b32]">ALUR CUSTOM FURNITURE</p><h2 className="mt-2 font-serif text-2xl font-bold md:text-4xl">Mudah, Jelas, dan Fleksibel</h2><p className="mt-1 text-sm">Dari ide hingga menjadi furnitur di ruang Anda.</p><div className="mt-5 grid grid-cols-2 gap-5 lg:grid-cols-4">{[['chat','Konsultasi & Ide','Sampaikan kebutuhan, ukuran, dan gaya yang Anda inginkan.'],['swatch','Pilih Material','Tentukan kain, finishing kayu, dan kombinasinya.'],['shield','Produksi','Kami kerjakan dengan standar kualitas Akoor Wood.'],['check','Pengiriman','Furnitur siap diantar ke lokasi Anda.']].map(([type,title,desc])=><div key={title}><span className="mb-2 inline-flex rounded-full bg-[#526b49] p-3 text-white"><Icon type={type}/></span><h3 className="font-bold">{title}</h3><p className="mt-1 text-xs leading-relaxed sm:text-sm">{desc}</p></div>)}</div></div></section>
-<section aria-labelledby="eksplorasi-custom" className="mt-8 bg-[#eef3ef] pt-8 md:mt-10 md:pt-12">
-<div className="mx-auto max-w-3xl px-5 pb-3 text-center md:pb-5">
-<div className="flex items-center justify-center gap-3"><span aria-hidden="true" className="h-px w-8 bg-[#a58362]"/><p className="text-[10px] font-bold tracking-[.18em] text-[#a33b32] sm:text-xs">EKSPLORASI CUSTOM STUDIO</p><span aria-hidden="true" className="h-px w-8 bg-[#a58362]"/></div>
-<h2 id="eksplorasi-custom" className="mt-3 font-serif text-3xl font-bold leading-tight md:text-4xl">Detail Kecil, Karakter Besar.</h2>
-<p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#596761] md:text-base">Eksplorasi pilihan kain, finishing kayu, dan desain untuk furnitur yang mencerminkan karakter Anda.</p>
-</div>
-<div className="grid items-stretch gap-5 px-4 pb-8 pt-5 md:px-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-<div className="flex min-w-0 flex-col gap-5">
-{[
-['kain','Pilih Kain Jok Sesuai Gaya Anda','Pertimbangkan tekstur, warna, dan kebutuhan penggunaan furnitur Anda.','chair',[['grid','Beragam Tekstur'],['palette','Pilihan Warna'],['shield','Kebutuhan Penggunaan']],'Katalog merek, koleksi dan kode kain sedang disiapkan.','Tanyakan pilihan kain'],
-['finishing','Pilih Warna Finishing Kayu','Dari nuansa natural hingga warna lebih gelap, sesuaikan karakter kayu dengan ruangan Anda.','wood',[['leaf','Natural & Elegan'],['drop','Karakter Serat'],['sliders','Pilihan Warna']],'Koleksi sampel finishing aktual sedang disiapkan.','Tanyakan pilihan finishing']
-].map(([id,title,desc,type,tags,note,cta])=><section id={id} key={id} className="relative isolate grid scroll-mt-28 overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#f9faf9] shadow-sm sm:grid-cols-[40%_1fr]">
-<div className="relative overflow-hidden sm:[clip-path:ellipse(100%_125%_at_0%_50%)]"><img src={'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-detail-'+id+'.webp'} alt={'Ilustrasi '+title} loading="lazy" className="aspect-[16/9] h-full w-full object-cover sm:aspect-auto sm:min-h-[255px]"/></div>
-<div className="relative isolate flex min-w-0 flex-col justify-center overflow-hidden p-5 lg:p-6">
-<div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-12 -z-10 h-32 w-56 rotate-[-24deg] rounded-[50%] opacity-30" style={{backgroundImage:id==='kain'?'repeating-linear-gradient(0deg,transparent 0px,transparent 2px,#b99b79 3px,transparent 4px),repeating-linear-gradient(90deg,#ead9c4 0px,#ead9c4 2px,#c9ad8c 3px,#ead9c4 4px)':'repeating-radial-gradient(ellipse at 10% 90%,#e8bb83 0px,#e8bb83 4px,#b9854f 5px,#e8bb83 7px)'}}/>
-<h2 className="flex items-start gap-3 font-serif text-2xl font-bold leading-tight lg:text-[1.65rem]"><Icon type={type}/><span className={id==='kain'?'max-w-[310px]':''}>{title}</span></h2><p className="mt-3 text-sm leading-relaxed">{desc}</p><div className="mt-3 flex flex-wrap gap-1.5">{tags.map(([symbol,tag])=><span key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e8e6] bg-[#fdfdfc]/80 px-2.5 py-2 text-[11px] font-semibold text-[#a33b32]"><span className="[&>svg]:h-5 [&>svg]:w-5"><Icon type={symbol}/></span>{tag}</span>)}</div><p className="mt-3 text-xs leading-relaxed text-[#65726c]">{note}</p><a href={wa} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-4 self-start rounded-full bg-gradient-to-b from-[#b51d1d] to-[#8c1010] px-6 py-3 text-sm font-semibold text-white shadow-sm">{cta}<span aria-hidden="true" className="text-lg leading-none">→</span></a></div></section>)}
-<section id="panduan" className="grid scroll-mt-28 gap-4 rounded-2xl border border-[#e4e8e6] bg-[#f9faf9] p-5 xl:grid-cols-[30%_1fr]"><div><h2 className="flex items-start gap-2 font-serif text-2xl font-bold"><Icon type="spark"/>Inspirasi Kombinasi</h2><p className="mt-2 text-sm leading-relaxed">Temukan ide perpaduan kain, finishing kayu, dan gaya ruangan yang serasi.</p></div><div><div className="grid grid-cols-3 gap-2">{[['01','Krem natural'],['02','Olive'],['03','Aksen terakota']].map(([n,label])=><figure key={n}><img src={'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-detail-kombinasi-'+n+'.webp'} alt={'Ilustrasi kombinasi '+label} loading="lazy" className="aspect-[1/1] w-full rounded-xl object-cover"/><figcaption className="mt-1 text-xs">{label}</figcaption></figure>)}</div><p className="mt-3 text-xs text-[#65726c]">Ilustrasi inspirasi, bukan jaminan ketersediaan material. Sesuaikan dengan pencahayaan dan warna ruangan.</p></div></section>
-</div>
-<section id="custom-furniture" className="flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#f9faf9]">
-<div className="relative isolate aspect-[3/2] w-full overflow-hidden bg-[#f2f5f3]">
-<img src="https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-detail-desain-v2.webp" alt="Ilustrasi sketsa desain furnitur dan sampel material" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover"/>
-<div className="relative px-5 pt-5 lg:px-6 lg:pt-6"><h2 className="flex items-center gap-2 font-serif text-[clamp(1.15rem,2vw,1.875rem)] font-bold leading-tight"><Icon type="ruler"/>Custom Furniture</h2><p className="mt-2 max-w-[58%] text-xs leading-relaxed sm:text-sm">Rancang furnitur sesuai kebutuhan, gaya, dan ruang Anda.</p></div>
-</div>
-<div className="flex flex-1 flex-col p-5 lg:p-6"><h3 className="flex items-center gap-2 font-serif text-xl font-bold"><Icon type="book"/>Panduan Custom</h3><div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{[['chat','Konsultasi & Ide'],['swatch','Pilih Material'],['chair','Desain & Penyesuaian'],['shield','Produksi & Pengiriman']].map(([type,label])=><div key={type} className="text-center"><span className="inline-flex rounded-full bg-[#e3e8d8] p-3 text-[#526b49]"><Icon type={type}/></span><p className="mt-2 text-xs font-semibold">{label}</p></div>)}</div><ul className="mt-5 space-y-3 text-sm">{['Kirim referensi gambar dan tentukan ukuran yang Anda butuhkan.','Diskusikan model, kain jok, dan finishing kayu.','Konfirmasikan sampel, harga, kelayakan desain, dan waktu pengerjaan bersama admin.'].map(label=><li key={label} className="flex items-start gap-2"><span className="text-[#526b49]"><Icon type="check"/></span><span>{label}</span></li>)}</ul><a href={"https://wa.me/6281226162778?text="+encodeURIComponent("Halo Akoor Wood, saya ingin konsultasi custom furniture sesuai gambar referensi dan ukuran khusus.")} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#a63d32] px-4 py-3 text-center text-sm font-semibold text-white"><Icon type="chat"/>Konsultasi Custom Sekarang →</a><div className="mt-4 rounded-xl bg-[#eef3ef] p-3 text-xs leading-relaxed"><strong>Catatan:</strong> Warna pada layar dapat berbeda dari sampel fisik. Konfirmasikan pilihan dan ketersediaan material sebelum memesan. Gambar merupakan ilustrasi.</div><a href="/katalog" className="mt-4 text-sm font-semibold text-[#a63d32]">Lihat katalog produk →</a></div>
-</section></div></section></main></>
+ return <><SiteHeader/><main className="bg-[#fdfdfc] text-[#27332f]">
+  <div className="mx-auto max-w-[1344px] px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8">
+   <section className="relative isolate overflow-hidden rounded-2xl bg-[#f2f5f3]">
+    <img src={images+'custom-studio-hero.webp'} alt="Ilustrasi sampel kain jok dan material furnitur" className="block h-auto w-full md:hidden" />
+    <div aria-hidden="true" className="custom-hero-visual absolute inset-y-0 right-0 -z-10 hidden w-[65%] bg-cover bg-right md:block" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#f2f5f3) 0%,rgba(var(--custom-hero-rgb,242,245,243),.85) 12%,transparent 42%),url('"+images+"custom-studio-hero.webp')"}}/>
+    <div className="relative flex flex-col justify-center px-5 py-7 sm:px-8 md:min-h-[360px] md:w-[51%] lg:min-h-[420px] lg:w-[47%] lg:px-12">
+     <p className="text-xs font-semibold tracking-[.14em] text-[#a33b32]">CUSTOM STUDIO AKOOR WOOD</p>
+     <h1 className="mt-3 text-[clamp(1.85rem,3.6vw,3.15rem)] font-semibold leading-[1.12] tracking-[-.035em]">Rancang Furnitur Sesuai Selera Anda</h1>
+     <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#394743] sm:text-base">Bebas memilih kain jok, warna finishing kayu, dan kombinasinya. Wujudkan furnitur yang serasi dengan gaya dan kebutuhan ruang Anda.</p>
+     <div className="mt-6 flex flex-wrap gap-3"><a href={wa} target="_blank" rel="noreferrer" className={primary}><WhatsAppIcon/>Konsultasi Custom</a><a href="#pilihan" className={secondary+' bg-[#fdfdfc]/80'}>Jelajahi Pilihan</a></div>
+    </div>
+   </section>
+   <nav id="pilihan" aria-label="Pilihan custom" className="mt-6 grid scroll-mt-36 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+    {options.map(([id,label,type])=><a key={id} href={'#'+id} className="flex min-h-12 min-w-0 items-center gap-2 rounded-full border border-[#e4e8e6] bg-[#f4f6f5] px-3 py-3 text-xs font-semibold text-[#394743] transition hover:border-[#a33b32] hover:text-[#a33b32] sm:gap-3 sm:px-5 sm:text-sm"><span className="shrink-0 text-[#526b49] [&>svg]:h-5 [&>svg]:w-5"><Icon type={type}/></span><span className="min-w-0 flex-1 leading-snug">{label}</span><span aria-hidden="true" className="hidden text-[#a33b32] sm:inline">→</span></a>)}
+   </nav>
+   <section aria-labelledby="alur-custom" className="mt-10 border-y border-[#e4e8e6] py-9 sm:mt-12 sm:py-12">
+    <p className="text-xs font-semibold tracking-[.14em] text-[#a33b32]">ALUR CUSTOM FURNITURE</p>
+    <h2 id="alur-custom" className={'mt-2 '+heading}>Mudah, Jelas, dan Fleksibel</h2>
+    <p className="mt-2 text-sm leading-relaxed text-[#596761] sm:text-base">Dari ide hingga menjadi furnitur di ruang Anda.</p>
+    <ol className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-8 lg:grid-cols-4">
+     {steps.map(([type,title,desc])=><li key={title} className="min-w-0"><span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#eef3ef] text-[#526b49] [&>svg]:h-6 [&>svg]:w-6"><Icon type={type}/></span><h3 className="mt-3 text-sm font-semibold sm:text-base">{title}</h3><p className="mt-2 text-sm leading-relaxed text-[#596761]">{desc}</p></li>)}
+    </ol>
+   </section>
+   <section aria-labelledby="eksplorasi-custom" className="py-10 sm:py-14">
+    <div className="max-w-2xl">
+     <p className="text-xs font-semibold tracking-[.14em] text-[#a33b32]">EKSPLORASI CUSTOM STUDIO</p>
+     <h2 id="eksplorasi-custom" className={'mt-2 '+heading}>Detail Kecil, Karakter Besar.</h2>
+     <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">Eksplorasi pilihan kain, finishing kayu, dan desain untuk furnitur yang mencerminkan karakter Anda.</p>
+    </div>
+    <div className="mt-6 grid gap-5 md:grid-cols-2 lg:gap-7">
+     {materials.map(([id,title,desc,note,cta])=><section key={id} id={id} className="flex min-w-0 scroll-mt-36 flex-col overflow-hidden rounded-2xl border border-[#e4e8e6] bg-white">
+      <img src={images+'custom-detail-'+id+'.webp'} alt={'Ilustrasi '+title} loading="lazy" className="block aspect-[16/10] w-full object-cover"/>
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
+       <h2 className="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{title}</h2>
+       <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">{desc}</p>
+       <p className="mt-4 text-xs leading-relaxed text-[#65726c] sm:text-sm">{note}</p>
+       <div className="mt-auto pt-5"><a href={wa} target="_blank" rel="noreferrer" className={secondary}>{cta}<span aria-hidden="true">→</span></a></div>
+      </div>
+     </section>)}
+    </div>
+   </section>
+   <section id="panduan" aria-labelledby="kombinasi-heading" className="scroll-mt-36 border-t border-[#e4e8e6] py-10 sm:py-14">
+    <h2 id="kombinasi-heading" className={heading}>Inspirasi Kombinasi</h2>
+    <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#596761] sm:text-base">Temukan ide perpaduan kain, finishing kayu, dan gaya ruangan yang serasi.</p>
+    <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-7">
+     { [['01','Krem natural'],['02','Olive'],['03','Aksen terakota']].map(([n,label])=><figure key={n} className="min-w-0"><img src={images+'custom-detail-kombinasi-'+n+'.webp'} alt={'Ilustrasi kombinasi '+label} loading="lazy" className="block aspect-[4/3] w-full rounded-xl object-cover sm:aspect-square"/><figcaption className="mt-3 text-sm font-semibold sm:text-base">{label}</figcaption></figure>)}
+    </div>
+    <p className="mt-5 text-xs leading-relaxed text-[#65726c] sm:text-sm">Ilustrasi inspirasi, bukan jaminan ketersediaan material. Sesuaikan dengan pencahayaan dan warna ruangan.</p>
+   </section>
+   <section id="custom-furniture" aria-labelledby="custom-heading" className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#eef3ef] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <img src={images+'custom-detail-desain-v2.webp'} alt="Ilustrasi sketsa desain furnitur dan sampel material" loading="lazy" className="block h-auto w-full self-center object-contain md:h-full md:object-cover"/>
+    <div className="min-w-0 p-5 sm:p-8 lg:p-10">
+     <h2 id="custom-heading" className={heading}>Custom Furniture</h2>
+     <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">Rancang furnitur sesuai kebutuhan, gaya, dan ruang Anda.</p>
+     <h3 className="mt-6 text-lg font-semibold">Panduan Custom</h3>
+     <ul className="mt-4 space-y-3 text-sm leading-relaxed sm:text-base">
+      {['Kirim referensi gambar dan tentukan ukuran yang Anda butuhkan.','Diskusikan model, kain jok, dan finishing kayu.','Konfirmasikan sampel, harga, kelayakan desain, dan waktu pengerjaan bersama admin.'].map(label=><li key={label} className="flex items-start gap-3"><span className="mt-0.5 shrink-0 text-[#526b49] [&>svg]:h-5 [&>svg]:w-5"><Icon type="check"/></span><span>{label}</span></li>)}
+     </ul>
+     <div className="mt-6 flex flex-wrap items-center gap-3"><a href={customWa} target="_blank" rel="noreferrer" className={primary}><WhatsAppIcon/>Konsultasi Custom Sekarang</a><a href="/katalog" className={secondary}>Lihat katalog produk →</a></div>
+     <p className="mt-5 text-xs leading-relaxed text-[#65726c]"><strong>Catatan:</strong> Warna pada layar dapat berbeda dari sampel fisik. Konfirmasikan pilihan dan ketersediaan material sebelum memesan. Gambar merupakan ilustrasi.</p>
+    </div>
+   </section>
+  </div>
+ </main></>
 }
