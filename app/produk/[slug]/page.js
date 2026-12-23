@@ -1,3 +1,4 @@
+import ResponsiveImage from '../../../components/responsive-image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
@@ -62,7 +63,7 @@ export default function ProductPage({ params }) {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,5).map(item => (
             <article key={item.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#e4e8e6] bg-white shadow-sm">
-              <Link prefetch={false} href={'/produk/'+item.slug}><img src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#ffffff]" /></Link>
+              <Link prefetch={false} href={'/produk/'+item.slug}><ResponsiveImage sizes="(min-width: 1280px) 240px, (min-width: 640px) 25vw, calc(50vw - 22px)" src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#ffffff]" /></Link>
               <div className="flex flex-1 flex-col p-3">
                 <p className="text-xs text-[#65726c]">{item.category}</p>
                 <h3 className="mt-2 text-sm font-semibold"><Link prefetch={false} href={'/produk/'+item.slug}>{item.name}</Link></h3>

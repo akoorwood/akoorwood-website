@@ -1,3 +1,4 @@
+import ResponsiveImage from '../../components/responsive-image'
 import Link from 'next/link'
 import SiteHeader from '../../components/site-header'
 import WhatsAppIcon from '../../components/whatsapp-icon'
@@ -34,7 +35,7 @@ export default function CustomStudio(){
  return <><SiteHeader/><main className="bg-[#fdfdfc] text-[#27332f]">
   <div className="mx-auto max-w-[1344px] px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8">
    <section className="relative isolate overflow-hidden rounded-2xl bg-[#f2f5f3] xl:flex xl:aspect-[2060/763] xl:items-stretch">
-    <img src={images+'custom-studio-hero.webp'} alt="Ilustrasi sampel kain jok dan material furnitur" width={2060} height={763} fetchPriority="high" className="block aspect-[16/10] w-full object-cover object-right sm:aspect-[2/1] xl:hidden" />
+    <ResponsiveImage sizes="(min-width: 640px) 140vw, 170vw" src={images+'custom-studio-hero.webp'} alt="Ilustrasi sampel kain jok dan material furnitur" width={2060} height={763} fetchPriority="high" className="block aspect-[16/10] w-full object-cover object-right sm:aspect-[2/1] xl:hidden" />
     <div aria-hidden="true" className="custom-hero-visual absolute inset-0 -z-10 hidden bg-cover bg-center xl:block" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#e9dfd2) 0%,rgba(var(--custom-hero-rgb,233,223,210),.92) 31%,transparent 44%),url('"+images+"custom-studio-hero.webp')"}}/>
     <div className="relative flex flex-col justify-center px-5 py-7 sm:px-8 xl:w-[43%] xl:px-9 xl:py-6 2xl:px-12">
      <p className="text-xs font-semibold tracking-[.14em] text-[#a33b32]">CUSTOM STUDIO AKOOR WOOD</p>
@@ -62,7 +63,7 @@ export default function CustomStudio(){
     </div>
     <div className="mt-6 grid gap-5 md:grid-cols-2 lg:gap-7">
      {materials.map(([id,title,desc,note,cta])=><section key={id} id={id} className="flex min-w-0 scroll-mt-36 flex-col overflow-hidden rounded-2xl border border-[#e4e8e6] bg-white">
-      <img src={images+'custom-detail-'+id+'.webp'} alt={'Ilustrasi '+title} loading="lazy" width={1536} height={1024} className="block aspect-[3/2] w-full object-cover"/>
+      <ResponsiveImage sizes="(min-width: 1344px) 640px, (min-width: 768px) 50vw, calc(100vw - 32px)" src={images+'custom-detail-'+id+'.webp'} alt={'Ilustrasi '+title} loading="lazy" width={1536} height={1024} className="block aspect-[3/2] w-full object-cover"/>
       <div className="flex flex-1 flex-col p-5 sm:p-7">
        <h2 className="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{title}</h2>
        <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">{desc}</p>
@@ -76,12 +77,12 @@ export default function CustomStudio(){
     <h2 id="kombinasi-heading" className={heading}>Inspirasi Kombinasi</h2>
     <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#596761] sm:text-base">Temukan ide perpaduan kain, finishing kayu, dan gaya ruangan yang serasi.</p>
     <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-7">
-     { [['01','Krem natural'],['02','Olive'],['03','Aksen terakota']].map(([n,label])=><figure key={n} className="min-w-0"><img src={images+'custom-detail-kombinasi-'+n+'.webp'} alt={'Ilustrasi kombinasi '+label} loading="lazy" width={1254} height={1254} className="block aspect-square w-full rounded-xl object-contain"/><figcaption className="mt-3 text-sm font-semibold sm:text-base">{label}</figcaption></figure>)}
+     { [['01','Krem natural'],['02','Olive'],['03','Aksen terakota']].map(([n,label])=><figure key={n} className="min-w-0"><ResponsiveImage sizes="(min-width: 1344px) 410px, (min-width: 640px) 33vw, calc(100vw - 32px)" src={images+'custom-detail-kombinasi-'+n+'.webp'} alt={'Ilustrasi kombinasi '+label} loading="lazy" width={1254} height={1254} className="block aspect-square w-full rounded-xl object-contain"/><figcaption className="mt-3 text-sm font-semibold sm:text-base">{label}</figcaption></figure>)}
     </div>
     <p className="mt-5 text-xs leading-relaxed text-[#65726c] sm:text-sm">Ilustrasi inspirasi, bukan jaminan ketersediaan material. Sesuaikan dengan pencahayaan dan warna ruangan.</p>
    </section>
    <section id="custom-furniture" aria-labelledby="custom-heading" className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#e4e8e6] bg-[#eef3ef] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-    <img src="/v3-room-custom.webp" alt="Ilustrasi pelanggan mencoba kursi dan memilih kain jok serta finishing kayu" width={1200} height={1200} loading="lazy" className="block aspect-square h-auto w-full self-center object-contain"/>
+    <ResponsiveImage sizes="(min-width: 1344px) 640px, (min-width: 768px) 50vw, calc(100vw - 32px)" src="/v3-room-custom.webp" alt="Ilustrasi pelanggan mencoba kursi dan memilih kain jok serta finishing kayu" width={1200} height={1200} loading="lazy" className="block aspect-square h-auto w-full self-center object-contain"/>
     <div className="min-w-0 p-5 sm:p-8 lg:p-10">
      <h2 id="custom-heading" className={heading}>Custom Furniture</h2>
      <p className="mt-3 text-sm leading-relaxed text-[#596761] sm:text-base">Rancang furnitur sesuai kebutuhan, gaya, dan ruang Anda.</p>

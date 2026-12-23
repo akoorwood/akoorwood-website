@@ -1,3 +1,4 @@
+import ResponsiveImage from '../../components/responsive-image'
 import Link from 'next/link'
 import SiteHeader from '../../components/site-header'
 import WhatsAppIcon from '../../components/whatsapp-icon'
@@ -32,12 +33,12 @@ export default function WorkshopPage() {
     </div>
    </section>
    <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-14 md:py-20">
-    <figure><img src="/v3-workshop-realistic.webp" alt="Ilustrasi pengrajin mengoperasikan mesin pengerjaan komponen kayu modern" className="w-full rounded-xl"/><figcaption className="mt-2 text-xs text-[#596761]">Ilustrasi proses pengerjaan furnitur.</figcaption></figure>
+    <figure><ResponsiveImage sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, calc(100vw - 32px)" src="/v3-workshop-realistic.webp" alt="Ilustrasi pengrajin mengoperasikan mesin pengerjaan komponen kayu modern" className="w-full rounded-xl"/><figcaption className="mt-2 text-xs text-[#596761]">Ilustrasi proses pengerjaan furnitur.</figcaption></figure>
     <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Dari Workshop Kami</p><h2 className="mt-3 font-serif text-3xl">Dari Material Menjadi Karya</h2><p className="mt-5 leading-relaxed text-[#596761]">Dari pemilihan kayu, pengerjaan oleh pengrajin, hingga finishing, setiap tahap dilakukan dengan perhatian pada detail dan kualitas.</p><a href="#alur" className="mt-6 inline-block border-b border-[#a33b32] pb-1 text-sm font-semibold text-[#a33b32]">Lihat proses kami ↓</a></div>
    </section>
    <section id="alur" className="scroll-mt-24 bg-[#f7f8f7]"><div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
     <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Tahapan Pengerjaan</p><h2 className="mt-3 font-serif text-3xl">Alur Kerja di Workshop</h2>
-    <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">{steps.map(([title,key,path],i)=><article key={key} className="border-t border-[#dce4df] pt-4"><div className="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-[#a33b32]" aria-hidden="true"><path d={path}/></svg><span className="text-xs text-[#596761]">0{i+1}</span></div><h3 className="mt-3 font-serif text-lg">{title}</h3><img src={imageFor(key)} alt={'Ilustrasi '+title.toLowerCase()} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded-lg object-cover"/></article>)}</div>
+    <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">{steps.map(([title,key,path],i)=><article key={key} className="border-t border-[#dce4df] pt-4"><div className="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-[#a33b32]" aria-hidden="true"><path d={path}/></svg><span className="text-xs text-[#596761]">0{i+1}</span></div><h3 className="mt-3 font-serif text-lg">{title}</h3><ResponsiveImage sizes="(min-width: 1280px) 230px, (min-width: 768px) 25vw, 50vw" src={imageFor(key)} alt={'Ilustrasi '+title.toLowerCase()} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded-lg object-cover"/></article>)}</div>
     <p className="mt-5 text-xs text-[#596761]">Gambar merupakan ilustrasi tahapan pengerjaan, bukan dokumentasi workshop.</p>
    </div></section>
    <section id="lokasi" className="border-y border-[#e4e8e6] bg-[#f7f8f7]"><div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16"><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Kunjungi Kami</p><h2 className="mt-3 font-serif text-3xl">Workshop Akoor Wood</h2><div className="mt-8 grid gap-8 md:grid-cols-2">

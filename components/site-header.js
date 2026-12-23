@@ -1,4 +1,5 @@
 'use client'
+import ResponsiveImage from './responsive-image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -33,7 +34,7 @@ export default function SiteHeader() {
  const active=href=>pathname===href||(href!=='/'&&pathname.startsWith(href+'/'))
  return <header className="site-header sticky top-0 z-50 border-b border-[#e4e7e6] bg-white text-[#283431]">
   <div className="mx-auto flex h-[65px] max-w-[1344px] items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:h-[76px] lg:px-8">
-   <Link prefetch={false} href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><img src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></Link>
+   <Link prefetch={false} href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><ResponsiveImage sizes="(min-width: 640px) 40px, 32px" src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></Link>
    <Search className="hidden max-w-[520px] flex-1 lg:block"/>
    <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
     <HeaderUtilities className="hidden lg:flex"/>
