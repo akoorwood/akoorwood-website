@@ -34,7 +34,7 @@ export default function CustomStudio(){
   <div className="mx-auto max-w-[1344px] px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8">
    <section className="relative isolate overflow-hidden rounded-2xl bg-[#f2f5f3]">
     <img src={images+'custom-studio-hero.webp'} alt="Ilustrasi sampel kain jok dan material furnitur" className="block h-auto w-full md:hidden" />
-    <div aria-hidden="true" className="custom-hero-visual absolute inset-y-0 right-0 -z-10 hidden w-[65%] bg-cover bg-right md:block" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#f2f5f3) 0%,rgba(var(--custom-hero-rgb,242,245,243),.85) 12%,transparent 42%),url('"+images+"custom-studio-hero.webp')"}}/>
+    <div aria-hidden="true" className="custom-hero-visual absolute inset-y-0 right-0 -z-10 hidden w-[65%] bg-cover bg-[position:12%_center] md:block lg:w-[63%]" style={{backgroundImage:"linear-gradient(90deg,var(--custom-hero-bg,#f2f5f3) 0%,rgba(var(--custom-hero-rgb,242,245,243),.88) 10%,transparent 25%),url('"+images+"custom-studio-hero.webp')"}}/>
     <div className="relative flex flex-col justify-center px-5 py-7 sm:px-8 md:min-h-[360px] md:w-[51%] lg:min-h-[420px] lg:w-[47%] lg:px-12">
      <p className="text-xs font-semibold tracking-[.14em] text-[#a33b32]">CUSTOM STUDIO AKOOR WOOD</p>
      <h1 className="mt-3 text-[clamp(1.85rem,3.6vw,3.15rem)] font-semibold leading-[1.12] tracking-[-.035em]">Rancang Furnitur Sesuai Selera Anda</h1>
