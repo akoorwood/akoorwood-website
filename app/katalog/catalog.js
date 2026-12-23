@@ -1,12 +1,12 @@
 'use client'
 import ResponsiveImage from '../../components/product-cover-image'
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { products, formatPrice } from '../../lib/products'
 import { useFavorites } from '../../components/favorites'
 
 import { categories, categoryUrl } from '../../lib/catalog-seo'
-import { catalogPageSize as pageSize } from '../../lib/catalog-pagination'
+import { catalogPageSize } from '../../lib/catalog-pagination'
 function CategoryIcon({category}) {
  const paths = {'Kursi Bar':'M7 4h10v5H7z M8 9l-2 13 M16 9l2 13 M7 16h10','Kursi Makan':'M7 3h10v10H7z M5 13h14v3H5z M7 16v6 M17 16v6','Kursi Santai':'M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4 M5 11a2 2 0 0 0-3 2v5h20v-5a2 2 0 0 0-3-2v4H5z M5 18v3 M19 18v3','Meja':'M3 7h18v4H3z M6 11l-2 10 M18 11l2 10'}
  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0">{paths[category]?<path d={paths[category]}/>:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>}</svg>
@@ -20,6 +20,8 @@ export default function Catalog({initialCategory='',initialPage=1}) {
   const [query,setQuery] = useState('')
   const [sort,setSort] = useState('default')
   const [page,setPage] = useState(initialPage)
+  const [pageSize,setPageSize] = useState(catalogPageSize)
+  const pageSizeRef = useRef(catalogPageSize)
   const [favorites,updateFavorite] = useFavorites()
   const [onlyFavorites,setOnlyFavorites] = useState(false)
   const [view,setView] = useState('grid')
@@ -32,6 +34,21 @@ export default function Catalog({initialCategory='',initialPage=1}) {
       if(localStorage.getItem('akoor-catalog-view-v1')==='list') setView('list')
     } catch {}
   },[])
+  // Leave the indexed 12-product pages unchanged; adapt only the interactive grid.
+  useEffect(()=>{
+    const desktop=window.matchMedia('(min-width: 1280px)')
+    const sync=()=>{
+      const next=desktop.matches&&view==='grid'?10:catalogPageSize
+      const previous=pageSizeRef.current
+      if(next===previous)return
+      pageSizeRef.current=next
+      setPageSize(next)
+      setPage(current=>Math.floor((current-1)*previous/next)+1)
+    }
+    sync()
+    desktop.addEventListener('change',sync)
+    return ()=>desktop.removeEventListener('change',sync)
+  },[view])
   const toggleFavorite = sku => {
     updateFavorite(sku)
     if(onlyFavorites) setPage(1)
@@ -44,8 +61,8 @@ export default function Catalog({initialCategory='',initialPage=1}) {
   const pages = Math.max(1,Math.ceil(filtered.length/pageSize))
   const visible = filtered.slice((page-1)*pageSize,page*pageSize)
   const choose = c => {window.location.assign(categoryUrl(c))}
-  const pageUrl = n => categoryUrl(category)+(n>1?'?page='+n:'')
-  const localFilter = Boolean(query.trim()||sort!=='default'||onlyFavorites)
+  const pageUrl = n => {const indexedPage=Math.floor((n-1)*pageSize/catalogPageSize)+1;return categoryUrl(category)+(indexedPage>1?'?page='+indexedPage:'')}
+  const localFilter = Boolean(query.trim()||sort!=='default'||onlyFavorites||pageSize!==catalogPageSize)
   const go = n => {if(!localFilter){window.location.assign(pageUrl(n));return}setPage(n);document.getElementById('catalog-results')?.scrollIntoView({block:'start'})}
   const pageNumbers = Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=1)
   return <div className="min-w-0">
