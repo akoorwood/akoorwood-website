@@ -17,7 +17,7 @@ const principles = [
 ]
 const gallery = [
  ['/workshop-kayu.webp','Pemilihan kayu','Menentukan material sesuai karakter dan kebutuhan furnitur.'],
- ['/v3-workshop-craft-new.webp','Pengerjaan kayu','Membentuk, merakit, dan menghaluskan setiap bagian.'],
+ ['/v3-workshop-machine.webp','Pengerjaan kayu','Membentuk, merakit, dan menghaluskan setiap bagian.'],
  ['/workshop-finishing.webp','Finishing','Memberi sentuhan akhir pada warna dan permukaan kayu.'],
 ]
 export default function AboutPage() {
