@@ -14,7 +14,7 @@ const steps = [
 
 
 const maps = 'https://share.google/Ix0e0Foi1O91NKsIb'
-const imageFor = key => key === 'pengerjaan' ? 'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-pengerjaan-table-saw.webp' : key === 'pengiriman' ? 'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-pengiriman-truk.webp' : '/workshop-'+key+'.webp'
+const imageFor = key => key === 'pengerjaan' ? '/v3-workshop-realistic.webp' : key === 'pengiriman' ? 'https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/workshop-pengiriman-truk.webp' : '/workshop-'+key+'.webp'
 export default function WorkshopPage() {
  return <div className="min-h-screen bg-white text-[#27332f]">
   <SiteHeader />
