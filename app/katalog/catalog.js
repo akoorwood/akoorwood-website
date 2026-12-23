@@ -64,8 +64,8 @@ export default function Catalog({initialCategory='',initialPage=1}) {
         </div>
        </div>
       </div>
-      <div className={view==='grid'?'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5':'grid grid-cols-1 gap-4 lg:grid-cols-2'}>
-        {visible.map((p,i)=><article key={p.sku} className={'group flex min-w-0 overflow-hidden rounded-xl border border-[#e4e8e6] bg-white transition-shadow hover:shadow-md '+(view==='grid'?'flex-col':'flex-row items-stretch')}>
+      <div className={view==='grid'?'flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5':'grid grid-cols-1 gap-4 lg:grid-cols-2'}>
+        {visible.map((p,i)=><article key={p.sku} className={'group flex min-w-0 overflow-hidden rounded-xl border border-[#e4e8e6] bg-white transition-shadow hover:shadow-md '+(view==='grid'?'flex-col shrink-0 grow-0 basis-[calc((100%_-_12px)/2)] sm:basis-[calc((100%_-_32px)/3)] lg:basis-[calc((100%_-_60px)/4)] xl:basis-[calc((100%_-_80px)/5)]':'flex-row items-stretch')}>
           <div className={'relative shrink-0 overflow-hidden bg-[#f7f8f7] '+(view==='grid'?'w-full':'w-[36%] max-w-[180px]')}><Link prefetch={false} href={'/produk/'+p.slug} className="block"><ResponsiveImage sizes={view==='grid'?'(min-width: 1344px) 240px, (min-width: 1280px) calc((100vw - 144px) / 5), (min-width: 1024px) calc((100vw - 124px) / 4), (min-width: 640px) calc((100vw - 80px) / 3), calc((100vw - 44px) / 2)':'(min-width: 640px) 180px, 36vw'} src={p.images[0]} alt={p.seoTitle||p.name} width={1080} height={1350} loading={i<2?"eager":"lazy"} fetchPriority={i===0?"high":"auto"} decoding="async" className="block aspect-[4/5] w-full object-contain transition duration-300 group-hover:scale-[1.025]"/></Link>
            <button type="button" aria-pressed={favorites.includes(p.sku)} aria-label={(favorites.includes(p.sku)?'Hapus favorit ':'Tambahkan favorit ')+p.name} onClick={()=>toggleFavorite(p.sku)} className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#edf0ee] bg-white text-[#a33b32] shadow-sm"><Heart filled={favorites.includes(p.sku)}/></button>
           </div>
