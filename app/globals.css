@@ -71,3 +71,46 @@ nav[aria-label="Halaman katalog"] :is(a,button),
 /* Preserve contrast on the dining collection's gold actions and image captions. */
 html[data-theme="dark"] :is(a,button,figcaption):is([class~="bg-[#e3b541]"],[class~="bg-[#f0c75c]"],[class~="bg-[#f2ca65]"]) { background-color:#e3b541; color:#172e2c; }
 html[data-theme="dark"] :is(a,button):is([class~="bg-[#e3b541]"],[class~="bg-[#f0c75c]"],[class~="bg-[#f2ca65]"]):hover { background-color:#f0c75c; color:#172e2c; }
+
+/* Clearer control surfaces: preserve page background, imagery and brand actions. */
+html:not([data-theme="dark"]) :is(a,button)[class~="border"][class~="bg-[#f4f6f5]"],
+html:not([data-theme="dark"]) #mobile-navigation a[class~="bg-[#f5f7f6]"],
+html:not([data-theme="dark"]) [aria-label="Tampilan katalog"] {
+ background-color:#dce7e1;
+}
+html:not([data-theme="dark"]) :is(a,button)[class~="border"][class~="bg-[#f4f6f5]"]:is([class~="border-[#e4e8e6]"],[class~="border-[#e5e9e7]"],[class~="border-[#e3e6e5]"]),
+html:not([data-theme="dark"]) [aria-label="Tampilan katalog"] {
+ border-color:#becdc4;
+}
+html:not([data-theme="dark"]) :is(a,button)[class~="border"][class~="bg-[#f4f6f5]"]:hover,
+html:not([data-theme="dark"]) #mobile-navigation a[class~="bg-[#f5f7f6]"]:hover {
+ background-color:#cbdcd1;
+}
+html:not([data-theme="dark"]) :is(a,button)[class~="bg-[#f4f6f5]"][class~="hover:border-[#a33b32]"]:hover {
+ border-color:#a33b32;
+}
+html:not([data-theme="dark"]) #catalog-results > div[class~="bg-[#f7f8f7]"] {
+ background-color:#e5ede8;
+ border-color:#becdc4;
+}
+html:not([data-theme="dark"]) #catalog-results :is(input,select)[class~="border-[#e3e6e5]"] {
+ border-color:#becdc4;
+}
+html:not([data-theme="dark"]) #catalog-results :is(input,select):focus {
+ border-color:#a33b32;
+}
+html:not([data-theme="dark"]) #catalog-results button[aria-pressed="false"][class~="bg-white"],
+html:not([data-theme="dark"]) nav[aria-label="Halaman katalog"] :is(a,button)[class~="border-[#e4e8e6]"] {
+ border-color:#becdc4;
+}
+html:not([data-theme="dark"]) .site-header input[type="search"] {
+ background-color:#edf2ef;
+ border-color:#becdc4;
+}
+html:not([data-theme="dark"]) .site-header input[type="search"]:focus {
+ background-color:white;
+ border-color:#a33b32;
+}
+html:not([data-theme="dark"]) section[aria-labelledby="alur-custom"] li > span[class~="bg-[#eef3ef]"] {
+ background-color:#dce7e1;
+}
