@@ -36,7 +36,7 @@ export default function ProductPage({ params }) {
     <SiteHeader />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(crumbs)}} />
-    <div className="mx-auto max-w-[1344px] px-4 py-5 sm:px-6 lg:px-8 md:py-7">
+    <div className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 lg:px-8 md:py-7">
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 py-2 text-sm">
         <Link prefetch={false} href="/" aria-label="Beranda" className="text-[#596761]"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></Link><span aria-hidden="true" className="text-[#809089]">›</span><Link prefetch={false} href="/katalog">Produk</Link><span aria-hidden="true" className="text-[#809089]">›</span><Link prefetch={false} href={categoryUrl(p.category)}>{p.category}</Link><span aria-hidden="true" className="text-[#809089]">›</span><span aria-current="page">{p.name}</span>
       </nav>
@@ -64,7 +64,7 @@ export default function ProductPage({ params }) {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {products.filter(item => item.sku !== p.sku).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,5).map(item => (
             <article key={item.sku} className="flex flex-col overflow-hidden rounded-xl border border-[#e4e8e6] bg-white shadow-sm">
-              <Link prefetch={false} href={'/produk/'+item.slug}><ResponsiveImage sizes="(min-width: 1280px) 240px, (min-width: 640px) 25vw, calc(50vw - 22px)" src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#ffffff]" /></Link>
+              <Link prefetch={false} href={'/produk/'+item.slug}><ResponsiveImage sizes="(min-width: 1280px) 212px, (min-width: 640px) 25vw, calc(50vw - 22px)" src={item.images[0]} alt={item.seoTitle} width={1080} height={1350} loading="lazy" className="aspect-[4/5] w-full object-contain bg-[#ffffff]" /></Link>
               <div className="flex flex-1 flex-col p-3">
                 <p className="text-xs text-[#65726c]">{item.category}</p>
                 <h3 className="mt-2 text-sm font-semibold"><Link prefetch={false} href={'/produk/'+item.slug}>{item.name}</Link></h3>

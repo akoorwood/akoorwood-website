@@ -25,7 +25,7 @@ export function CartPage(){
  const total=items.reduce((s,p)=>s+p.price*cart[p.sku],0);
  function change(sku,q){const c=read();if(q<=0)delete c[sku];else c[sku]=Math.min(9999,q);setError(save(c)?'':'Gagal menyimpan perubahan.')}
  const message=['Halo Admin Akoor Wood, saya ingin meminta penawaran:',...items.map(p=>p.name+' ('+p.sku+') — '+cart[p.sku]+' unit — '+formatPrice(p.price*cart[p.sku])),'Total estimasi: '+formatPrice(total),note?'Catatan: '+note:'','Mohon konfirmasi harga akhir, ketersediaan dan pengiriman.'].filter(Boolean).join('\n');
- return <div className="mx-auto max-w-[1344px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+ return <div className="mx-auto max-w-[1200px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
   <div className="mb-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-4 sm:mb-8">
    <div><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Keranjang Penawaran</h1><p className="mt-2 text-sm text-[#65726c]">{items.length} produk · {units} unit</p></div>
    <a href="/katalog" className="inline-flex items-center gap-2 rounded-full border border-[#e4e8e6] bg-white px-4 py-2.5 text-sm font-semibold transition hover:border-[#a33b32] hover:text-[#a33b32]"><CartActionIcon type="back" className="h-4 w-4 shrink-0"/> Lanjut pilih produk</a>

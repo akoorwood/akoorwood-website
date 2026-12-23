@@ -23,7 +23,7 @@ export default function CatalogLayout({seo,category='',page=1}) {
   <SiteHeader/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Katalog','/katalog'],...(category?[[category,path]]:[])].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:base+url}))}).replace(/</g,'\\u003c')}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-  <div className="mx-auto max-w-[1344px] px-4 sm:px-6 lg:px-8">
+  <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
    <section className="border-b border-[#e4e8e6] py-6 sm:py-8">
     <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-[#65726c]"><Link prefetch={false} className="hover:text-[#a33b32]" href="/">Beranda</Link><span aria-hidden="true">/</span>{category?<><Link prefetch={false} className="hover:text-[#a33b32]" href="/katalog">Katalog</Link><span aria-hidden="true">/</span><span aria-current="page">{category}</span></>:<span aria-current="page">Katalog</span>}</nav>
     <h1 className="max-w-3xl text-[clamp(1.65rem,3.8vw,2.75rem)] font-semibold leading-[1.12] tracking-[-.035em]">{seo.heading}</h1>

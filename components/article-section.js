@@ -3,7 +3,7 @@ import Link from 'next/link'
 export default function ArticleSection({ articles = [] }) {
   return (
     <section id="artikel" aria-labelledby="artikel-heading" className="scroll-mt-24 bg-[#fdfdfc] py-10 sm:py-12 md:py-14">
-      <div className="mx-auto max-w-[1344px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         
         <h2 id="artikel-heading" className="text-2xl font-semibold tracking-tight text-[#27332f] md:text-3xl">Artikel &amp; Panduan</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-[#596761]">Temukan inspirasi, kenali karakter material, dan pelajari cara memilih serta merawat furniture untuk ruang Anda.</p>
@@ -13,7 +13,7 @@ export default function ArticleSection({ articles = [] }) {
               {articles.slice(0, 4).map(article => (
                 <article key={article.slug} className="min-w-0 overflow-hidden rounded-xl border border-[#e4e8e6] bg-white">
                   <Link prefetch={false} href={'/artikel/' + encodeURIComponent(article.slug)} className="flex h-full flex-col">
-                    {article.image && <ResponsiveImage sizes="(min-width: 1344px) 305px, (min-width: 640px) 25vw, calc(50vw - 22px)" src={article.displayImage || article.image} alt={article.imageAlt || ''} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full shrink-0 object-cover" />}
+                    {article.image && <ResponsiveImage sizes="(min-width: 1200px) 270px, (min-width: 640px) 25vw, calc(50vw - 22px)" src={article.displayImage || article.image} alt={article.imageAlt || ''} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full shrink-0 object-cover" />}
                     <div className="flex flex-1 flex-col p-3 sm:p-5">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#a33b32]">{article.category}</p>
                       <h3 className="mt-2 text-sm font-semibold leading-snug sm:text-base text-[#27332f]">{article.title}</h3>

@@ -22,7 +22,7 @@ export default function WorkshopPage() {
   <SiteHeader />
   <main>
    <section className="border-b border-[#e4e8e6] bg-[#f7f8f7]">
-    <div className="mx-auto max-w-6xl px-5 pt-5 sm:px-8">
+    <div className="mx-auto max-w-[1200px] px-5 pt-5 sm:px-8">
      <nav aria-label="Breadcrumb" className="text-sm text-[#596761]"><Link prefetch={false} href="/" className="hover:text-[#a33b32]">Beranda</Link> / <span aria-current="page">Workshop</span></nav>
      <div className="mx-auto max-w-3xl py-12 text-center sm:py-20">
       <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#a33b32]">Workshop Akoor Wood</p>
@@ -32,16 +32,16 @@ export default function WorkshopPage() {
      </div>
     </div>
    </section>
-   <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-14 md:py-20">
+   <section className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-14 md:py-20">
     <figure><ResponsiveImage sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, calc(100vw - 32px)" src="/v3-workshop-realistic.webp" alt="Ilustrasi pengrajin mengoperasikan mesin pengerjaan komponen kayu modern" className="w-full rounded-xl"/><figcaption className="mt-2 text-xs text-[#596761]">Ilustrasi proses pengerjaan furnitur.</figcaption></figure>
     <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Dari Workshop Kami</p><h2 className="mt-3 font-serif text-3xl">Dari Material Menjadi Karya</h2><p className="mt-5 leading-relaxed text-[#596761]">Dari pemilihan kayu, pengerjaan oleh pengrajin, hingga finishing, setiap tahap dilakukan dengan perhatian pada detail dan kualitas.</p><a href="#alur" className="mt-6 inline-block border-b border-[#a33b32] pb-1 text-sm font-semibold text-[#a33b32]">Lihat proses kami ↓</a></div>
    </section>
-   <section id="alur" className="scroll-mt-24 bg-[#f7f8f7]"><div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
+   <section id="alur" className="scroll-mt-24 bg-[#f7f8f7]"><div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 md:py-16">
     <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Tahapan Pengerjaan</p><h2 className="mt-3 font-serif text-3xl">Alur Kerja di Workshop</h2>
     <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">{steps.map(([title,key,path],i)=><article key={key} className="border-t border-[#dce4df] pt-4"><div className="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-[#a33b32]" aria-hidden="true"><path d={path}/></svg><span className="text-xs text-[#596761]">0{i+1}</span></div><h3 className="mt-3 font-serif text-lg">{title}</h3><ResponsiveImage sizes="(min-width: 1280px) 230px, (min-width: 768px) 25vw, 50vw" src={imageFor(key)} alt={'Ilustrasi '+title.toLowerCase()} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded-lg object-cover"/></article>)}</div>
     <p className="mt-5 text-xs text-[#596761]">Gambar merupakan ilustrasi tahapan pengerjaan, bukan dokumentasi workshop.</p>
    </div></section>
-   <section id="lokasi" className="border-y border-[#e4e8e6] bg-[#f7f8f7]"><div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16"><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Kunjungi Kami</p><h2 className="mt-3 font-serif text-3xl">Workshop Akoor Wood</h2><div className="mt-8 grid gap-8 md:grid-cols-2">
+   <section id="lokasi" className="border-y border-[#e4e8e6] bg-[#f7f8f7]"><div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 md:py-16"><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#a33b32]">Kunjungi Kami</p><h2 className="mt-3 font-serif text-3xl">Workshop Akoor Wood</h2><div className="mt-8 grid gap-8 md:grid-cols-2">
     <div className="space-y-6"><div><h3 className="font-semibold">Alamat Workshop</h3><address className="mt-2 not-italic leading-relaxed text-[#596761]">Desa Pekalongan, RT 03/RW 01, Kecamatan Batealit, Kabupaten Jepara, Jawa Tengah 59461, Indonesia.</address></div><div><h3 className="font-semibold">Jam Operasional</h3><p className="mt-2 text-[#596761]">Senin–Sabtu: 08.00–16.00 WIB<br/>Minggu: Tutup</p></div><div><h3 className="font-semibold">Kunjungan Workshop</h3><p className="mt-2 text-[#596761]">Silakan menghubungi kami melalui WhatsApp sebelum berkunjung.</p><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#a33b32] px-5 py-3 text-sm font-semibold text-white hover:bg-[#873128]"><WhatsAppIcon/> Hubungi WhatsApp</a></div></div>
     <div className="flex flex-col items-center justify-center rounded-xl border border-[#e4e8e6] bg-white p-8 text-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-12 w-12 text-[#a33b32]" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><h3 className="mt-4 font-serif text-2xl">Lokasi Workshop</h3><p className="mt-3 text-sm text-[#596761]">Buka Google Maps untuk melihat lokasi dan petunjuk arah. Lokasi saat ini tercatat sebagai Tribun Furniture.</p><a href={maps} target="_blank" rel="noopener noreferrer" className="mt-5 rounded-full border border-[#a33b32] px-5 py-3 text-sm font-semibold text-[#a33b32] hover:bg-[#a33b32] hover:text-white">Petunjuk Arah ↗</a></div>
    </div></div></section>

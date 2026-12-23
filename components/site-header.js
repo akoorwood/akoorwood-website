@@ -33,7 +33,7 @@ export default function SiteHeader() {
  useEffect(()=>{const close=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[])
  const active=href=>pathname===href||(href!=='/'&&pathname.startsWith(href+'/'))
  return <header className="site-header sticky top-0 z-50 border-b border-[#e4e7e6] bg-white text-[#283431]">
-  <div className="mx-auto flex h-[65px] max-w-[1344px] items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:h-[76px] lg:px-8">
+  <div className="mx-auto flex h-[65px] max-w-[1200px] items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:h-[76px] lg:px-8">
    <Link prefetch={false} href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><ResponsiveImage sizes="(min-width: 640px) 40px, 32px" src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></Link>
    <Search className="hidden max-w-[520px] flex-1 lg:block"/>
    <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
@@ -43,8 +43,8 @@ export default function SiteHeader() {
     <button type="button" className="flex h-10 w-10 items-center justify-center rounded-lg text-[#394743] hover:bg-[#f4f6f5] lg:hidden" aria-label={open?'Tutup menu':'Buka menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)}><Icon type={open?'close':'menu'}/></button>
    </div>
   </div>
-  <div className="mx-auto flex max-w-[1344px] items-center gap-2 px-3 pb-3 sm:px-6 lg:hidden"><Search className="flex-1 lg:hidden"/><HeaderUtilities className="flex shrink-0 lg:hidden"/></div>
-  <div className="hidden border-t border-[#f0f1f0] lg:block"><div className="mx-auto flex max-w-[1344px] items-center justify-between gap-4 px-8">
+  <div className="mx-auto flex max-w-[1200px] items-center gap-2 px-3 pb-3 sm:px-6 lg:hidden"><Search className="flex-1 lg:hidden"/><HeaderUtilities className="flex shrink-0 lg:hidden"/></div>
+  <div className="hidden border-t border-[#f0f1f0] lg:block"><div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-8">
    <nav aria-label="Navigasi utama" className="flex items-center gap-7 xl:gap-9">{nav.map(([label,href])=><Link prefetch={false} key={href} href={href} onClick={()=>setOpen(false)} aria-current={active(href)?'page':undefined} className={'border-b-2 py-3 text-sm font-medium transition-colors hover:text-[#a33b32] '+(active(href)?'border-[#a33b32] text-[#a33b32]':'border-transparent text-[#394743]')}>{label}</Link>)}</nav>
    <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 whitespace-nowrap py-3 text-sm font-semibold text-[#a33b32] hover:underline"><WhatsAppIcon className="h-[18px] w-[18px] shrink-0"/> Konsultasi WhatsApp</a>
   </div></div>
