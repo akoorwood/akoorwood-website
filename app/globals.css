@@ -5,7 +5,7 @@
 body {
   margin: 0;
   padding: 0;
-  background: #fdfdfc;
+  background: #fcfcfc;
   color: #27332f;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -29,7 +29,7 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] body { color:var(--akoor-ink); background:var(--akoor-bg); }
 html[data-theme="dark"] :is(main,section,header,footer,article,aside,div,figure,figcaption,button,a,nav,form,span,input,select,textarea,td,th,ul,li):is([class~="bg-white"],[class^="bg-white/"],[class*=" bg-white/"],[class^="bg-[#f"],[class*=" bg-[#f"],[class^="bg-[#e"],[class*=" bg-[#e"],[class~="bg-[#b6c9c4]"],[class~="bg-gray-50"],[class~="bg-gray-100"],[class~="bg-stone-50"],[class~="bg-stone-100"],[class~="bg-slate-50"],[class~="bg-neutral-50"]) { background-color:var(--akoor-panel); }
-html[data-theme="dark"] :is([class~="bg-[#eaf1f3]"],[class~="bg-[#eef3ef]"],[class~="bg-[#edf1ef]"],[class~="bg-[#f0f3f4]"],[class~="bg-[#e3e8d8]"],[class~="bg-[#e5eeeb]"],[class~="bg-[#b6c9c4]"]) { background-color:var(--akoor-subtle); }
+html[data-theme="dark"] :is([class~="bg-[#dfeaf2]"],[class~="bg-[#e2ebdd]"],[class~="bg-[#f1e6dc]"],[class~="bg-[#e3edf2]"],[class~="bg-[#eaf1f3]"],[class~="bg-[#eef3ef]"],[class~="bg-[#edf1ef]"],[class~="bg-[#f0f3f4]"],[class~="bg-[#e3e8d8]"],[class~="bg-[#e5eeeb]"],[class~="bg-[#b6c9c4]"]) { background-color:var(--akoor-subtle); }
 html[data-theme="dark"] :is([class~="bg-[#fdfdfc]"],[class~="bg-[#fff]"],[class~="bg-[#ffffff]"]).min-h-screen,
 html[data-theme="dark"] main { background-color:var(--akoor-bg) !important; }
 html[data-theme="dark"] :is([class^="text-[#"],[class*=" text-[#"],[class~="text-black"],[class~="text-gray-900"],[class~="text-gray-800"],[class~="text-gray-700"]) { color:var(--akoor-ink); }

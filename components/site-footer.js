@@ -7,7 +7,7 @@ const services=[['Keranjang penawaran','/keranjang'],['Produk favorit','/katalog
 
 export default function SiteFooter({whatsapp=wa}) {
  return <footer id="contact" className="akoor-footer scroll-mt-36 border-t border-[#e4e8e6] bg-white text-[#27332f]">
-  <div className="border-b border-[#e1e7e4] bg-[#edf1ef]">
+  <div className="border-b border-[#e1e7e4] bg-[#e3edf2]">
    <div className="mx-auto flex max-w-[1344px] flex-col items-start justify-between gap-5 px-4 py-7 sm:px-6 sm:py-9 md:flex-row md:items-center lg:px-8">
     <div><h2 className="text-xl font-semibold tracking-tight sm:text-3xl">Ada Rencana untuk Ruang Anda?</h2><p className="mt-2 max-w-xl text-sm leading-relaxed text-[#50605d] sm:text-base">Diskusikan pilihan furnitur, kebutuhan custom, harga, dan pengiriman bersama kami.</p></div>
     <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#a33b32] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#873027]"><WhatsAppIcon/> Konsultasi WhatsApp</a>

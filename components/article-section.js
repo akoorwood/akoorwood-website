@@ -2,7 +2,7 @@ import ResponsiveImage from './responsive-image'
 import Link from 'next/link'
 export default function ArticleSection({ articles = [] }) {
   return (
-    <section id="artikel" aria-labelledby="artikel-heading" className="scroll-mt-24 bg-[#fdfdfc] py-10 sm:py-12 md:py-14">
+    <section id="artikel" aria-labelledby="artikel-heading" className="scroll-mt-24 bg-[#fcfcfc] py-10 sm:py-12 md:py-14">
       <div className="mx-auto max-w-[1344px] px-4 sm:px-6 lg:px-8">
         
         <h2 id="artikel-heading" className="text-2xl font-semibold tracking-tight text-[#27332f] md:text-3xl">Artikel &amp; Panduan</h2>
