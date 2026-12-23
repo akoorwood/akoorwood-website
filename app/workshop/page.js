@@ -14,7 +14,7 @@ const steps = [
 
 
 const maps = 'https://share.google/Ix0e0Foi1O91NKsIb'
-const imageFor = key => key === 'pengerjaan' ? '/v3-workshop-realistic.webp' : key === 'quality' ? '/v3-workshop-quality.webp' : key === 'pengiriman' ? '/v3-workshop-delivery-loading.webp' : '/workshop-'+key+'.webp'
+const imageFor = key => key === 'pengerjaan' ? '/v3-workshop-realistic.webp' : key === 'quality' ? '/v3-workshop-quality.webp' : key === 'pengiriman' ? '/v3-workshop-delivery-final.webp' : '/workshop-'+key+'.webp'
 export default function WorkshopPage() {
  return <div className="min-h-screen bg-white text-[#27332f]">
   <SiteHeader />
