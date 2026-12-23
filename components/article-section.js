@@ -1,3 +1,4 @@
+import Link from 'next/link'
 export default function ArticleSection({ articles = [] }) {
   return (
     <section id="artikel" aria-labelledby="artikel-heading" className="scroll-mt-24 bg-[#fdfdfc] py-10 sm:py-12 md:py-14">
@@ -10,7 +11,7 @@ export default function ArticleSection({ articles = [] }) {
             <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
               {articles.slice(0, 4).map(article => (
                 <article key={article.slug} className="min-w-0 overflow-hidden rounded-xl border border-[#e4e8e6] bg-white">
-                  <a href={'/artikel/' + encodeURIComponent(article.slug)} className="flex h-full flex-col">
+                  <Link prefetch={false} href={'/artikel/' + encodeURIComponent(article.slug)} className="flex h-full flex-col">
                     {article.image && <img src={article.displayImage || article.image} alt={article.imageAlt || ''} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full shrink-0 object-cover" />}
                     <div className="flex flex-1 flex-col p-3 sm:p-5">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#a33b32]">{article.category}</p>
@@ -18,11 +19,11 @@ export default function ArticleSection({ articles = [] }) {
                       <p className="mt-3 hidden text-sm leading-relaxed text-[#596761] sm:line-clamp-3">{article.excerpt}</p>
                       <span className="mt-auto pt-4 text-sm font-semibold text-[#a33b32]">Baca artikel →</span>
                     </div>
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
-            <div className="mt-6 text-center"><a href="/artikel" className="inline-block rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] hover:bg-[#eaf1f3]">Lihat Semua Artikel →</a></div>
+            <div className="mt-6 text-center"><Link prefetch={false} href="/artikel" className="inline-block rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] hover:bg-[#eaf1f3]">Lihat Semua Artikel →</Link></div>
           </>
         ) : (
           <p className="mt-8 text-sm text-[#596761]">Artikel dan panduan sedang kami persiapkan.</p>

@@ -1,3 +1,5 @@
+import { displayHeading } from '../../../lib/display-heading'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SiteHeader from '../../../components/site-header'
 import { getPublishedArticle, getPublishedArticles } from '../../../lib/articles'
@@ -169,8 +171,8 @@ function ArticleBlock({p}) {
     const m=v.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
     return m?<a key={i} href={m[2]} className="text-[#a33b32] underline underline-offset-2">{m[1]}</a>:v.startsWith('**')&&v.endsWith('**')?<strong key={i}>{v.slice(2,-2)}</strong>:v;
   });
-  if(p.startsWith('### ')) return <h3 className="mt-5 font-serif text-xl font-semibold">{inline(p.slice(4))}</h3>;
-  if(p.startsWith('## ')) return <h2 className="mt-7 font-serif text-2xl font-semibold">{inline(p.slice(3))}</h2>;
+  if(p.startsWith('### ')) return <h3 className="mt-5 font-serif text-xl font-semibold">{inline(displayHeading(p.slice(4)))}</h3>;
+  if(p.startsWith('## ')) return <h2 className="mt-7 font-serif text-2xl font-semibold">{inline(displayHeading(p.slice(3)))}</h2>;
   const lines=p.split('\n');
   if(lines[0].startsWith('|') && lines.length>2){
     const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(v=>v.trim());
@@ -201,17 +203,17 @@ export default async function ArticlePage({ params }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['Beranda','/'],['Artikel & Panduan','/artikel'],[a.title,'/artikel/'+encodeURIComponent(a.slug)]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:'https://www.akoorwood.com'+path}))}).replace(/</g,'\\u003c')}}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
     <article className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-14">
-      <a href="/artikel" className="text-sm text-[#a33b32]">← Semua Artikel</a>
+      <Link prefetch={false} href="/artikel" className="text-sm text-[#a33b32]">← Semua Artikel</Link>
       <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-[#a33b32]">{a.category}</p>
       <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight md:text-4xl">{a.title}</h1>
       <time dateTime={a.publishedAt} className="mt-3 block text-sm text-[#596761]">{date}</time>
       <p className="mt-5 text-lg leading-relaxed text-[#596761]">{a.excerpt}</p>
-      {a.image && <img src={a.displayImage || a.image} alt={a.imageAlt || a.title} className="mt-7 h-auto w-full rounded-lg object-contain"/>}
+      {a.image && <img src={a.displayImage || a.image} alt={a.imageAlt || a.title} fetchPriority="high" decoding="async" className="mt-7 h-auto w-full rounded-lg object-contain"/>}
       <div className="mt-8 space-y-5 text-base leading-[1.85]">{body.map((p,i)=>{const files=illustrations[a.slug] || []; const file=(contextualImages[a.slug] || []).find(([heading])=>p==='## '+heading)?.[1] || null; const heading=p.startsWith('## '); return <div key={i} className="space-y-5"><ArticleBlock p={p}/><EducationalGuide slug={a.slug} heading={p}/>{a.slug==='panduan-ukuran-meja-makan' && <DiningGuide heading={p}/>}{file && <figure className="mx-auto max-w-xl py-3"><img src={file === 'serat-jati' ? '/v3-article-serat-jati.webp' : file === 'sambungan-jati' ? '/v3-article-sambungan-jati.webp' : file === '006-konstruksi-kursi' ? '/v3-article-konstruksi-kursi.webp' : file === '006-kursi-dudukan-anyaman' ? '/v3-article-dudukan-anyaman.webp' : imageBase+file+'.webp'} alt={file.replace(/^\d+-/,'').replace(/-/g,' ')} loading="lazy" className="w-full rounded-lg"/><figcaption className="mt-2 text-xs text-[#596761]">Ilustrasi: {file.replace(/^\d+-/,'').replace(/-/g,' ')}</figcaption></figure>}</div>})}</div>
       <p className="mt-8 text-xs leading-relaxed text-[#596761]">Catatan visual: gambar merupakan ilustrasi editorial, bukan dokumentasi produk asli Akoor Wood.</p>
-      <div className="mt-8 flex flex-wrap gap-3"><a href={a.slug==='cara-memilih-kursi-makan'?'/katalog/kursi-makan':a.slug==='panduan-ukuran-meja-makan'?'/katalog/meja':'/katalog'} className="rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32]">Jelajahi Katalog</a><a href="/custom" className="rounded-full px-6 py-3 text-sm font-semibold text-[#a33b32]">Custom Studio →</a></div>
+      <div className="mt-8 flex flex-wrap gap-3"><a href={a.slug==='cara-memilih-kursi-makan'?'/katalog/kursi-makan':a.slug==='panduan-ukuran-meja-makan'?'/katalog/meja':'/katalog'} className="rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32]">Jelajahi Katalog</a><Link prefetch={false} href="/custom" className="rounded-full px-6 py-3 text-sm font-semibold text-[#a33b32]">Custom Studio →</Link></div>
     </article>
-    {related.length>0 && <section aria-labelledby="related-title" className="mx-auto max-w-5xl border-t border-[#e4e8e6] px-5 py-10 sm:px-6 md:py-14"><h2 id="related-title" className="font-serif text-2xl font-semibold">Baca Juga</h2><div className="mt-6 grid gap-6 sm:grid-cols-3 lg:grid-cols-4">{related.map(b=><a key={b.slug} href={'/artikel/'+encodeURIComponent(b.slug)} className="block group">{b.image&&<img src={b.displayImage || b.image} alt={b.imageAlt||b.title} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover"/>}<p className="mt-3 text-xs text-[#a33b32]">{b.category}</p><h3 className="mt-2 font-semibold leading-snug group-hover:underline">{b.title}</h3></a>)}</div></section>}
+    {related.length>0 && <section aria-labelledby="related-title" className="mx-auto max-w-5xl border-t border-[#e4e8e6] px-5 py-10 sm:px-6 md:py-14"><h2 id="related-title" className="font-serif text-2xl font-semibold">Baca Juga</h2><div className="mt-6 grid gap-6 sm:grid-cols-3 lg:grid-cols-4">{related.map(b=><Link prefetch={false} key={b.slug} href={'/artikel/'+encodeURIComponent(b.slug)} className="block group">{b.image&&<img src={b.displayImage || b.image} alt={b.imageAlt||b.title} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover"/>}<p className="mt-3 text-xs text-[#a33b32]">{b.category}</p><h3 className="mt-2 font-semibold leading-snug group-hover:underline">{b.title}</h3></Link>)}</div></section>}
     <footer className="border-t border-[#e4e8e6] px-6 py-8 text-center text-sm text-[#596761]"><p className="font-semibold tracking-wider text-[#27332f]">AKOOR WOOD</p><p className="mt-2">Dari Kayu Menjadi Cerita</p><a href="/#contact" className="mt-4 inline-block text-[#a33b32]">Hubungi Kami →</a><p className="mt-5 text-xs">© 2026 Akoor Wood</p></footer>
   </main>
 }

@@ -67,3 +67,7 @@ nav[aria-label="Halaman katalog"] :is(a,button),
 #mobile-navigation a[class~="p-3"][class~="rounded-lg"] {
   border-radius: 9999px !important;
 }
+
+/* Preserve contrast on the dining collection's gold actions and image captions. */
+html[data-theme="dark"] :is(a,button,figcaption):is([class~="bg-[#e3b541]"],[class~="bg-[#f0c75c]"],[class~="bg-[#f2ca65]"]) { background-color:#e3b541; color:#172e2c; }
+html[data-theme="dark"] :is(a,button):is([class~="bg-[#e3b541]"],[class~="bg-[#f0c75c]"],[class~="bg-[#f2ca65]"]):hover { background-color:#f0c75c; color:#172e2c; }

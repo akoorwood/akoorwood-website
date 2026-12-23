@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import SiteHeader from '../../components/site-header'
 import WhatsAppIcon from '../../components/whatsapp-icon'
 export const metadata = {"title":{"absolute":"Jasa Pembuatan Mebel Custom Minimalis - Furniture Jepara"},"description":"Akoor Wood melayani pembuatan mebel custom untuk rumah, kafe, restoran, dan hotel sesuai desain, ukuran, material, kain jok, dan finishing pilihan Anda.","alternates":{"canonical":"/custom"},"openGraph":{"title":"Jasa Pembuatan Mebel Custom Minimalis - Furniture Jepara","description":"Akoor Wood melayani pembuatan mebel custom untuk rumah, kafe, restoran, dan hotel sesuai desain, ukuran, material, kain jok, dan finishing pilihan Anda.","url":"/custom","images":["https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp"]},"twitter":{"card":"summary_large_image","title":"Jasa Pembuatan Mebel Custom Minimalis - Furniture Jepara","description":"Akoor Wood melayani pembuatan mebel custom untuk rumah, kafe, restoran, dan hotel sesuai desain, ukuran, material, kain jok, dan finishing pilihan Anda.","images":["https://fzvatnaivygulzdxuegk.supabase.co/storage/v1/object/public/article-images/custom-studio-hero.webp"]}}
@@ -88,7 +89,7 @@ export default function CustomStudio(){
      <ul className="mt-4 space-y-3 text-sm leading-relaxed sm:text-base">
       {['Kirim referensi gambar dan tentukan ukuran yang Anda butuhkan.','Diskusikan model, kain jok, dan finishing kayu.','Konfirmasikan sampel, harga, kelayakan desain, dan waktu pengerjaan bersama admin.'].map(label=><li key={label} className="flex items-start gap-3"><span className="mt-0.5 shrink-0 text-[#526b49] [&>svg]:h-5 [&>svg]:w-5"><Icon type="check"/></span><span>{label}</span></li>)}
      </ul>
-     <div className="mt-6 flex flex-wrap items-center gap-3"><a href={customWa} target="_blank" rel="noreferrer" className={primary}><WhatsAppIcon/>Konsultasi Custom Sekarang</a><a href="/katalog" className={secondary}>Lihat katalog produk →</a></div>
+     <div className="mt-6 flex flex-wrap items-center gap-3"><a href={customWa} target="_blank" rel="noreferrer" className={primary}><WhatsAppIcon/>Konsultasi Custom Sekarang</a><Link prefetch={false} href="/katalog" className={secondary}>Lihat katalog produk →</Link></div>
      <p className="mt-5 text-xs leading-relaxed text-[#65726c]"><strong>Catatan:</strong> Warna pada layar dapat berbeda dari sampel fisik. Konfirmasikan pilihan dan ketersediaan material sebelum memesan. Gambar merupakan ilustrasi.</p>
     </div>
    </section>

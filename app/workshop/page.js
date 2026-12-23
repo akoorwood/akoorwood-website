@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import SiteHeader from '../../components/site-header'
 import WhatsAppIcon from '../../components/whatsapp-icon'
 const whatsapp = 'https://wa.me/6281226162778?text=Halo%20Admin%20Akoor%20Wood%20%F0%9F%91%8B%0A%0ASaya%20berkunjung%20dari%20website%20Akoor%20Wood.%20Saya%20ingin%20bertanya%20mengenai%20produk%20furniture%20yang%20tersedia.%0A%0AMohon%20informasinya.%20Terima%20kasih.'
@@ -21,7 +22,7 @@ export default function WorkshopPage() {
   <main>
    <section className="border-b border-[#e4e8e6] bg-[#f7f8f7]">
     <div className="mx-auto max-w-6xl px-5 pt-5 sm:px-8">
-     <nav aria-label="Breadcrumb" className="text-sm text-[#596761]"><a href="/" className="hover:text-[#a33b32]">Beranda</a> / <span aria-current="page">Workshop</span></nav>
+     <nav aria-label="Breadcrumb" className="text-sm text-[#596761]"><Link prefetch={false} href="/" className="hover:text-[#a33b32]">Beranda</Link> / <span aria-current="page">Workshop</span></nav>
      <div className="mx-auto max-w-3xl py-12 text-center sm:py-20">
       <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#a33b32]">Workshop Akoor Wood</p>
       <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-5xl">Di Balik Setiap Karya.</h1>

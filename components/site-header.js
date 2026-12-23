@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { CartIcon } from './cart'
@@ -32,7 +33,7 @@ export default function SiteHeader() {
  const active=href=>pathname===href||(href!=='/'&&pathname.startsWith(href+'/'))
  return <header className="site-header sticky top-0 z-50 border-b border-[#e4e7e6] bg-white text-[#283431]">
   <div className="mx-auto flex h-[65px] max-w-[1344px] items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:h-[76px] lg:px-8">
-   <a href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><img src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></a>
+   <Link prefetch={false} href="/" aria-label="Akoor Wood, beranda" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5"><img src="/akoor-logo-transparant.png" alt="" className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"/><span className="whitespace-nowrap text-[15px] font-bold tracking-[.08em] text-[#a33b32] sm:text-xl">AKOOR WOOD</span></Link>
    <Search className="hidden max-w-[520px] flex-1 lg:block"/>
    <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
     <HeaderUtilities className="hidden lg:flex"/>
@@ -43,14 +44,14 @@ export default function SiteHeader() {
   </div>
   <div className="mx-auto flex max-w-[1344px] items-center gap-2 px-3 pb-3 sm:px-6 lg:hidden"><Search className="flex-1 lg:hidden"/><HeaderUtilities className="flex shrink-0 lg:hidden"/></div>
   <div className="hidden border-t border-[#f0f1f0] lg:block"><div className="mx-auto flex max-w-[1344px] items-center justify-between gap-4 px-8">
-   <nav aria-label="Navigasi utama" className="flex items-center gap-7 xl:gap-9">{nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className={'border-b-2 py-3 text-sm font-medium transition-colors hover:text-[#a33b32] '+(active(href)?'border-[#a33b32] text-[#a33b32]':'border-transparent text-[#394743]')}>{label}</a>)}</nav>
+   <nav aria-label="Navigasi utama" className="flex items-center gap-7 xl:gap-9">{nav.map(([label,href])=><Link prefetch={false} key={href} href={href} onClick={()=>setOpen(false)} aria-current={active(href)?'page':undefined} className={'border-b-2 py-3 text-sm font-medium transition-colors hover:text-[#a33b32] '+(active(href)?'border-[#a33b32] text-[#a33b32]':'border-transparent text-[#394743]')}>{label}</Link>)}</nav>
    <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 whitespace-nowrap py-3 text-sm font-semibold text-[#a33b32] hover:underline"><WhatsAppIcon className="h-[18px] w-[18px] shrink-0"/> Konsultasi WhatsApp</a>
   </div></div>
   {open&&<nav id="mobile-navigation" aria-label="Navigasi mobile" className="max-h-[65dvh] overflow-y-auto border-t border-[#e4e7e6] bg-white px-4 pb-5 shadow-lg lg:hidden">
-   <a href="/" className="block border-b border-[#eef0ee] py-3.5 font-semibold">Beranda</a>
-   {nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className="block border-b border-[#eef0ee] py-3.5 font-medium hover:text-[#a33b32]">{label}</a>)}
-   <div className="grid grid-cols-2 gap-2 py-4">{categories.map(([label,slug])=><a key={slug} href={'/katalog/'+slug} className="rounded-lg bg-[#f5f7f6] p-3 text-sm">{label}</a>)}</div>
-   <a href="/workshop" className="block py-3 text-sm">Workshop</a>
+   <Link prefetch={false} href="/" className="block border-b border-[#eef0ee] py-3.5 font-semibold">Beranda</Link>
+   {nav.map(([label,href])=><Link prefetch={false} key={href} href={href} onClick={()=>setOpen(false)} aria-current={active(href)?'page':undefined} className="block border-b border-[#eef0ee] py-3.5 font-medium hover:text-[#a33b32]">{label}</Link>)}
+   <div className="grid grid-cols-2 gap-2 py-4">{categories.map(([label,slug])=><Link prefetch={false} key={slug} href={'/katalog/'+slug} className="rounded-lg bg-[#f5f7f6] p-3 text-sm">{label}</Link>)}</div>
+   <Link prefetch={false} href="/workshop" className="block py-3 text-sm">Workshop</Link>
    <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#a33b32] p-3 text-center font-semibold text-white"><WhatsAppIcon/> Konsultasi WhatsApp</a>
   </nav>}
  </header>

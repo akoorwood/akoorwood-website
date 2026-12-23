@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import SiteHeader from '../../components/site-header'
 import { products } from '../../lib/products'
 import { categoryUrl } from '../../lib/catalog-seo'
@@ -24,7 +25,7 @@ export default function CatalogLayout({seo,category='',page=1}) {
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
   <div className="mx-auto max-w-[1344px] px-4 sm:px-6 lg:px-8">
    <section className="border-b border-[#e4e8e6] py-6 sm:py-8">
-    <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-[#65726c]"><a className="hover:text-[#a33b32]" href="/">Beranda</a><span aria-hidden="true">/</span>{category?<><a className="hover:text-[#a33b32]" href="/katalog">Katalog</a><span aria-hidden="true">/</span><span aria-current="page">{category}</span></>:<span aria-current="page">Katalog</span>}</nav>
+    <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-[#65726c]"><Link prefetch={false} className="hover:text-[#a33b32]" href="/">Beranda</Link><span aria-hidden="true">/</span>{category?<><Link prefetch={false} className="hover:text-[#a33b32]" href="/katalog">Katalog</Link><span aria-hidden="true">/</span><span aria-current="page">{category}</span></>:<span aria-current="page">Katalog</span>}</nav>
     <h1 className="max-w-3xl text-[clamp(1.65rem,3.8vw,2.75rem)] font-semibold leading-[1.12] tracking-[-.035em]">{seo.heading}</h1>
     <p className="mt-2 max-w-3xl text-base font-medium text-[#394b49] sm:text-lg">{seo.subtitle}</p>
     <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#65726c]">{seo.intro}</p>
@@ -34,7 +35,7 @@ export default function CatalogLayout({seo,category='',page=1}) {
    <section aria-labelledby="catalog-guide-title" className="mt-10 border-t border-[#e4e8e6] px-2 py-10 text-center sm:py-12">
     <h2 id="catalog-guide-title" className="text-2xl font-semibold tracking-tight md:text-3xl">Artikel &amp; Panduan</h2>
     <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#65726c] md:text-base">Kenali karakter kayu, temukan inspirasi interior, dan pelajari cara memilih serta merawat furnitur Anda.</p>
-    <a href="/artikel" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] transition-colors hover:bg-[#a33b32] hover:text-white">Jelajahi Artikel &amp; Panduan <span aria-hidden="true">→</span></a>
+    <Link prefetch={false} href="/artikel" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] transition-colors hover:bg-[#a33b32] hover:text-white">Jelajahi Artikel &amp; Panduan <span aria-hidden="true">→</span></Link>
    </section>
    </div>
   </div>
