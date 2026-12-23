@@ -30,7 +30,7 @@ function ProductCard({product:p}){
 }
 export default async function HomePage(){
  const articles=(await getPublishedArticles()).slice(0,4)
- return <main className="min-h-screen bg-[#fcfcfc] text-[#27332f]">
+ return <main className="min-h-screen bg-[#fdfdfc] text-[#27332f]">
   <SiteHeader/>
   <div className={shell}>
    <section id="home" className="relative isolate mt-4 flex aspect-[2/1] min-h-[144px] scroll-mt-36 overflow-hidden rounded-2xl bg-[#c5dce9] sm:mt-6 sm:min-h-[320px] lg:min-h-[440px]">
