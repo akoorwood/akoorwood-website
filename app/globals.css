@@ -58,3 +58,12 @@ html[data-theme="dark"] section[aria-labelledby="customization-title"] { backgro
 html[data-theme="dark"] .article-diagram { background:#faf7f2; border-radius:6px; }
 html[data-theme="dark"] .site-header { background:var(--akoor-bg); }
 html[data-theme="dark"] [class~="bg-black/5"] { background-color:rgba(255,255,255,.10); }
+
+/* Text actions and filter chips use a shared pill shape.
+   Icon-only utilities, gallery thumbnails, input fields and cards are excluded. */
+a:is([class~="font-semibold"],[class~="font-medium"],[class~="font-bold"]):is([class~="border"],[class*="bg-"]):is([class*="px-"],[class*=" p-"]):not([class~="group"]):not([class~="flex-col"]):not([class~="overflow-hidden"]):not([aria-label]),
+button:is([class~="font-semibold"],[class~="font-medium"],[class~="font-bold"]):is([class*="px-"],[class*=" p-"]):not([aria-label]):not([class~="overflow-hidden"]),
+nav[aria-label="Halaman katalog"] :is(a,button),
+#mobile-navigation a[class~="p-3"][class~="rounded-lg"] {
+  border-radius: 9999px !important;
+}
