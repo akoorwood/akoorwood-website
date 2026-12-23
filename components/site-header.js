@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { CartIcon } from './cart'
 import { useFavorites } from './favorites'
+import WhatsAppIcon from './whatsapp-icon'
 import { HeaderUtilities } from './page-utilities'
 
 const nav = [
@@ -43,14 +44,14 @@ export default function SiteHeader() {
   <div className="mx-auto flex max-w-[1344px] items-center gap-2 px-3 pb-3 sm:px-6 lg:hidden"><Search className="flex-1 lg:hidden"/><HeaderUtilities className="flex shrink-0 lg:hidden"/></div>
   <div className="hidden border-t border-[#f0f1f0] lg:block"><div className="mx-auto flex max-w-[1344px] items-center justify-between gap-4 px-8">
    <nav aria-label="Navigasi utama" className="flex items-center gap-7 xl:gap-9">{nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className={'border-b-2 py-3 text-sm font-medium transition-colors hover:text-[#a33b32] '+(active(href)?'border-[#a33b32] text-[#a33b32]':'border-transparent text-[#394743]')}>{label}</a>)}</nav>
-   <a href={wa} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap py-3 text-sm font-semibold text-[#a33b32] hover:underline">Konsultasi WhatsApp ↗</a>
+   <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 whitespace-nowrap py-3 text-sm font-semibold text-[#a33b32] hover:underline"><WhatsAppIcon className="h-[18px] w-[18px] shrink-0"/> Konsultasi WhatsApp</a>
   </div></div>
   {open&&<nav id="mobile-navigation" aria-label="Navigasi mobile" className="max-h-[65dvh] overflow-y-auto border-t border-[#e4e7e6] bg-white px-4 pb-5 shadow-lg lg:hidden">
    <a href="/" className="block border-b border-[#eef0ee] py-3.5 font-semibold">Beranda</a>
    {nav.map(([label,href])=><a key={href} href={href} aria-current={active(href)?'page':undefined} className="block border-b border-[#eef0ee] py-3.5 font-medium hover:text-[#a33b32]">{label}</a>)}
    <div className="grid grid-cols-2 gap-2 py-4">{categories.map(([label,slug])=><a key={slug} href={'/katalog/'+slug} className="rounded-lg bg-[#f5f7f6] p-3 text-sm">{label}</a>)}</div>
    <a href="/workshop" className="block py-3 text-sm">Workshop</a>
-   <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-2 block rounded-lg bg-[#a33b32] p-3 text-center font-semibold text-white">Konsultasi WhatsApp</a>
+   <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#a33b32] p-3 text-center font-semibold text-white"><WhatsAppIcon/> Konsultasi WhatsApp</a>
   </nav>}
  </header>
 }

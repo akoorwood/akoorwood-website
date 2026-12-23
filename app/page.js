@@ -3,6 +3,7 @@ import ArticleSection from '../components/article-section'
 import { products, formatPrice } from '../lib/products'
 import { categoryUrl } from '../lib/catalog-seo'
 import SiteHeader from '../components/site-header'
+import SiteFooter from '../components/site-footer'
 import { FavoriteButton } from '../components/favorites'
 
 const whatsapp='https://wa.me/6281226162778?text='+encodeURIComponent('Halo Admin Akoor Wood, saya ingin berkonsultasi mengenai kebutuhan furniture.')
@@ -67,19 +68,6 @@ export default async function HomePage(){
    </section>
   </div>
   <ArticleSection articles={articles}/>
-  <footer id="contact" className="scroll-mt-36 border-t border-[#e4e8e6] bg-[#f8faf9] text-[#27332f]">
-   <div className={shell+' pt-9 sm:pt-12'}>
-    <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#eaf1f3] px-6 py-7 sm:px-8 sm:py-8 md:flex-row md:items-center">
-     <div><h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Ada rencana untuk ruang Anda?</h2><p className="mt-2 max-w-xl text-sm leading-relaxed text-[#50605d]">Diskusikan pilihan furnitur, kebutuhan custom, harga, dan pengiriman bersama kami.</p></div>
-     <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={action+' shrink-0'}>Hubungi WhatsApp <span className="ml-2" aria-hidden="true">↗</span></a>
-    </div>
-    <div className="grid grid-cols-2 gap-x-5 gap-y-8 py-9 sm:gap-8 sm:py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-     <div className="col-span-2 md:col-span-1"><a href="/" aria-label="Akoor Wood, beranda" className="inline-flex items-center gap-2.5"><img src="/akoor-logo-transparant.png" alt="" width={40} height={40} className="h-10 w-10 object-contain"/><span className="text-lg font-bold tracking-[.08em] text-[#a33b32]">AKOOR WOOD</span></a><p className="mt-3 max-w-xs text-sm leading-relaxed text-[#57645f]">Furnitur kayu jati dari Jepara untuk rumah, kafe, restoran, dan berbagai kebutuhan proyek.</p><p className="mt-3 text-xs font-medium text-[#65726c]">Jepara, Indonesia</p></div>
-     <div><h3 className="text-sm font-semibold text-[#27332f]">Jelajahi Akoor</h3><div className="mt-4 grid gap-3 text-sm text-[#56645f]">{[['Katalog','/katalog'],['Koleksi','/koleksi'],['Custom Furniture','/custom'],['Artikel & Panduan','/artikel'],['Tentang Kami','/tentang-kami']].map(([l,h])=><a key={h} href={h} className="hover:text-[#a33b32]">{l}</a>)}</div></div>
-     <div><h3 className="text-sm font-semibold text-[#27332f]">Layanan Pembeli</h3><div className="mt-4 grid gap-3 text-sm text-[#56645f]"><a href="/keranjang" className="hover:text-[#a33b32]">Keranjang penawaran</a><a href="/katalog?favorit=1#catalog-results" className="hover:text-[#a33b32]">Produk favorit</a><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-[#a33b32]">Pengiriman &amp; pembayaran</a><a href="/workshop" className="hover:text-[#a33b32]">Workshop</a></div></div>
-    </div>
-    <div className="border-t border-[#e1e7e4] py-5 text-center text-xs text-[#65726c]">© 2026 Akoor Wood · Dari Kayu Menjadi Cerita</div>
-   </div>
-  </footer>
+  <SiteFooter whatsapp={whatsapp}/>
  </main>
 }
