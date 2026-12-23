@@ -1,5 +1,5 @@
 'use client'
-import ResponsiveImage from './responsive-image'
+import ResponsiveImage from './product-cover-image'
 import {useState,useEffect} from 'react'
 import {products,formatPrice} from '../lib/products'
 import {useFavorites} from './favorites'

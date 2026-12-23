@@ -1,3 +1,4 @@
+import imageManifest from '../../../lib/responsive-images.generated.json'
 import ResponsiveImage from '../../../components/responsive-image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -40,7 +41,7 @@ export default function ProductPage({ params }) {
         <Link prefetch={false} href="/" aria-label="Beranda" className="text-[#596761]"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></Link><span aria-hidden="true" className="text-[#809089]">›</span><Link prefetch={false} href="/katalog">Produk</Link><span aria-hidden="true" className="text-[#809089]">›</span><Link prefetch={false} href={categoryUrl(p.category)}>{p.category}</Link><span aria-hidden="true" className="text-[#809089]">›</span><span aria-current="page">{p.name}</span>
       </nav>
       <div className="grid items-start gap-6 lg:grid-cols-[51%_minmax(0,1fr)] lg:gap-10">
-        <Gallery key={p.slug} images={p.images} title={seoTitle(p)} sku={p.sku} />
+        <Gallery key={p.slug} images={p.images} variants={Object.fromEntries(p.images.filter(src=>imageManifest[src]).map(src=>[src,imageManifest[src]]))} title={seoTitle(p)} sku={p.sku} />
         <div className="min-w-0">
           <Link prefetch={false} href={categoryUrl(p.category)} className="inline-block rounded-full bg-[#f4f6f5] px-3 py-1.5 text-sm font-semibold text-[#596761]">{p.category}</Link>
           <h1 className="mt-2 font-serif text-3xl font-bold leading-tight md:text-5xl">{p.name}</h1>

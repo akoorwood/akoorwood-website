@@ -1,5 +1,5 @@
 'use client'
-import ResponsiveImage from './responsive-image'
+import ResponsiveImage from './logo-image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'

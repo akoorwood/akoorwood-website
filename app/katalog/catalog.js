@@ -1,5 +1,5 @@
 'use client'
-import ResponsiveImage from '../../components/responsive-image'
+import ResponsiveImage from '../../components/product-cover-image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { products, formatPrice } from '../../lib/products'
