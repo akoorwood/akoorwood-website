@@ -11,7 +11,7 @@ export default function ArticleSection({ articles = [] }) {
               {articles.slice(0, 4).map(article => (
                 <article key={article.slug} className="overflow-hidden rounded-xl border border-[#e4e8e6] bg-white">
                   <a href={'/artikel/' + encodeURIComponent(article.slug)} className="block">
-                    {article.image && <img src={article.image} alt={article.imageAlt || ''} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full object-cover" />}
+                    {article.image && <img src={article.displayImage || article.image} alt={article.imageAlt || ''} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full object-cover" />}
                     <div className="p-5">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#a33b32]">{article.category}</p>
                       <h3 className="mt-2 text-base font-semibold text-[#27332f]">{article.title}</h3>
