@@ -32,7 +32,7 @@ export default async function HomePage(){
   <SiteHeader/>
   <div className={shell}>
    <section id="home" className="relative isolate mt-4 flex aspect-[2/1] min-h-[144px] scroll-mt-36 overflow-hidden rounded-2xl bg-[#c5dce9] sm:mt-6 sm:min-h-[320px] lg:min-h-[440px]">
-    <img src="/v3-hero-blue-final.webp" alt="Kursi santai kayu jati dengan jok krem dan nakas dengan dua buku di ruang bernuansa biru" width={1774} height={887} fetchPriority="high" className="pointer-events-none absolute inset-0 -z-10 block h-full w-full object-cover object-right"/>
+    <img src="/v3-hero-blue-clean.webp" alt="Kursi santai kayu jati dengan jok krem dan nakas dengan dua buku di ruang bernuansa biru" width={1774} height={887} fetchPriority="high" className="pointer-events-none absolute inset-0 -z-10 block h-full w-full object-cover object-right"/>
     <div className="relative z-10 flex w-[45%] min-w-0 flex-col items-start justify-center self-center pl-3 sm:w-[43%] sm:px-6 sm:py-6 md:px-8 lg:px-10 lg:py-9 xl:px-12">
      <p className="text-[8px] font-semibold uppercase tracking-[.12em] text-[#98352c] min-[400px]:text-[10px] sm:text-[11px] lg:text-xs">Furnitur Jepara</p>
      <h1 className="mt-1 max-w-[510px] text-[clamp(1rem,4.7vw,1.85rem)] font-semibold leading-[1.08] tracking-[-.045em] sm:mt-2 sm:text-[clamp(1.65rem,3.9vw,3.75rem)] lg:mt-3">Furnitur Berkelas, Ruang Berkarakter.</h1>
