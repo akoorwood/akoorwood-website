@@ -24,7 +24,7 @@ export default function ArticleSection({ articles = [] }) {
                 </article>
               ))}
             </div>
-            <div className="mt-6 text-center"><Link prefetch={false} href="/artikel" className="inline-block rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] hover:bg-[#eaf1f3]">Lihat Semua Artikel →</Link></div>
+            <div className="mt-6 text-center"><Link prefetch={false} href="/artikel" className="inline-block rounded-full border border-[#a33b32] px-6 py-3 text-sm font-semibold text-[#a33b32] transition-colors hover:!bg-[#a33b32] hover:!text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32]">Lihat Semua Artikel →</Link></div>
           </>
         ) : (
           <p className="mt-8 text-sm text-[#596761]">Artikel dan panduan sedang kami persiapkan.</p>
