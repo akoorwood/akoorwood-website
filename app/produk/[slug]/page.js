@@ -40,14 +40,14 @@ export default function ProductPage({ params }) {
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 py-2 text-sm">
         <Link prefetch={false} href="/" aria-label="Beranda" className="text-[#596761]"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></Link><span aria-hidden="true" className="text-[#809089]">›</span><Link prefetch={false} href="/katalog">Produk</Link><span aria-hidden="true" className="text-[#809089]">›</span><Link prefetch={false} href={categoryUrl(p.category)}>{p.category}</Link><span aria-hidden="true" className="text-[#809089]">›</span><span aria-current="page">{p.name}</span>
       </nav>
-      <div className="grid items-start gap-6 lg:grid-cols-[56%_minmax(0,1fr)] lg:gap-8">
+      <div className="grid items-start gap-6 lg:grid-cols-[56%_minmax(0,1fr)] lg:gap-10">
         <Gallery key={p.slug} images={p.images} variants={Object.fromEntries(p.images.filter(src=>imageManifest[src]).map(src=>[src,imageManifest[src]]))} title={seoTitle(p)} sku={p.sku} />
         <div className="min-w-0">
-          <Link prefetch={false} href={categoryUrl(p.category)} className="inline-block rounded-full bg-[#f4f6f5] px-3 py-1 text-xs font-semibold text-[#596761]">{p.category}</Link>
-          <h1 className="mt-2 font-sans text-3xl font-bold leading-tight tracking-tight md:text-4xl">{p.name}</h1>
-          <div className="mt-3 space-y-2 text-sm leading-relaxed"><p>{p.shortDescription || p.description.split(/\n\n+/)[0]}</p></div>
-          <div className="mt-4 border-t border-[#e4e8e6] pt-3"><p className="text-[28px] leading-tight font-bold text-[#a33b32]">{formatPrice(p.price)}</p><p className="text-xs text-[#65726c]">Harga per unit · SKU: {p.sku}</p></div>
-          <dl className="mt-3 space-y-2.5 text-sm">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[20px_82px_minmax(0,1fr)] items-start gap-2.5"><span className="text-[#596761]"><DetailIcon type={icon}/></span><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
+          <Link prefetch={false} href={categoryUrl(p.category)} className="inline-block rounded-full bg-[#f4f6f5] px-3 py-1.5 text-sm font-semibold text-[#596761]">{p.category}</Link>
+          <h1 className="mt-2 font-sans text-3xl font-bold leading-tight tracking-tight md:text-5xl">{p.name}</h1>
+          <div className="mt-4 space-y-3 text-[15px] leading-relaxed"><p>{p.shortDescription || p.description.split(/\n\n+/)[0]}</p></div>
+          <div className="mt-5 border-t border-[#e4e8e6] pt-3"><p className="text-3xl font-bold text-[#a33b32]">{formatPrice(p.price)}</p><p className="text-xs text-[#65726c]">Harga per unit · SKU: {p.sku}</p></div>
+          <dl className="mt-4 space-y-3 text-sm md:text-base">{[['layers','Material',p.material],['brush','Finishing',p.finishing],['ruler','Ukuran',[p.dimensions.length,p.dimensions.width,p.dimensions.height].filter(v=>v!=null).join(' × ')+' cm'],['settings','Custom',[p.upholstery?'Kain jok':null,p.customFinishing!==false?'Finishing':null].filter(Boolean).join(', ')]].filter(([, ,v])=>v).map(([icon,k,v])=><div key={k} className="grid grid-cols-[24px_100px_1fr] items-start gap-3"><span className="text-[#596761]"><DetailIcon type={icon}/></span><dt className="font-medium">{k}</dt><dd>{v}</dd></div>)}</dl>
           <ProductOrder product={p} />
         </div>
       </div>
