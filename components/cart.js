@@ -17,16 +17,21 @@ export function ProductOrder({product:p}){
  const [favorites,toggleFavorite]=useFavorites();
  const saved=favorites.includes(p.sku);
  const secondaryClass="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#f4f6f5] px-3 py-3 text-sm font-medium text-[#394743] transition-colors hover:bg-[#e5e9e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32] motion-reduce:transition-none";
- return <div className="mt-5 space-y-3">
-  <div className="flex items-center justify-between gap-3">
-   <label htmlFor="qty" className="text-sm font-medium text-[#596761]">Jumlah</label>
-   <div className="flex items-center overflow-hidden rounded-lg border border-[#e4e8e6]">
-    <button type="button" aria-label="Kurangi jumlah" disabled={qty<=1} onClick={()=>setQty(q=>Math.max(1,q-1))} className="h-11 px-4 text-lg hover:bg-[#f4f6f5] disabled:opacity-40">−</button>
-    <input id="qty" type="number" min="1" max="9999" value={qty} onChange={e=>setQty(Math.max(1,Math.min(9999,Math.floor(Number(e.target.value)||1))))} className="h-11 w-14 bg-transparent text-center tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"/>
-    <button type="button" aria-label="Tambah jumlah" disabled={qty>=9999} onClick={()=>setQty(q=>Math.min(9999,q+1))} className="h-11 px-4 text-lg hover:bg-[#f4f6f5] disabled:opacity-40">+</button>
+ return <div className="mt-4 space-y-2.5 border-t border-[#e4e8e6] pt-3">
+  <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+   <div className="space-y-1.5">
+    <label htmlFor="qty" className="block text-xs font-medium text-[#596761]">Jumlah</label>
+    <div className="flex items-center overflow-hidden rounded-lg border border-[#e4e8e6]">
+     <button type="button" aria-label="Kurangi jumlah" disabled={qty<=1} onClick={()=>setQty(q=>Math.max(1,q-1))} className="h-11 min-w-[44px] px-3 text-lg hover:bg-[#f4f6f5] disabled:opacity-40">−</button>
+     <input id="qty" type="number" min="1" max="9999" value={qty} onChange={e=>setQty(Math.max(1,Math.min(9999,Math.floor(Number(e.target.value)||1))))} className="h-11 w-12 bg-transparent text-center tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"/>
+     <button type="button" aria-label="Tambah jumlah" disabled={qty>=9999} onClick={()=>setQty(q=>Math.min(9999,q+1))} className="h-11 min-w-[44px] px-3 text-lg hover:bg-[#f4f6f5] disabled:opacity-40">+</button>
+    </div>
+   </div>
+   <div className="min-w-[150px] flex-1 space-y-1.5 text-right" aria-live="polite">
+    <span className="block text-xs font-medium text-[#596761]">Subtotal</span>
+    <strong className="flex min-h-11 items-center justify-end text-lg font-bold tabular-nums sm:text-xl"><span className="min-w-0 break-words">{formatPrice(p.price*qty)}</span></strong>
    </div>
   </div>
-  <div className="flex items-center justify-between gap-3 text-sm"><span className="text-[#596761]">Subtotal</span><strong className="text-lg font-semibold tabular-nums">{formatPrice(p.price*qty)}</strong></div>
   <button type="button" aria-label="Tambah ke Keranjang" onClick={()=>{const c=read();c[p.sku]=Math.min(9999,(c[p.sku]||0)+qty);setStatus(save(c)?'Produk ditambahkan ke keranjang.':'Penyimpanan browser tidak tersedia. Gunakan WhatsApp.')}} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#a33b32] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#873027] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a33b32] motion-reduce:transition-none"><OrderIcon type="cart"/>Tambah ke Keranjang</button>
   {status&&<p role="status" className="text-sm">{status} <a className="underline" href="/keranjang">Lihat keranjang</a></p>}
   <div className="grid grid-cols-2 gap-3">
