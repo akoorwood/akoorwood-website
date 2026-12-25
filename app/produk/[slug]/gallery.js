@@ -4,7 +4,7 @@ import { useState } from 'react'
 export default function Gallery({images,title,variants={}}) {
  const [index,setIndex]=useState(0)
  const [zoom,setZoom]=useState(false)
- return <div className="min-w-0">
+ return <div className="min-w-0 rounded-xl border border-[#e4e8e6] bg-[#f8f7f4] p-2 sm:p-3">
  <div className="relative mx-auto w-full overflow-hidden rounded-xl bg-white lg:max-w-[490px]">
  <button type="button" onClick={()=>setZoom(true)} className="block w-full" aria-label="Perbesar foto"><ResponsiveImage sizes="(min-width: 1200px) 490px, (min-width: 1024px) 46vw, calc(100vw - 32px)" entry={variants[images[index]]} src={images[index]} alt={title+' - foto '+(index+1)} width={1080} height={1350} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full object-contain"/></button>
  <button type="button" aria-label="Perbesar foto produk" onClick={()=>setZoom(true)} className="absolute bottom-3 right-3 rounded-full bg-white p-3 shadow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6M10 7v6"/></svg></button>
