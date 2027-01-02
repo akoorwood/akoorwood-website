@@ -67,10 +67,6 @@ export default async function HomePage(){
     <ResponsiveImage sizes="(min-width: 1200px) 568px, (min-width: 768px) 50vw, calc(100vw - 32px)" src="/v3-room-custom.webp" alt="Ilustrasi konsultasi furnitur dengan sampel kain dan finishing kayu" loading="lazy" width={1200} height={1200} className="block h-auto w-full object-contain bg-[#e8eeef]"/>
     <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12"><h2 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Ruang Anda, Pilihan Anda.</h2><p className="mt-3 max-w-md text-sm leading-relaxed text-[#56645f] sm:text-base">Punya ukuran, warna kayu, atau jenis jok tertentu? Diskusikan kebutuhan furnitur Anda bersama kami, mulai dari satuan hingga proyek.</p><Link prefetch={false} href="/custom" className={action+' mt-6'}>Eksplorasi Custom Furniture →</Link></div>
    </section>
-   <section id="about" className="grid scroll-mt-36 items-center gap-6 border-b border-[#e4e8e6] py-10 sm:py-14 md:grid-cols-[1fr_1fr] md:gap-12">
-    <div><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Dari Jepara, untuk Ruang Anda.</h2><p className="mt-4 max-w-lg leading-relaxed text-[#596761]">Akoor Wood mempertemukan karakter alami kayu dengan keterampilan pengrajin dan desain masa kini. Kami membantu Anda memilih furnitur sesuai fungsi, ukuran, dan kebutuhan ruang.</p><div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[#a33b32]"><Link prefetch={false} href="/tentang-kami" className="hover:underline">Tentang Akoor Wood →</Link><Link prefetch={false} href="/workshop" className="hover:underline">Lihat workshop →</Link></div></div>
-    <figure><ResponsiveImage sizes="(min-width: 1200px) 568px, (min-width: 768px) 50vw, calc(100vw - 32px)" src="/v3-room-workshop.webp" alt="Ilustrasi pengrajin mengerjakan furnitur kayu" loading="lazy" width={1200} height={1200} className="block h-auto w-full rounded-xl object-contain"/><figcaption className="mt-2 text-xs text-[#69736e]">Ilustrasi proses pengerjaan furnitur kayu.</figcaption></figure>
-   </section>
   </div>
   <ArticleSection articles={articles}/>
   <SiteFooter whatsapp={whatsapp}/>
